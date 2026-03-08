@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Lightbulb, AlertTriangle, ChevronDown } from "lucide-react";
+import { CheckCircle2, Lightbulb, AlertTriangle, ChevronDown, PartyPopper } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function GuideSteps({ steps }) {
@@ -172,7 +172,7 @@ export function GuideSteps({ steps }) {
                                  text-white px-5 py-2.5 rounded-xl text-sm font-semibold
                                  transition active:scale-95"
                                         >
-                                            <CheckCircle2 size={16} /> Hoàn thành tất cả! 🎉
+                                            <CheckCircle2 size={16} /> Hoàn thành tất cả! <PartyPopper size={16} className="inline-block ml-1" />
                                         </button>
                                     )}
                                 </div>
@@ -185,7 +185,7 @@ export function GuideSteps({ steps }) {
             {/* Done Banner */}
             {completedSteps.length === steps.length && (
                 <div className="mt-6 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-2xl p-6 text-center animate-fadeIn">
-                    <p className="text-3xl mb-2">🎉</p>
+                    <PartyPopper size={40} className="mx-auto mb-2 text-white" strokeWidth={1.5} />
                     <p className="text-xl font-bold mb-1">Chúc mừng! Bạn đã hoàn thành tất cả</p>
                     <p className="text-green-100 text-sm">Chúc bạn có bức tường sơn hoàn hảo!</p>
                 </div>

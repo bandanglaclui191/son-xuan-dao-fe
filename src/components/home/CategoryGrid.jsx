@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { categories } from "@/data/categories";
+import { CategoryIcon } from "@/components/home/CategoryIcon";
 
 export function CategoryGrid() {
   return (
@@ -21,7 +22,9 @@ export function CategoryGrid() {
                          hover:shadow-lg transition-all border border-gray-100
                          hover:border-brand-200"
             >
-              <div className="text-4xl mb-3">{cat.icon}</div>
+              <div className="text-brand-600 mb-3 flex items-center justify-center">
+                <CategoryIcon name={cat.icon} size={36} strokeWidth={1.5} />
+              </div>
               <h3 className="font-semibold text-gray-900 group-hover:text-brand-600 transition">
                 {cat.name}
               </h3>

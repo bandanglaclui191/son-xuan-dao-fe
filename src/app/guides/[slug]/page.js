@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { Calendar } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { GuideContent } from "@/components/guides/GuideContent";
 import { GuideSteps } from "@/components/guides/GuideSteps";
@@ -80,8 +81,8 @@ export default async function GuideDetailPage({ params }) {
                                 </div>
                             </div>
 
-                            <span>
-                                📅{" "}
+                            <span className="flex items-center gap-1.5">
+                                <Calendar size={14} className="text-gray-400" />
                                 {new Date(guide.publishedAt).toLocaleDateString("vi-VN")}
                             </span>
                             <span>⏱ {guide.readTime} phút đọc</span>

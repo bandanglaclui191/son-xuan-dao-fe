@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Heart } from "lucide-react";
+import { ArrowRight, Heart, Palette } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { colorFamilies, getPopularColors } from "@/data/colors";
 import { useColorStore } from "@/store/useColorStore";
@@ -63,11 +63,10 @@ export function ColorInspiration() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium transition ${
-                activeTab === tab.id
+              className={`px-5 py-2.5 rounded-full text-sm font-medium transition ${activeTab === tab.id
                   ? "bg-brand-600 text-white shadow-md"
                   : "bg-white text-gray-600 hover:bg-gray-100 border border-gray-200"
-              }`}
+                }`}
             >
               {tab.label}
             </button>
@@ -208,7 +207,8 @@ export function ColorInspiration() {
                            hover:bg-brand-700 text-white px-8 py-3 rounded-full
                            font-semibold transition shadow-md"
               >
-                🎨 Thử Phối Màu Online
+                <Palette size={20} className="mr-1" />
+                Thử Phối Màu Online
                 <ArrowRight size={18} />
               </Link>
             </div>

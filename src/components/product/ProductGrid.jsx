@@ -1,10 +1,11 @@
+import { Search } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 
 export function ProductGrid({ products }) {
   if (!products?.length) {
     return (
       <div className="text-center py-20">
-        <p className="text-6xl mb-4">🔍</p>
+        <Search size={60} className="mx-auto mb-4 text-gray-300" strokeWidth={1} />
         <p className="text-gray-500 text-lg">Không tìm thấy sản phẩm nào.</p>
       </div>
     );

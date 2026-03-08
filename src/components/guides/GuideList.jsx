@@ -2,8 +2,9 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search, SlidersHorizontal, MailOpen } from "lucide-react";
 import { GuideCard } from "./GuideCard";
+import { GuideIcon } from "@/components/guides/GuideIcon";
 import { guideCategories, getAllGuides, searchGuides } from "@/data/guides";
 import { useDebounce } from "@/hooks/useDebounce";
 import { cn } from "@/lib/utils";
@@ -92,7 +93,7 @@ export function GuideList({ activeCategory, searchQuery: initialSearch }) {
                                 : "bg-white text-gray-600 border-gray-200 hover:border-brand-300 hover:text-brand-600"
                         )}
                     >
-                        <span>{cat.icon}</span>
+                        <span><GuideIcon name={cat.icon} size={18} /></span>
                         <span>{cat.name}</span>
                     </button>
                 ))}
@@ -117,7 +118,7 @@ export function GuideList({ activeCategory, searchQuery: initialSearch }) {
                 </div>
             ) : (
                 <div className="text-center py-20">
-                    <p className="text-5xl mb-4">📭</p>
+                    <MailOpen size={60} className="mx-auto mb-4 text-gray-300" strokeWidth={1} />
                     <p className="text-gray-500 text-lg font-medium">
                         Không tìm thấy hướng dẫn nào
                     </p>

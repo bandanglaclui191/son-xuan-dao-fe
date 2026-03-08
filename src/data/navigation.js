@@ -27,3 +27,8 @@ export const mainNav = [
   { label: "Đại Lý", href: "/dealers" },
   { label: "Liên Hệ", href: "/contact" },
 ];
+
+export const footerNav = [
+  { label: "Chính Sách Bảo Mật", href: "/policy" },
+  { label: "Điều Khoản Sử Dụng", href: "/terms" },
+];

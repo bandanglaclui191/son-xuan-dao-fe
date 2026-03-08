@@ -8,27 +8,27 @@ const footerLinks = {
         { label: "Sơn Ngoại Thất", href: "/san-pham/son-ngoai-that" },
         { label: "Sơn Chống Thấm", href: "/san-pham/son-chong-tham" },
         { label: "Sơn Lót", href: "/san-pham/son-lot" },
-        { label: "Sơn Trang Trí", href: "/san-pham/son-trang-tri" },
+        { label: "Sơn Gỗ & Kim Loại", href: "/san-pham/son-go-kim-loai" },
     ],
     support: [
-        { label: "Bảng Màu", href: "/bang-mau" },
-        { label: "Tính Toán Sơn", href: "/tinh-toan" },
-        { label: "Hướng Dẫn Sơn", href: "/huong-dan" },
-        { label: "Tìm Đại Lý", href: "/dai-ly" },
-        { label: "Báo Giá", href: "/bao-gia" },
+        { label: "Bảng Màu", href: "/colors" },
+        { label: "Phối Màu Online", href: "/colors/mixer" },
+        { label: "Hướng Dẫn Sơn", href: "/guides" },
+        { label: "Hệ Thống Đại Lý", href: "/dealers" },
+        { label: "Liên Hệ Khách Hàng", href: "/contact" },
     ],
     company: [
-        { label: "Giới Thiệu", href: "/gioi-thieu" },
-        { label: "Tin Tức", href: "/tin-tuc" },
-        { label: "Dự Án", href: "/du-an" },
-        { label: "Liên Hệ", href: "/lien-he" },
-        { label: "Tuyển Dụng", href: "/tuyen-dung" },
+        { label: "Dự Án Đã Thực Hiện", href: "/projects" },
+        { label: "Tin Tức Sự Kiện", href: "/blog" },
+        { label: "Đăng Ký Đại Lý", href: "/contact" },
+        { label: "Chính Sách Bảo Mật", href: "/policy/privacy-policy" },
+        { label: "Điều Khoản Sử Dụng", href: "/policy/terms-of-service" },
     ],
 };
 
 export function Footer() {
     return (
-        <footer className="bg-[#FDF6F0] text-brand-800 border-t border-brand-200">
+        <footer className="bg-[#4A1F08] text-white">
             {/* Main Footer */}
             <div className="container mx-auto px-4 py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
@@ -37,7 +37,7 @@ export function Footer() {
                         <h2 className="text-2xl font-bold text-white mb-4">
                             {siteConfig.name}
                         </h2>
-                        <p className="text-brand-800/80 leading-relaxed mb-6 max-w-sm">
+                        <p className="text-white/80 leading-relaxed mb-6 max-w-sm">
                             {siteConfig.description}
                         </p>
 
@@ -59,7 +59,7 @@ export function Footer() {
                             </a>
                             <div className="flex items-start gap-3">
                                 <MapPin size={16} className="text-secondary flex-shrink-0 mt-0.5" />
-                                <span className="text-sm">{siteConfig.contact.address}</span>
+                                <span className="text-sm text-white/80">{siteConfig.contact.address}</span>
                             </div>
                         </div>
 
@@ -70,7 +70,7 @@ export function Footer() {
                                     href={siteConfig.social.facebook}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 bg-secondary/10 hover:bg-secondary rounded-full
+                                    className="w-10 h-10 bg-secondary/20 hover:bg-secondary rounded-full
                              flex items-center justify-center transition text-secondary hover:text-white"
                                 >
                                     <Facebook size={18} />
@@ -81,7 +81,7 @@ export function Footer() {
                                     href={siteConfig.social.youtube}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-10 h-10 bg-secondary/10 hover:bg-secondary rounded-full
+                                    className="w-10 h-10 bg-secondary/20 hover:bg-secondary rounded-full
                              flex items-center justify-center transition text-secondary hover:text-white"
                                 >
                                     <Youtube size={18} />
@@ -100,7 +100,7 @@ export function Footer() {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        className="hover:text-secondary transition text-sm"
+                                        className="text-white/80 hover:text-secondary transition text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -119,7 +119,7 @@ export function Footer() {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        className="hover:text-secondary transition text-sm"
+                                        className="text-white/80 hover:text-secondary transition text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -138,7 +138,7 @@ export function Footer() {
                                 <li key={link.href}>
                                     <Link
                                         href={link.href}
-                                        className="hover:text-secondary transition text-sm"
+                                        className="text-white/80 hover:text-secondary transition text-sm"
                                     >
                                         {link.label}
                                     </Link>
@@ -150,17 +150,17 @@ export function Footer() {
             </div>
 
             {/* Bottom Bar */}
-            <div className="border-t border-brand-100">
+            <div className="border-t border-white/10">
                 <div className="container mx-auto px-4 py-6 flex flex-col md:flex-row
                         items-center justify-between gap-4">
-                    <p className="text-sm text-brand-800/60">
+                    <p className="text-sm text-white/50">
                         © {new Date().getFullYear()} {siteConfig.name}. Tất cả quyền được bảo lưu.
                     </p>
-                    <div className="flex items-center gap-6 text-sm text-brand-800/60">
-                        <Link href="/chinh-sach-bao-mat" className="hover:text-secondary transition">
+                    <div className="flex items-center gap-6 text-sm text-white/50">
+                        <Link href="/policy/privacy-policy" className="hover:text-secondary transition">
                             Chính Sách Bảo Mật
                         </Link>
-                        <Link href="/dieu-khoan" className="hover:text-secondary transition">
+                        <Link href="/policy/terms-of-service" className="hover:text-secondary transition">
                             Điều Khoản Sử Dụng
                         </Link>
                     </div>

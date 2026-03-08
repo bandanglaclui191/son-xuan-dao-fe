@@ -1,11 +1,11 @@
 export const guideCategories = [
-    { id: "all", name: "Tất cả", icon: "📋" },
-    { id: "chuan-bi", name: "Chuẩn bị bề mặt", icon: "🧱" },
-    { id: "thi-cong", name: "Thi công sơn", icon: "🖌️" },
-    { id: "chon-son", name: "Chọn sơn", icon: "🎯" },
-    { id: "phoi-mau", name: "Phối màu", icon: "🎨" },
-    { id: "xu-ly-loi", name: "Xử lý lỗi sơn", icon: "🔧" },
-    { id: "bao-quan", name: "Bảo quản", icon: "📦" },
+    { id: "all", name: "Tất cả", icon: "ClipboardList" },
+    { id: "chuan-bi", name: "Chuẩn bị bề mặt", icon: "BrickWall" },
+    { id: "thi-cong", name: "Thi công sơn", icon: "Paintbrush" },
+    { id: "chon-son", name: "Chọn sơn", icon: "Target" },
+    { id: "phoi-mau", name: "Phối màu", icon: "Palette" },
+    { id: "xu-ly-loi", name: "Xử lý lỗi sơn", icon: "Wrench" },
+    { id: "bao-quan", name: "Bảo quản", icon: "Package" },
 ];
 
 export const guides = [
@@ -184,8 +184,8 @@ export const guides = [
         views: 12500,
         publishedAt: "2024-07-20",
         author: {
-            name: "KTS. Trần Thị B",
-            avatar: "/images/authors/author-2.jpg",
+            name: "KTS. Trần Thị Hạnh",
+            avatar: "/images/blog/author-2.jpg",
             role: "Kiến trúc sư",
         },
         tags: ["chọn sơn", "sơn nội thất", "tư vấn"],
@@ -452,8 +452,8 @@ export const guides = [
         views: 9800,
         publishedAt: "2024-09-01",
         author: {
-            name: "KTS. Trần Thị B",
-            avatar: "/images/authors/author-2.jpg",
+            name: "KTS. Trần Thị Mỹ Tâm",
+            avatar: "/images/blog/author-2.jpg",
             role: "Kiến trúc sư",
         },
         tags: ["phối màu", "phòng khách", "xu hướng 2024"],
@@ -464,7 +464,7 @@ export const guides = [
                 title: "Phối màu đơn sắc (Monochrome)",
                 content: `Sử dụng các sắc độ khác nhau của cùng 1 gam màu. Ví dụ: tường chính xám đậm, 
           tường phụ xám nhạt, trần trắng. Tạo chiều sâu mà vẫn hài hoà.`,
-                image: "/images/guides/color-mono.jpg",
+                image: "/images/blog/color-mono.jpg",
                 tips: ["Chọn 3 sắc độ: nhạt, trung bình, đậm"],
                 warnings: [],
             },
@@ -473,7 +473,7 @@ export const guides = [
                 title: "Phối màu tương phản nhẹ",
                 content: `Kết hợp 2 màu cạnh nhau trên vòng tròn màu sắc. Ví dụ: xanh nhạt + xanh lá bạc hà, 
           be + vàng nhạt. Tạo sự sinh động mà không quá chói.`,
-                image: "/images/guides/color-analogous.jpg",
+                image: "/images/blog/color-analogous.jpg",
                 tips: ["Dùng tỷ lệ 70-30: 70% màu chính, 30% màu phụ"],
                 warnings: [],
             },
@@ -482,7 +482,7 @@ export const guides = [
                 title: "Tường Accent (điểm nhấn)",
                 content: `Sơn 3 mặt tường màu sáng trung tính, 1 mặt tường accent màu đậm hoặc nổi bật. 
           Ví dụ: 3 tường trắng + 1 tường xanh navy, hoặc 3 tường be + 1 tường đỏ đất.`,
-                image: "/images/guides/color-accent.jpg",
+                image: "/images/blog/color-accent.jpg",
                 tips: [
                     "Tường accent nên là tường sau sofa hoặc tường TV",
                     "Màu accent nên liên quan đến màu nội thất trong phòng",
@@ -494,7 +494,7 @@ export const guides = [
                 title: "Phối trung tính hiện đại",
                 content: `Sử dụng các tông trung tính: trắng, be, xám, greige (xám-be). Phong cách 
           minimalist, Scandinavian rất phù hợp. Thêm điểm nhấn bằng nội thất, cây xanh.`,
-                image: "/images/guides/color-neutral.jpg",
+                image: "/images/blog/color-neutral.jpg",
                 tips: ["Greige (xám pha be) là xu hướng nổi bật 2024"],
                 warnings: [],
             },
@@ -503,7 +503,7 @@ export const guides = [
                 title: "Phối màu trần - tường sáng tạo",
                 content: `Thay vì trần luôn trắng, thử sơn trần cùng màu tường hoặc đậm hơn 1 tone. 
           Tạo cảm giác ấm cúng, "ôm lấy" không gian. Đặc biệt đẹp với phòng trần cao.`,
-                image: "/images/guides/color-ceiling.jpg",
+                image: "/images/blog/color-ceiling.jpg",
                 tips: ["Chỉ áp dụng cho phòng trần cao từ 3m trở lên"],
                 warnings: ["Phòng trần thấp sơn trần đậm sẽ gây ngột ngạt"],
             },
