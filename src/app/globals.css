@@ -1,5 +1,186 @@
 @import "tailwindcss";
 
+/* ============================================================
+   TAILWIND V4 — THEME: BẢNG MÀU SƠN XUÂN ĐÀO
+   Primary  : #4A1F08 (Nâu đậm)
+   Secondary: #F47C20 (Cam)
+   Accent   : #4A9AD4 (Xanh dương)
+   Accent2  : #C02A7A (Hồng)
+   ============================================================ */
+
+@theme {
+  /* ── Font ─────────────────────────────────────────────── */
+  --font-primary: var(--font-primary), "Be Vietnam Pro", sans-serif;
+
+  /* ── Brand / Primary: Nâu đậm ────────────────────────── */
+  --color-brand-50: #fdf8f5;
+  --color-brand-100: #f7eddf;
+  --color-brand-200: #eed9bd;
+  --color-brand-300: #ddb78f;
+  --color-brand-400: #c78d5a;
+  --color-brand-500: #7a3a14;
+  --color-brand-600: #5c2a0b;
+  --color-brand-700: #4A1F08;
+  --color-brand-800: #3a1806;
+  --color-brand-900: #2a1004;
+
+  /* ── Secondary / CTA: Cam ────────────────────────────── */
+  --color-secondary: #F47C20;
+  --color-secondary-light: #F9A05A;
+  --color-secondary-dark: #E06610;
+  --color-secondary-50: #fff7ef;
+  --color-secondary-100: #fde8d0;
+
+  /* ── Accent 1: Xanh dương ────────────────────────────── */
+  --color-accent: #4A9AD4;
+  --color-accent-light: #6DB3E4;
+  --color-accent-dark: #2f7fbf;
+
+  /* ── Accent 2: Hồng ─────────────────────────────────── */
+  --color-accent2: #C02A7A;
+  --color-accent2-light: #d94895;
+  --color-accent2-dark: #9a1f60;
+
+  /* ── Neutrals ─────────────────────────────────────────── */
+  --color-text-main: #333333;
+  --color-light: #F5F5F5;
+
+  /* ── Animation ────────────────────────────────────────── */
+  --animate-fadeIn: fadeIn 0.2s ease-out;
+  --animate-slideDown: slideDown 0.25s ease-out;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-primary), "Be Vietnam Pro", Arial, sans-serif;
+  color: #333333;
+  background-color: #ffffff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #F47C20;
+  outline-offset: 2px;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ddb78f;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F47C20;
+}
+
+/* ── Selection ─────────────────────────────────────────────── */
+::selection {
+  background-color: #fde8d0;
+  color: #4A1F08;
+}
+
+/* ============================================================
+   CONTAINER
+   ============================================================ */
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 4rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-inline: 5rem;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+.animate-fadeIn {
+  animation: var(--animate-fadeIn);
+}
+
+.animate-slideDown {
+  animation: var(--animate-slideDown);
+}
+
+.font-primary {
+  font-family: var(--font-primary), "Be Vietnam Pro", sans-serif;
+}
+
+/* ── Gradient helpers ──────────────────────────────────────── */
+.bg-brand-gradient {
+  background: linear-gradient(135deg, #4A1F08 0%, #5c2a0b 100%);
+}
+
+.bg-cta-gradient {
+  background: linear-gradient(135deg, #F47C20 0%, #E06610 100%);
 }

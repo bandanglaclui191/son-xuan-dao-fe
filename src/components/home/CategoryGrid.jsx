@@ -1,0 +1,37 @@
+import Link from "next/link";
+import Image from "next/image";
+import { SectionTitle } from "@/components/shared/SectionTitle";
+import { categories } from "@/data/categories";
+
+export function CategoryGrid() {
+  return (
+    <section className="py-16 bg-gray-50">
+      <div className="container mx-auto px-4">
+        <SectionTitle
+          title="Danh Mục Sản Phẩm"
+          subtitle="Đa dạng sản phẩm sơn cho mọi nhu cầu"
+        />
+
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-10">
+          {categories.map((cat) => (
+            <Link
+              key={cat.id}
+              href={`/san-pham/danh-muc/${cat.slug}`}
+              className="group bg-white rounded-2xl p-6 text-center shadow-sm
+                         hover:shadow-lg transition-all border border-gray-100
+                         hover:border-brand-200"
+            >
+              <div className="text-4xl mb-3">{cat.icon}</div>
+              <h3 className="font-semibold text-gray-900 group-hover:text-brand-600 transition">
+                {cat.name}
+              </h3>
+              <p className="text-sm text-gray-500 mt-1">
+                {cat.productCount} sản phẩm
+              </p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
