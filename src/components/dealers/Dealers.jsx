@@ -23,10 +23,10 @@ import {
 } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 
-/* ────────── SINGLE DEALER DATA ────────── */
+/* ---------- SINGLE DEALER DATA ---------- */
 const dealer = dealers[0];
 
-/* ────────── FLOATING PAINT DROPS ────────── */
+/* ---------- FLOATING PAINT DROPS ---------- */
 function FloatingDrops() {
     const [drops, setDrops] = useState([]);
 
@@ -65,7 +65,7 @@ function FloatingDrops() {
     );
 }
 
-/* ────────── ANIMATED COUNTER ────────── */
+/* ---------- ANIMATED COUNTER ---------- */
 function AnimatedCounter({ end, suffix = "", duration = 1500 }) {
     const [count, setCount] = useState(0);
     const ref = useRef(null);
@@ -103,7 +103,7 @@ function AnimatedCounter({ end, suffix = "", duration = 1500 }) {
     );
 }
 
-/* ────────── SERVICE CARD ────────── */
+/* ---------- SERVICE CARD ---------- */
 function ServiceCard({ icon: Icon, title, description, delay }) {
     return (
         <div
@@ -131,7 +131,7 @@ function ServiceCard({ icon: Icon, title, description, delay }) {
     );
 }
 
-/* ────────── INFO ROW ────────── */
+/* ---------- INFO ROW ---------- */
 function InfoRow({ icon: Icon, label, value, href, isLink }) {
     const Content = (
         <div className="flex items-start gap-4 group/row">
@@ -184,14 +184,14 @@ function InfoRow({ icon: Icon, label, value, href, isLink }) {
     return Content;
 }
 
-/* ────────── OPENING HOURS ────────── */
+/* ---------- OPENING HOURS ---------- */
 const openingHours = [
     { day: "Thứ 2 - Thứ 6", time: "7:30 - 17:30", isOpen: true },
     { day: "Thứ 7", time: "7:30 - 17:00", isOpen: true },
     { day: "Chủ nhật", time: "8:00 - 12:00", isOpen: true },
 ];
 
-/* ────────── MAIN COMPONENT ────────── */
+/* ---------- MAIN COMPONENT ---------- */
 export default function Dealers() {
     const [activeImage, setActiveImage] = useState(0);
 
@@ -220,7 +220,7 @@ export default function Dealers() {
 
     return (
         <main className="min-h-screen bg-gray-50">
-            {/* ═══════════════════ HERO ═══════════════════ */}
+            {/* ------------------- HERO ------------------- */}
             <section className="relative overflow-hidden bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900">
                 <FloatingDrops />
 
@@ -319,7 +319,7 @@ export default function Dealers() {
                 </div>
             </section>
 
-            {/* ═══════════════════ SHOWROOM DETAIL ═══════════════════ */}
+            {/* ------------------- SHOWROOM DETAIL ------------------- */}
             <section className="relative -mt-6 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
                     {/* ─── LEFT: Map + Gallery ─── */}
@@ -559,7 +559,7 @@ export default function Dealers() {
                 </div>
             </section>
 
-            {/* ═══════════════════ SERVICES ═══════════════════ */}
+            {/* ------------------- SERVICES ------------------- */}
             <section className="py-16 md:py-20 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {/* Section header */}
@@ -613,7 +613,7 @@ export default function Dealers() {
                 </div>
             </section>
 
-            {/* ═══════════════════ WHY CHOOSE US ═══════════════════ */}
+            {/* ------------------- WHY CHOOSE US ------------------- */}
             <section className="py-16 md:py-20 bg-gray-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -726,7 +726,7 @@ export default function Dealers() {
                 </div>
             </section>
 
-            {/* ═══════════════════ HOW TO GET HERE ═══════════════════ */}
+            {/* ------------------- HOW TO GET HERE ------------------- */}
             <section className="py-16 md:py-20 bg-white">
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
@@ -813,7 +813,7 @@ export default function Dealers() {
                 </div>
             </section>
 
-            {/* ═══════════════════ CTA: BECOME DEALER ═══════════════════ */}
+            {/* ------------------- CTA: BECOME DEALER ------------------- */}
             <section className="relative overflow-hidden">
                 {/* Background */}
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-800 via-brand-700 to-brand-900" />
