@@ -71,7 +71,7 @@ Tuy nhiên, không có phương thức truyền tải qua Internet nào đảm b
 • Từ chối cung cấp thông tin (một số dịch vụ có thể bị hạn chế)
 • Khiếu nại về cách xử lý thông tin cá nhân
 
-Để thực hiện, vui lòng liên hệ: info@sonabc.vn hoặc Hotline 0901 234 567.`,
+Để thực hiện, vui lòng liên hệ: khangvu1106@gmail.com hoặc Hotline 0938 619 734.`,
             },
             {
                 title: "7. Thay đổi chính sách",
@@ -84,12 +84,12 @@ Tuy nhiên, không có phương thức truyền tải qua Internet nào đảm b
         title: "Điều Khoản Sử Dụng",
         slug: "terms-of-service",
         icon: "FileText",
-        description: "Điều khoản và điều kiện khi sử dụng website và dịch vụ của Sơn ABC.",
+        description: "Điều khoản và điều kiện khi sử dụng website và dịch vụ của Sơn Xuân Đạo.",
         updatedAt: "2024-10-01",
         sections: [
             {
                 title: "1. Chấp nhận điều khoản",
-                content: `Bằng việc truy cập và sử dụng website sonabc.vn, bạn đồng ý tuân thủ các điều khoản sử dụng dưới đây. Nếu không đồng ý, vui lòng ngừng sử dụng website.`,
+                content: `Bằng việc truy cập và sử dụng website sonxuandao.vn, bạn đồng ý tuân thủ các điều khoản sử dụng dưới đây. Nếu không đồng ý, vui lòng ngừng sử dụng website.`,
             },
             {
                 title: "2. Sử dụng website",
@@ -110,7 +110,7 @@ Tuy nhiên, không có phương thức truyền tải qua Internet nào đảm b
 • Bảng màu, mã màu sơn
 • Bài viết hướng dẫn, tài liệu kỹ thuật
 
-Đều thuộc quyền sở hữu của Công ty TNHH Sơn ABC hoặc đối tác được uỷ quyền. Nghiêm cấm sao chép, sử dụng khi chưa có sự đồng ý bằng văn bản.`,
+Đều thuộc quyền sở hữu của Công ty TNHH Sơn Xuân Đạo hoặc đối tác được uỷ quyền. Nghiêm cấm sao chép, sử dụng khi chưa có sự đồng ý bằng văn bản.`,
             },
             {
                 title: "4. Thông tin sản phẩm",
@@ -138,12 +138,12 @@ Tuy nhiên, không có phương thức truyền tải qua Internet nào đảm b
         title: "Chính Sách Bảo Hành",
         slug: "warranty-policy",
         icon: "Shield",
-        description: "Điều kiện và thời hạn bảo hành cho các sản phẩm sơn ABC.",
+        description: "Điều kiện và thời hạn bảo hành cho các sản phẩm Sơn Xuân Đạo.",
         updatedAt: "2024-09-15",
         sections: [
             {
                 title: "1. Thời hạn bảo hành",
-                content: `Sơn ABC bảo hành sản phẩm theo từng dòng:
+                content: `Sơn Xuân Đạo bảo hành sản phẩm theo từng dòng:
 
 ┌─────────────────────────────┬──────────────┐
 │ Sản phẩm                    │ Bảo hành     │
@@ -162,7 +162,7 @@ Thời hạn cụ thể ghi trên bao bì từng sản phẩm.`,
             },
             {
                 title: "2. Phạm vi bảo hành",
-                content: `Sơn ABC bảo hành các lỗi do chất lượng sản phẩm:
+                content: `Sơn Xuân Đạo bảo hành các lỗi do chất lượng sản phẩm:
 
 Được bảo hành:
 • Phai màu bất thường (không do tác động bên ngoài)
@@ -183,14 +183,14 @@ KHÔNG bảo hành:
                 content: `Để được bảo hành, cần đáp ứng:
 
 • Có hoá đơn mua hàng hoặc chứng từ chứng minh nguồn gốc
-• Thi công theo đúng hướng dẫn kỹ thuật của Sơn ABC (TDS)
+• Thi công theo đúng hướng dẫn kỹ thuật của Sơn Xuân Đạo (TDS)
 • Sử dụng đúng hệ sơn: sơn lót + sơn phủ cùng hãng
 • Bề mặt thi công đáp ứng yêu cầu kỹ thuật
 • Thông báo lỗi trong thời hạn bảo hành`,
             },
             {
                 title: "4. Quy trình bảo hành",
-                content: `Bước 1: Liên hệ Hotline 0901 234 567 hoặc gửi form liên hệ
+                content: `Bước 1: Liên hệ Hotline 0938 619 734 hoặc gửi form liên hệ
 Bước 2: Cung cấp hình ảnh, thông tin sản phẩm, hoá đơn mua hàng
 Bước 3: Đội ngũ kỹ thuật kiểm tra (tại chỗ nếu cần)
 Bước 4: Xác nhận bảo hành và phương án xử lý
@@ -200,7 +200,7 @@ Thời gian xử lý: 3-7 ngày làm việc kể từ khi xác nhận bảo hàn
             },
             {
                 title: "5. Hình thức bảo hành",
-                content: `Tuỳ mức độ lỗi, Sơn ABC sẽ áp dụng:
+                content: `Tuỳ mức độ lỗi, Sơn Xuân Đạo sẽ áp dụng:
 
 • Cung cấp sơn mới thay thế (miễn phí)
 • Hỗ trợ nhân công thi công lại (tuỳ trường hợp)
@@ -220,7 +220,7 @@ Lưu ý: Chi phí nhân công thi công lại sẽ được thoả thuận cụ 
         sections: [
             {
                 title: "1. Khu vực giao hàng",
-                content: `Sơn ABC giao hàng trên toàn quốc thông qua:
+                content: `Sơn Xuân Đạo giao hàng trên toàn quốc thông qua:
 
 • Đội xe tải chuyên dụng (nội thành TP.HCM, Hà Nội, Đà Nẵng)
 • Đối tác vận chuyển uy tín (các tỉnh thành khác)
@@ -274,7 +274,7 @@ Nếu phát hiện hàng hư hỏng hoặc sai, từ chối nhận và liên h�
         sections: [
             {
                 title: "1. Điều kiện đổi trả",
-                content: `Sơn ABC chấp nhận đổi trả trong các trường hợp:
+                content: `Sơn Xuân Đạo chấp nhận đổi trả trong các trường hợp:
 
 Được đổi trả:
 • Sản phẩm bị lỗi từ nhà sản xuất (vón cục, phân lớp, sai màu lô)
@@ -297,7 +297,7 @@ KHÔNG đổi trả:
             },
             {
                 title: "3. Quy trình đổi trả",
-                content: `Bước 1: Liên hệ Hotline 0901 234 567 trong thời hạn đổi trả
+                content: `Bước 1: Liên hệ Hotline 0938 619 734 trong thời hạn đổi trả
 Bước 2: Cung cấp hình ảnh sản phẩm lỗi + hoá đơn mua hàng
 Bước 3: Nhân viên xác nhận đổi trả (trong 24 giờ)
 Bước 4: Thu hồi sản phẩm lỗi
@@ -306,7 +306,7 @@ Bước 5: Giao sản phẩm mới hoặc hoàn tiền (2-5 ngày làm việc)`,
             {
                 title: "4. Hoàn tiền",
                 content: `• Hoàn tiền 100% giá trị sản phẩm lỗi
-• Hoàn phí vận chuyển nếu lỗi từ phía Sơn ABC
+• Hoàn phí vận chuyển nếu lỗi từ phía Sơn Xuân Đạo
 • Hình thức: chuyển khoản ngân hàng hoặc tiền mặt
 • Thời gian xử lý: 3-5 ngày làm việc sau khi xác nhận`,
             },
@@ -322,19 +322,19 @@ Bước 5: Giao sản phẩm mới hoặc hoàn tiền (2-5 ngày làm việc)`,
         sections: [
             {
                 title: "1. Hình thức thanh toán",
-                content: `Sơn ABC chấp nhận các hình thức thanh toán:
-
-Tiền mặt
-• Thanh toán khi nhận hàng (COD)
-• Thanh toán tại showroom / đại lý
-
-Chuyển khoản ngân hàng
-• Ngân hàng Vietcombank: 0123456789 - Công ty TNHH Sơn ABC
-• Ngân hàng Techcombank: 9876543210 - Công ty TNHH Sơn ABC
-• Nội dung CK: [Tên] - [SĐT] - [Mã đơn hàng]
-
-Thanh toán online
-• VNPay, MoMo, ZaloPay (sắp ra mắt)`,
+                content: `Sơn Xuân Đạo chấp nhận các hình thức thanh toán:
+    
+    Tiền mặt
+    • Thanh toán khi nhận hàng (COD)
+    • Thanh toán tại showroom / đại lý
+    
+    Chuyển khoản ngân hàng
+    • Ngân hàng Vietcombank: 0123456789 - Công ty TNHH Sơn Xuân Đạo
+    • Ngân hàng Techcombank: 9876543210 - Công ty TNHH Sơn Xuân Đạo
+    • Nội dung CK: [Tên] - [SĐT] - [Mã đơn hàng]
+    
+    Thanh toán online
+    • VNPay, MoMo, ZaloPay (sắp ra mắt)`,
             },
             {
                 title: "2. Thanh toán công trình",

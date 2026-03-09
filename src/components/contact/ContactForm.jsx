@@ -35,8 +35,9 @@ export function ContactForm() {
         if (!form.name.trim() || form.name.trim().length < 2)
             errs.name = "Vui lòng nhập họ tên (ít nhất 2 ký tự)";
 
-        if (!form.phone.trim() || !/^(0[1-9])\d{8}$/.test(form.phone.trim()))
-            errs.phone = "Số điện thoại không hợp lệ (VD: 0901234567)";
+        if (!form.phone.trim()) errs.phone = "Vui lòng nhập số điện thoại";
+        else if (!/^(0[1-9])\d{8}$/.test(form.phone.trim().replace(/\s/g, '')))
+            errs.phone = "Số điện thoại không hợp lệ (VD: 0938 619 734)";
 
         if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
             errs.email = "Email không hợp lệ";
@@ -172,7 +173,7 @@ export function ContactForm() {
                             onChange={handleChange}
                             onFocus={() => setFocused("phone")}
                             onBlur={() => setFocused(null)}
-                            placeholder="0901 234 567"
+                            placeholder="0938 619 734"
                             className={cn(
                                 "w-full px-4 py-3 rounded-xl border-2 transition-all outline-none",
                                 errors.phone

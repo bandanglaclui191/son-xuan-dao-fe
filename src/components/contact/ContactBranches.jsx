@@ -9,7 +9,7 @@ export function ContactBranches() {
             <div className="container mx-auto px-4">
                 <SectionTitle
                     title="Hệ Thống Chi Nhánh"
-                    subtitle="Sơn ABC có mặt trên khắp cả nước, luôn sẵn sàng phục vụ bạn"
+                    subtitle="Sơn Xuân Đạo có mặt trên khắp cả nước, luôn sẵn sàng phục vụ bạn"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">

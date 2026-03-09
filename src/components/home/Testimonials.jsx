@@ -26,7 +26,7 @@ export function Testimonials() {
             <div className="container mx-auto px-4">
                 <SectionTitle
                     title="Khách Hàng Nói Gì?"
-                    subtitle="Hàng nghìn khách hàng tin tưởng và yêu thích sơn ABC"
+                    subtitle="Hàng nghìn khách hàng tin tưởng và yêu thích sơn Xuân Đạo"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">

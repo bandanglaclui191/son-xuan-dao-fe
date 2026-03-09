@@ -29,7 +29,7 @@ export function WhyChooseUs() {
     <section className="py-16 bg-brand-800 text-white">
       <div className="container mx-auto px-4">
         <SectionTitle
-          title="Tại Sao Chọn Sơn ABC?"
+          title="Tại Sao Chọn Sơn Xuân Đạo?"
           subtitle="Đồng hành cùng hàng triệu gia đình Việt"
           light
         />

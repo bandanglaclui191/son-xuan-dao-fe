@@ -4,21 +4,34 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Sparkles, ArrowRight } from "lucide-react";
+import {
+  ChevronDown,
+  Sparkles,
+  ArrowRight,
+  Home,
+  Building,
+  Droplets,
+  Paintbrush,
+  TreePine,
+  BrickWall,
+  Package,
+  Palette,
+  Target
+} from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 // Icon mapping cho dropdown (tuỳ chỉnh theo menu)
 const menuIcons = {
-  "/products/category/interior": "🏠",
-  "/products/category/exterior": "🏢",
-  "/products/category/waterproof": "💧",
-  "/products/category/primer": "🖌️",
-  "/products/category/wood-metal": "🪵",
-  "/products/category/putty": "🧱",
-  "/products": "📦",
-  "/colors": "🎨",
-  "/colors/mixer": "🎯",
+  "/products/category/interior": <Home size={18} />,
+  "/products/category/exterior": <Building size={18} />,
+  "/products/category/waterproof": <Droplets size={18} />,
+  "/products/category/primer": <Paintbrush size={18} />,
+  "/products/category/wood-metal": <TreePine size={18} />,
+  "/products/category/putty": <BrickWall size={18} />,
+  "/products": <Package size={18} />,
+  "/colors": <Palette size={18} />,
+  "/colors/mixer": <Target size={18} />,
 };
 
 export function Navbar() {

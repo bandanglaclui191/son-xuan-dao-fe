@@ -1,7 +1,7 @@
 import { Phone, Mail, Clock } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 
-export function ContactHero() {
+export function ContactHero({ children }) {
     const { contact } = siteConfig;
 
     return (
@@ -25,7 +25,8 @@ export function ContactHero() {
             />
 
             <div className="container mx-auto px-4 relative z-10">
-                <div className="max-w-3xl mx-auto text-center">
+                {children}
+                <div className="max-w-3xl mx-auto text-center mt-6">
                     <p className="text-secondary font-medium mb-3 tracking-wider uppercase text-sm">
                         Liên hệ với chúng tôi
                     </p>

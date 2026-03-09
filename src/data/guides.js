@@ -47,7 +47,7 @@ export const guides = [
                 content: `Kiểm tra toàn bộ bề mặt tường. Xác định các vấn đề như: nứt, bong tróc, 
           ẩm mốc, rêu phong. Dùng bay hoặc bàn chải sắt cạo sạch lớp sơn cũ bong tróc.
           Nếu tường mới xây, cần đợi ít nhất 28 ngày để bê tông khô hoàn toàn.`,
-                image: "/images/guides/step-1-chuan-bi.jpg",
+                image: "/images/blog/step-1-chuan-bi.jpg",
                 tips: [
                     "Kiểm tra độ ẩm tường bằng cách dán miếng nilon, nếu sau 24h có hơi nước thì tường chưa đủ khô",
                     "Tường mới cần chờ tối thiểu 4 tuần trước khi sơn",
@@ -62,7 +62,7 @@ export const guides = [
                 content: `Dùng bột trét tường (matit) trét kín các vết nứt, lỗ đinh, khuyết tật trên 
           tường. Trét 2-3 lớp mỏng, mỗi lớp cách nhau 2-4 giờ. Sau khi bột trét khô hoàn toàn 
           (khoảng 24 giờ), dùng giấy nhám P180 chà nhẵn bề mặt.`,
-                image: "/images/guides/step-2-tret-bot.jpg",
+                image: "/images/blog/step-2-tret-bot.jpg",
                 tips: [
                     "Trét nhiều lớp mỏng tốt hơn 1 lớp dày",
                     "Chà nhám theo chuyển động tròn đều tay",
@@ -76,7 +76,7 @@ export const guides = [
                 content: `Quét sạch bụi bột trét bằng chổi mềm hoặc khăn ẩm. Dùng băng keo giấy dán 
           viền cửa sổ, ổ điện, chân tường, những nơi không muốn dính sơn. Trải bạt phủ sàn nhà 
           và đồ nội thất.`,
-                image: "/images/guides/step-3-che-chan.jpg",
+                image: "/images/blog/step-3-che-chan.jpg",
                 tips: [
                     "Dán băng keo thẳng, ấn chặt viền để sơn không chui vào",
                     "Tháo nắp ổ điện, công tắc trước khi sơn",
@@ -89,7 +89,7 @@ export const guides = [
                 content: `Khuấy đều sơn lót, pha thêm 5-10% nước sạch. Dùng cọ sơn viền góc, quanh 
           ổ điện, cửa sổ trước. Sau đó dùng rulo lăn đều sơn lót lên toàn bộ bề mặt tường. 
           Sơn lót giúp chống kiềm, tăng độ bám dính và tiết kiệm sơn phủ.`,
-                image: "/images/guides/step-4-son-lot.jpg",
+                image: "/images/blog/step-4-son-lot.jpg",
                 tips: [
                     "Sơn lót rất quan trọng, KHÔNG được bỏ qua bước này",
                     "Lăn rulo theo hình chữ W để sơn đều",
@@ -105,7 +105,7 @@ export const guides = [
                 content: `Khuấy đều sơn phủ, pha thêm 5-10% nước sạch cho lớp đầu tiên. Sơn viền góc 
           bằng cọ trước, sau đó lăn rulo toàn bộ bề mặt. Lăn theo một hướng thống nhất, tránh 
           lăn đi lăn lại quá nhiều.`,
-                image: "/images/guides/step-5-son-phu-1.jpg",
+                image: "/images/blog/step-5-son-phu-1.jpg",
                 tips: [
                     "Lăn rulo từ trên xuống dưới, phủ đều không để sót",
                     "Không nhúng quá nhiều sơn vào rulo, tránh chảy giọt",
@@ -119,7 +119,7 @@ export const guides = [
                 content: `Sau khi lớp 1 khô hoàn toàn (tối thiểu 2 giờ, tốt nhất 4 giờ), tiến hành 
           sơn lớp 2. Lớp này pha ít nước hơn (0-5%) để đạt độ phủ tốt nhất. Kỹ thuật lăn 
           tương tự lớp 1.`,
-                image: "/images/guides/step-6-son-phu-2.jpg",
+                image: "/images/blog/step-6-son-phu-2.jpg",
                 tips: [
                     "Lớp 2 pha ít nước hơn lớp 1 để màu đậm và phủ tốt",
                     "Kiểm tra kỹ dưới ánh sáng trước khi sơn lớp 2",
@@ -135,7 +135,7 @@ export const guides = [
                 content: `Sau khi sơn khô (24 giờ), nhẹ nhàng gỡ băng keo giấy. Kiểm tra toàn bộ bề mặt, 
           sửa chữa những chỗ chưa hoàn hảo. Thu dọn bạt phủ, vệ sinh dụng cụ bằng nước sạch ngay 
           sau khi dùng.`,
-                image: "/images/guides/step-7-hoan-thien.jpg",
+                image: "/images/blog/step-7-hoan-thien.jpg",
                 tips: [
                     "Gỡ băng keo khi sơn còn hơi ướt sẽ đẹp hơn",
                     "Giữ lại một ít sơn thừa để sửa chữa sau này",
@@ -165,7 +165,7 @@ export const guides = [
         relatedProducts: ["1", "4"],   // product IDs
         relatedGuides: ["2", "5"],     // guide IDs
         seo: {
-            title: "Hướng dẫn sơn tường nhà từ A-Z | Sơn ABC",
+            title: "Hướng dẫn sơn tường nhà từ A-Z | Sơn Xuân Đạo",
             description:
                 "Hướng dẫn chi tiết cách sơn tường nhà đúng kỹ thuật cho người mới bắt đầu...",
         },
@@ -197,7 +197,7 @@ export const guides = [
                 content: `Phòng khách là nơi tiếp khách, sinh hoạt chung nên cần chọn sơn bền, 
           dễ lau chùi. Nên dùng sơn cao cấp chống bám bẩn, độ bóng bán bóng (semi-gloss) 
           hoặc mờ (matt) tuỳ phong cách. Màu sáng như trắng ngà, be nhạt giúp phòng rộng hơn.`,
-                image: "/images/guides/room-living.jpg",
+                image: "/images/blog/room-living.jpg",
                 tips: [
                     "Sơn bán bóng dễ lau chùi hơn sơn mờ",
                     "Màu trung tính (be, xám nhạt) dễ phối đồ nội thất",
@@ -211,7 +211,7 @@ export const guides = [
                 content: `Phòng ngủ cần sự yên tĩnh, thư giãn. Ưu tiên sơn không mùi, kháng khuẩn. 
           Chọn độ bóng mờ (matt/flat) tạo cảm giác ấm áp. Gam màu pastel nhẹ nhàng như xanh 
           nhạt, hồng phấn, lavender rất phù hợp.`,
-                image: "/images/guides/room-bedroom.jpg",
+                image: "/images/blog/room-bedroom.jpg",
                 tips: [
                     "Sơn không mùi, kháng khuẩn đặc biệt quan trọng cho phòng trẻ em",
                     "Tránh màu quá sáng hoặc quá đậm gây khó ngủ",
@@ -225,7 +225,7 @@ export const guides = [
                 content: `Nhà bếp tiếp xúc nhiều với dầu mỡ, hơi nước. Chọn sơn chống bám bẩn cao cấp, 
           độ bóng bán bóng hoặc bóng (gloss) để dễ lau chùi. Màu sáng giúp bếp thoáng, 
           sạch sẽ.`,
-                image: "/images/guides/room-kitchen.jpg",
+                image: "/images/blog/room-kitchen.jpg",
                 tips: [
                     "Sơn bóng (gloss) dễ lau nhất nhưng lộ khuyết điểm tường",
                     "Gạch ốp tường khu bếp nấu, chỉ sơn phần tường còn lại",
@@ -238,7 +238,7 @@ export const guides = [
                 content: `Nhà vệ sinh có độ ẩm cao nhất trong nhà. Bắt buộc dùng sơn chống ẩm, 
           kháng khuẩn, chống nấm mốc. Sơn bán bóng hoặc bóng. Phần dưới nên ốp gạch, 
           phần trên mới sơn.`,
-                image: "/images/guides/room-bathroom.jpg",
+                image: "/images/blog/room-bathroom.jpg",
                 tips: [
                     "Sơn chống thấm cho trần nhà vệ sinh tầng dưới",
                     "Đảm bảo thông gió tốt để sơn bền hơn",
@@ -257,7 +257,7 @@ export const guides = [
         relatedProducts: ["1", "2"],
         relatedGuides: ["1", "3"],
         seo: {
-            title: "Cách chọn sơn nội thất phù hợp cho từng phòng | Sơn ABC",
+            title: "Cách chọn sơn nội thất phù hợp cho từng phòng | Sơn Xuân Đạo",
             description: "Hướng dẫn chọn sơn nội thất...",
         },
     },
@@ -294,7 +294,7 @@ export const guides = [
                 title: "Xác định nguyên nhân ẩm mốc",
                 content: `Tìm và xác định nguyên nhân gây ẩm: thấm dột từ mái, thấm ngược từ nền, 
           ống nước rò rỉ, hoặc thiếu thông gió. Phải xử lý nguyên nhân gốc trước khi sơn lại.`,
-                image: "/images/guides/mold-step-1.jpg",
+                image: "/images/blog/mold-step-1.jpg",
                 tips: [
                     "Nếu ẩm do thấm dột, phải sửa mái/chống thấm trước",
                     "Ẩm ngược từ nền cần xử lý chống thấm chân tường",
@@ -308,7 +308,7 @@ export const guides = [
                 title: "Cạo sạch lớp sơn cũ bị mốc",
                 content: `Dùng bay, bàn chải sắt cạo sạch toàn bộ lớp sơn bong tróc, mốc đen. 
           Cạo rộng hơn vùng bị mốc khoảng 20-30cm để đảm bảo sạch hoàn toàn.`,
-                image: "/images/guides/mold-step-2.jpg",
+                image: "/images/blog/mold-step-2.jpg",
                 tips: [],
                 warnings: [
                     "Đeo khẩu trang và găng tay khi xử lý mốc",
@@ -321,7 +321,7 @@ export const guides = [
                 content: `Pha dung dịch nước Javel với nước theo tỷ lệ 1:3. Dùng bàn chải chà 
           lên vùng bị mốc, để 15-20 phút rồi rửa sạch bằng nước. Để tường khô hoàn toàn 
           (2-3 ngày). Có thể dùng dung dịch chống mốc chuyên dụng.`,
-                image: "/images/guides/mold-step-3.jpg",
+                image: "/images/blog/mold-step-3.jpg",
                 tips: [
                     "Dung dịch chống mốc chuyên dụng hiệu quả hơn Javel",
                     "Đảm bảo phòng thông thoáng khi xử lý",
@@ -333,7 +333,7 @@ export const guides = [
                 title: "Sơn chống thấm và sơn lại",
                 content: `Sau khi tường khô: sơn 1 lớp chống thấm (nếu cần) → 1 lớp sơn lót chống kiềm 
           → 2 lớp sơn phủ. Chọn sơn có tính năng kháng khuẩn, chống nấm mốc.`,
-                image: "/images/guides/mold-step-4.jpg",
+                image: "/images/blog/mold-step-4.jpg",
                 tips: [
                     "Sơn có chứa chất chống nấm mốc sẽ ngăn ngừa tái phát",
                     "Duy trì thông gió tốt sau khi sơn",
@@ -350,7 +350,7 @@ export const guides = [
         relatedProducts: ["3"],
         relatedGuides: ["1", "4"],
         seo: {
-            title: "Xử lý tường ẩm mốc trước khi sơn lại | Sơn ABC",
+            title: "Xử lý tường ẩm mốc trước khi sơn lại | Sơn Xuân Đạo",
             description: "Hướng dẫn xử lý ẩm mốc...",
         },
     },
@@ -387,7 +387,7 @@ export const guides = [
                 title: "Vệ sinh bề mặt sân thượng",
                 content: `Quét sạch rác, bụi bẩn, rêu mốc. Dùng máy rửa áp lực hoặc chổi cứng 
           chà sạch bề mặt. Xử lý các vết nứt bằng keo chống thấm hoặc vữa chuyên dụng.`,
-                image: "/images/guides/waterproof-step-1.jpg",
+                image: "/images/blog/waterproof-step-1.jpg",
                 tips: ["Đợi sân thượng khô ráo hoàn toàn, tránh thi công mùa mưa"],
                 warnings: ["Kiểm tra dự báo thời tiết, cần ít nhất 3 ngày không mưa"],
             },
@@ -397,7 +397,7 @@ export const guides = [
                 content: `Mở rộng vết nứt thành rãnh hình chữ V bằng máy mài. Làm sạch rãnh, 
           quét lớp sơn lót rồi trám bằng keo chống thấm PU. Dán lưới gia cường lên 
           các vết nứt lớn và mối nối tường-sàn.`,
-                image: "/images/guides/waterproof-step-2.jpg",
+                image: "/images/blog/waterproof-step-2.jpg",
                 tips: ["Mối nối tường-sàn là điểm yếu nhất, cần xử lý kỹ"],
                 warnings: [],
             },
@@ -406,7 +406,7 @@ export const guides = [
                 title: "Sơn lót chống thấm",
                 content: `Quét 1 lớp sơn lót chống thấm chuyên dụng, phủ đều toàn bộ bề mặt. 
           Sơn lót giúp tăng độ bám dính cho lớp sơn chống thấm chính.`,
-                image: "/images/guides/waterproof-step-3.jpg",
+                image: "/images/blog/waterproof-step-3.jpg",
                 tips: ["Đợi sơn lót khô 4-6 giờ trước khi sơn lớp tiếp"],
                 warnings: [],
             },
@@ -416,7 +416,7 @@ export const guides = [
                 content: `Sơn 3 lớp chống thấm, mỗi lớp vuông góc với lớp trước (lớp 1 dọc, 
           lớp 2 ngang, lớp 3 dọc). Mỗi lớp cách nhau 4-6 giờ. Sơn phủ lên tường 
           cao 20-30cm.`,
-                image: "/images/guides/waterproof-step-4.jpg",
+                image: "/images/blog/waterproof-step-4.jpg",
                 tips: [
                     "3 lớp mỏng tốt hơn 1 lớp dày",
                     "Sơn vuông góc giúp kín nước tuyệt đối",
@@ -434,7 +434,7 @@ export const guides = [
         relatedProducts: ["3"],
         relatedGuides: ["1", "3"],
         seo: {
-            title: "Sơn chống thấm sân thượng đúng cách | Sơn ABC",
+            title: "Sơn chống thấm sân thượng đúng cách | Sơn Xuân Đạo",
             description: "Hướng dẫn thi công sơn chống thấm sân thượng...",
         },
     },
@@ -512,7 +512,7 @@ export const guides = [
         relatedProducts: ["1"],
         relatedGuides: ["2"],
         seo: {
-            title: "5 cách phối màu sơn phòng khách đẹp 2024 | Sơn ABC",
+            title: "5 cách phối màu sơn phòng khách đẹp 2024 | Sơn Xuân Đạo",
             description: "Gợi ý phối màu sơn...",
         },
     },
@@ -542,7 +542,7 @@ export const guides = [
                 title: "Đóng kín nắp thùng sơn",
                 content: `Lau sạch rãnh nắp thùng sơn. Đặt miếng nilon lên miệng thùng rồi đậy nắp chặt. 
           Dùng búa cao su gõ nhẹ quanh nắp để kín hoàn toàn.`,
-                image: "/images/guides/store-step-1.jpg",
+                image: "/images/blog/store-step-1.jpg",
                 tips: ["Đặt ngược thùng sơn 1 lần để sơn bịt kín viền nắp"],
                 warnings: [],
             },
@@ -551,7 +551,7 @@ export const guides = [
                 title: "Lưu trữ nơi mát, khô ráo",
                 content: `Để thùng sơn nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. 
           Nhiệt độ lý tưởng 10-30°C. Không để gần nguồn nhiệt.`,
-                image: "/images/guides/store-step-2.jpg",
+                image: "/images/blog/store-step-2.jpg",
                 tips: [
                     "Ghi mã màu, ngày mở thùng lên nắp để tiện tra cứu",
                     "Sơn gốc nước bảo quản tốt dùng được 1-2 năm",
@@ -568,7 +568,7 @@ export const guides = [
         relatedProducts: [],
         relatedGuides: ["1"],
         seo: {
-            title: "Bảo quản sơn thừa đúng cách | Sơn ABC",
+            title: "Bảo quản sơn thừa đúng cách | Sơn Xuân Đạo",
             description: "Hướng dẫn bảo quản sơn...",
         },
     },

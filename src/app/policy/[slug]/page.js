@@ -45,6 +45,7 @@ export default async function PolicyDetailPage({ params }) {
 
                 <div className="container mx-auto px-4 relative z-10">
                     <Breadcrumb
+                        variant="dark"
                         items={[
                             { label: "Trang chủ", href: "/" },
                             { label: "Chính sách", href: "/policy" },

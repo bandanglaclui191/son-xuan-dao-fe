@@ -8,24 +8,27 @@ import { ContactFAQ } from "@/components/contact/ContactFAQ";
 import { ContactCTA } from "@/components/contact/ContactCTA";
 
 export const metadata = {
-    title: "Liên Hệ",
+    title: "Liên Hệ - Sơn Xuân Đạo",
     description:
-        "Liên hệ Sơn ABC - Tư vấn miễn phí, báo giá nhanh. Hotline: 0901 234 567. Địa chỉ: 123 Đường ABC, Quận 1, TP.HCM.",
+        "Liên hệ Sơn Xuân Đạo - Tư vấn miễn phí, báo giá nhanh. Hotline: 0938 619 734. Địa chỉ: 361 PHẠM VĂN CHIÊU PHƯỜNG AN HỘI TÂY TPHCM.",
 };
 
 export default function ContactPage() {
     return (
         <>
-            <ContactHero />
+            <ContactHero>
+                <Breadcrumb
+                    variant="dark"
+                    className="justify-center"
+                    items={[
+                        { label: "Trang chủ", href: "/" },
+                        { label: "Liên hệ" },
+                    ]}
+                />
+            </ContactHero>
 
             <section className="py-12 lg:py-20">
                 <div className="container mx-auto px-4">
-                    <Breadcrumb
-                        items={[
-                            { label: "Trang chủ", href: "/" },
-                            { label: "Liên hệ" },
-                        ]}
-                    />
 
                     {/* Info Cards + Form */}
                     <div className="mt-8 grid grid-cols-1 lg:grid-cols-5 gap-10">

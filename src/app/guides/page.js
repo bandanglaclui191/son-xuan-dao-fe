@@ -25,6 +25,14 @@ export default async function GuidesPage({ searchParams }) {
                 </div>
 
                 <div className="container mx-auto px-4 relative z-10 text-center">
+                    <Breadcrumb
+                        variant="dark"
+                        className="justify-center mb-6"
+                        items={[
+                            { label: "Trang chủ", href: "/" },
+                            { label: "Hướng dẫn" },
+                        ]}
+                    />
                     <p className="text-secondary font-medium mb-3 tracking-wider uppercase text-sm">
                         Kiến thức sơn
                     </p>
@@ -41,12 +49,6 @@ export default async function GuidesPage({ searchParams }) {
             {/* Content */}
             <section className="py-12 lg:py-16">
                 <div className="container mx-auto px-4">
-                    <Breadcrumb
-                        items={[
-                            { label: "Trang chủ", href: "/" },
-                            { label: "Hướng dẫn" },
-                        ]}
-                    />
                     <GuideList
                         activeCategory={activeCategory}
                         searchQuery={searchQuery}

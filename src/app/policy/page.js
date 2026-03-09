@@ -8,7 +8,7 @@ import { PolicyIcon } from "@/components/policy/PolicyIcon";
 export const metadata = {
     title: "Chính Sách",
     description:
-        "Chính sách bảo mật, bảo hành, giao hàng, đổi trả và thanh toán tại Sơn ABC.",
+        "Chính sách bảo mật, bảo hành, giao hàng, đổi trả và thanh toán tại Sơn Xuân Đạo.",
 };
 
 export default function PolicyListPage() {
@@ -32,6 +32,14 @@ export default function PolicyListPage() {
                 </div>
 
                 <div className="container mx-auto px-4 relative z-10 text-center">
+                    <Breadcrumb
+                        variant="dark"
+                        className="justify-center mb-6"
+                        items={[
+                            { label: "Trang chủ", href: "/" },
+                            { label: "Chính sách" },
+                        ]}
+                    />
                     <div
                         className="w-16 h-16 bg-white/10 backdrop-blur-sm rounded-2xl
                        flex items-center justify-center mx-auto mb-6"
@@ -43,7 +51,7 @@ export default function PolicyListPage() {
                     </h1>
                     <p className="text-gray-400 max-w-xl mx-auto text-lg">
                         Cam kết minh bạch, bảo vệ quyền lợi khách hàng là ưu tiên hàng đầu
-                        của Sơn ABC.
+                        của Sơn Xuân Đạo.
                     </p>
                 </div>
             </section>
@@ -51,13 +59,6 @@ export default function PolicyListPage() {
             {/* Policy Cards */}
             <section className="py-12 lg:py-20">
                 <div className="container mx-auto px-4">
-                    <Breadcrumb
-                        items={[
-                            { label: "Trang chủ", href: "/" },
-                            { label: "Chính sách" },
-                        ]}
-                    />
-
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
                         {policies.map((policy) => (
                             <Link

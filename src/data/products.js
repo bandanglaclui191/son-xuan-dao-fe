@@ -1,20 +1,20 @@
 export const products = [
   {
     id: "1",
-    name: "Sơn Nội Thất Cao Cấp ABC Premium",
-    slug: "son-noi-that-cao-cap-abc-premium",
+    name: "Sơn Nội Thất Cao Cấp Xuân Đạo Premium",
+    slug: "son-noi-that-cao-cap-xuan-dao-premium",
     categoryId: "son-noi-that",
     categoryName: "Sơn Nội Thất",
     shortDescription: "Chống bám bẩn, kháng khuẩn 99.9%, bền màu 10 năm",
     description: `
-      Sơn nội thất cao cấp ABC Premium với công nghệ Silver Ion kháng khuẩn,
+      Sơn nội thất cao cấp Xuân Đạo Premium với công nghệ Silver Ion kháng khuẩn,
       chống bám bẩn vượt trội. Lớp màng sơn mịn, dễ lau chùi, không mùi,
       an toàn cho sức khỏe gia đình bạn.
     `,
     images: [
-      { url: "/images/products/premium-1.jpg", alt: "Sơn ABC Premium", isPrimary: true },
-      { url: "/images/products/premium-2.jpg", alt: "Sơn ABC Premium thùng 18L" },
-      { url: "/images/products/premium-3.jpg", alt: "Thi công sơn ABC Premium" },
+      { url: "/images/products/premium-1.jpg", alt: "Sơn Xuân Đạo Premium", isPrimary: true },
+      { url: "/images/products/premium-2.jpg", alt: "Sơn Xuân Đạo Premium thùng 18L" },
+      { url: "/images/products/premium-3.jpg", alt: "Thi công sơn Xuân Đạo Premium" },
     ],
     price: { min: 450000, max: 2800000 },
     sizes: [
@@ -49,24 +49,24 @@ export const products = [
     isFeatured: true,
     isNew: false,
     seo: {
-      title: "Sơn Nội Thất Cao Cấp ABC Premium - Chống Bám Bẩn, Kháng Khuẩn",
-      description: "Sơn nội thất cao cấp ABC Premium...",
+      title: "Sơn Nội Thất Cao Cấp Xuân Đạo Premium - Chống Bám Bẩn, Kháng Khuẩn",
+      description: "Sơn nội thất cao cấp Xuân Đạo Premium...",
     },
   },
   {
     id: "2",
-    name: "Sơn Ngoại Thất Siêu Bền ABC Shield",
-    slug: "son-ngoai-that-sieu-ben-abc-shield",
+    name: "Sơn Ngoại Thất Siêu Bền Xuân Đạo Shield",
+    slug: "son-ngoai-that-sieu-ben-xuan-dao-shield",
     categoryId: "son-ngoai-that",
     categoryName: "Sơn Ngoại Thất",
     shortDescription: "Chống nắng, chống mưa, bền màu 15 năm",
     description: `
-      Sơn ngoại thất ABC Shield với công nghệ chống tia UV, chống rêu mốc,
+      Sơn ngoại thất Xuân Đạo Shield với công nghệ chống tia UV, chống rêu mốc,
       chống phai màu. Bảo vệ tường ngoài trời trong mọi điều kiện thời tiết.
     `,
     images: [
-      { url: "/images/products/shield-1.jpg", alt: "Sơn ABC Shield", isPrimary: true },
-      { url: "/images/products/shield-2.jpg", alt: "Sơn ABC Shield 5L" },
+      { url: "/images/products/shield-1.jpg", alt: "Sơn Xuân Đạo Shield", isPrimary: true },
+      { url: "/images/products/shield-2.jpg", alt: "Sơn Xuân Đạo Shield 5L" },
     ],
     price: { min: 520000, max: 3200000 },
     sizes: [
@@ -95,21 +95,21 @@ export const products = [
     isFeatured: true,
     isNew: true,
     seo: {
-      title: "Sơn Ngoại Thất ABC Shield - Siêu Bền, Chống UV",
-      description: "Sơn ngoại thất ABC Shield...",
+      title: "Sơn Ngoại Thất Xuân Đạo Shield - Siêu Bền, Chống UV",
+      description: "Sơn ngoại thất Xuân Đạo Shield...",
     },
   },
   {
     id: "3",
-    name: "Sơn Chống Thấm ABC WaterSeal",
-    slug: "son-chong-tham-abc-waterseal",
+    name: "Sơn Chống Thấm Xuân Đạo WaterSeal",
+    slug: "son-chong-tham-xuan-dao-waterseal",
     categoryId: "son-chong-tham",
     categoryName: "Sơn Chống Thấm",
     shortDescription: "Chống thấm đàn hồi, che phủ vết nứt 2mm",
-    description: `Sơn chống thấm đàn hồi ABC WaterSeal, bịt kín vết nứt tới 2mm,
+    description: `Sơn chống thấm đàn hồi Xuân Đạo WaterSeal, bịt kín vết nứt tới 2mm,
       bảo vệ công trình khỏi ngấm nước hiệu quả.`,
     images: [
-      { url: "/images/products/waterseal-1.jpg", alt: "Sơn chống thấm ABC", isPrimary: true },
+      { url: "/images/products/waterseal-1.jpg", alt: "Sơn chống thấm Xuân Đạo", isPrimary: true },
     ],
     price: { min: 680000, max: 3500000 },
     sizes: [
@@ -137,8 +137,8 @@ export const products = [
     isFeatured: false,
     isNew: false,
     seo: {
-      title: "Sơn Chống Thấm ABC WaterSeal - Đàn Hồi Cao",
-      description: "Sơn chống thấm đàn hồi ABC WaterSeal...",
+      title: "Sơn Chống Thấm Xuân Đạo WaterSeal - Đàn Hồi Cao",
+      description: "Sơn chống thấm đàn hồi Xuân Đạo WaterSeal...",
     },
   },
   // ... thêm sản phẩm

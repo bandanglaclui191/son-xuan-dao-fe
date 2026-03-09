@@ -83,18 +83,18 @@ export default function NotFound() {
     // Auto redirect countdown
     useEffect(() => {
         const timer = setInterval(() => {
-            setCountdown((prev) => {
-                if (prev <= 1) {
-                    clearInterval(timer);
-                    router.push("/");
-                    return 0;
-                }
-                return prev - 1;
-            });
+            setCountdown((prev) => (prev > 0 ? prev - 1 : 0));
         }, 1000);
 
         return () => clearInterval(timer);
-    }, [router]);
+    }, []);
+
+    // Perform redirect when countdown reaches 0
+    useEffect(() => {
+        if (countdown === 0) {
+            router.push("/");
+        }
+    }, [countdown, router]);
 
     const handleSearch = (e) => {
         e.preventDefault();

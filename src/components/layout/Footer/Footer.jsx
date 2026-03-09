@@ -157,10 +157,10 @@ export function Footer() {
                         © {new Date().getFullYear()} {siteConfig.name}. Tất cả quyền được bảo lưu.
                     </p>
                     <div className="flex items-center gap-6 text-sm text-white/50">
-                        <Link href="/policy/privacy-policy" className="hover:text-secondary transition">
+                        <Link href="/policy" className="hover:text-secondary transition">
                             Chính Sách Bảo Mật
                         </Link>
-                        <Link href="/policy/terms-of-service" className="hover:text-secondary transition">
+                        <Link href="/terms" className="hover:text-secondary transition">
                             Điều Khoản Sử Dụng
                         </Link>
                     </div>

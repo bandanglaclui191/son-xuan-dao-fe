@@ -26,7 +26,7 @@ const projects = [
     },
     {
         id: 4,
-        title: "Văn Phòng ABC Corp",
+        title: "Văn Phòng Xuân Đạo Corp",
         category: "Nội Thất",
         image: "/images/projects/project-4.jpg",
         href: "/du-an/van-phong-abc-corp",
@@ -39,7 +39,7 @@ export function ProjectShowcase() {
             <div className="container mx-auto px-4">
                 <SectionTitle
                     title="Dự Án Nổi Bật"
-                    subtitle="Những công trình tiêu biểu sử dụng sơn ABC"
+                    subtitle="Những công trình tiêu biểu sử dụng sơn Xuân Đạo"
                 />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">

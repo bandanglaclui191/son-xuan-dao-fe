@@ -43,7 +43,7 @@ export function ContactMap() {
                     allowFullScreen=""
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
-                    title="Bản đồ Sơn ABC"
+                    title="Bản đồ Sơn Xuân Đạo"
                     className="absolute inset-0"
                 />
 
