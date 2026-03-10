@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, Search, Phone, ShoppingBag } from "lucide-react";
+import { Menu, X, Search, Phone } from "lucide-react";
 import { Navbar } from "./Navbar";
 import { MobileMenu } from "./MobileMenu";
 import { SearchBar } from "./SearchBar";
@@ -18,11 +18,7 @@ export function Header() {
   const { scrollY } = useScrollPosition();
   const isScrolled = scrollY > 30;
 
-  // Khoá scroll khi mở mobile menu
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileOpen]);
+  // ❌ XÓA useEffect scroll lock ở đây — MobileMenu đã tự quản lý
 
   return (
     <>
@@ -65,7 +61,6 @@ export function Header() {
                 )}
                 priority
               />
-              {/* Glow hiệu ứng hover */}
               <span
                 className="absolute inset-0 rounded-lg bg-brand-500/0
                            group-hover:bg-brand-500/5 transition-colors duration-300"
@@ -111,7 +106,6 @@ export function Header() {
                            hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span className="relative flex h-8 w-8 items-center justify-center">
-                  {/* Pulse ring */}
                   <span
                     className="absolute inline-flex h-full w-full animate-ping
                                rounded-full bg-white/30"
@@ -177,10 +171,7 @@ export function Header() {
       {searchOpen && <SearchBar onClose={() => setSearchOpen(false)} />}
 
       {/* Mobile Menu Overlay */}
-      <MobileMenu
-        isOpen={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-      />
+      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
   );
 }

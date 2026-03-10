@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SectionTitle } from "@/components/shared/SectionTitle";
+import { ArrowRight } from "lucide-react";
 
 const projects = [
     {
@@ -72,11 +73,12 @@ export function ProjectShowcase() {
                 <div className="text-center mt-10">
                     <Link
                         href="/du-an"
-                        className="inline-block border-2 border-brand-600 text-brand-600
+                        className="inline-flex items-center gap-2 border-2 border-brand-600 text-brand-600
                        hover:bg-brand-600 hover:text-white px-8 py-3
-                       rounded-full font-semibold transition"
+                       rounded-full font-semibold transition group"
                     >
-                        Xem tất cả dự án →
+                        Xem tất cả dự án
+                        <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                     </Link>
                 </div>
             </div>

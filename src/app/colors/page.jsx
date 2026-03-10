@@ -1,4 +1,5 @@
 import { ColorPalette } from "@/components/color/ColorPalette";
+import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Palette, ShieldCheck, Award, Trophy, Leaf } from "lucide-react";
 
 export const metadata = {
@@ -12,6 +13,14 @@ export default function ColorPage() {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-brand-600 to-brand-700 text-white py-16">
         <div className="container mx-auto px-4">
+          <Breadcrumb
+            variant="dark"
+            className="mb-8"
+            items={[
+              { label: "Trang chủ", href: "/" },
+              { label: "Bảng màu" },
+            ]}
+          />
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Bảng Màu Sơn Chuyên Nghiệp

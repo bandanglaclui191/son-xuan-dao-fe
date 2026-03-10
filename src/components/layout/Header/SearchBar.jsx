@@ -17,7 +17,7 @@ import {
   Home,
   Droplets,
   Building,
-  Paintbrush
+  Paintbrush,
 } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
 import { searchProducts } from "@/data/products";
@@ -69,19 +69,48 @@ export function SearchBar({ onClose }) {
   // Load recent searches
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem("recent-searches") || "[]");
+      const saved = JSON.parse(
+        localStorage.getItem("recent-searches") || "[]"
+      );
       setRecentSearches(saved.slice(0, 5));
-    } catch { }
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   // Save search
   const saveSearch = useCallback((term) => {
     try {
-      const saved = JSON.parse(localStorage.getItem("recent-searches") || "[]");
+      const saved = JSON.parse(
+        localStorage.getItem("recent-searches") || "[]"
+      );
       const updated = [term, ...saved.filter((s) => s !== term)].slice(0, 5);
       localStorage.setItem("recent-searches", JSON.stringify(updated));
-    } catch { }
+    } catch {
+      /* ignore */
+    }
   }, []);
+
+  const goToProduct = useCallback(
+    (slug) => {
+      saveSearch(query.trim());
+      router.push(`/products/${slug}`);
+      onClose();
+    },
+    [query, router, onClose, saveSearch]
+  );
+
+  const handleSubmit = useCallback(
+    (e) => {
+      e?.preventDefault();
+      if (query.trim()) {
+        saveSearch(query.trim());
+        router.push(`/products?search=${encodeURIComponent(query.trim())}`);
+        onClose();
+      }
+    },
+    [query, router, onClose, saveSearch]
+  );
 
   // Auto focus + keyboard
   useEffect(() => {
@@ -93,7 +122,6 @@ export function SearchBar({ onClose }) {
         return;
       }
 
-      // Arrow navigation
       if (suggestions.length > 0) {
         if (e.key === "ArrowDown") {
           e.preventDefault();
@@ -114,7 +142,7 @@ export function SearchBar({ onClose }) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [onClose, suggestions, activeIndex]);
+  }, [onClose, suggestions, activeIndex, goToProduct]);
 
   // Reset active index khi query thay đổi
   useEffect(() => {
@@ -137,21 +165,6 @@ export function SearchBar({ onClose }) {
     }
   }, [activeIndex]);
 
-  const handleSubmit = (e) => {
-    e?.preventDefault();
-    if (query.trim()) {
-      saveSearch(query.trim());
-      router.push(`/products?search=${encodeURIComponent(query.trim())}`);
-      onClose();
-    }
-  };
-
-  const goToProduct = (slug) => {
-    saveSearch(query.trim());
-    router.push(`/products/${slug}`);
-    onClose();
-  };
-
   const handleTrendingClick = (term) => {
     setQuery(term);
     inputRef.current?.focus();
@@ -164,23 +177,18 @@ export function SearchBar({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-[100] flex flex-col">
-      {/* ===== BACKDROP ===== */}
+      {/* BACKDROP */}
       <div
         className="absolute inset-0 bg-black/50 backdrop-blur-md animate-fadeIn cursor-pointer"
         onClick={onClose}
       />
 
-      {/* ===== SEARCH PANEL ===== */}
+      {/* SEARCH PANEL */}
       <div className="relative z-10 w-full animate-slideDown">
-        {/* Main Container */}
         <div className="bg-white shadow-2xl shadow-black/10">
           <div className="container mx-auto px-4 py-5 md:py-7">
-            {/* ===== SEARCH INPUT ===== */}
-            <form
-              onSubmit={handleSubmit}
-              className="relative max-w-3xl mx-auto"
-            >
-              {/* Search Icon - animated */}
+            {/* SEARCH INPUT */}
+            <form onSubmit={handleSubmit} className="relative max-w-3xl mx-auto">
               <div className="absolute left-4 md:left-5 top-1/2 -translate-y-1/2">
                 <Search
                   size={22}
@@ -191,13 +199,14 @@ export function SearchBar({ onClose }) {
                 />
               </div>
 
+              {/* ✅ FIX: pl-13 → pl-[52px] */}
               <input
                 ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm sản phẩm sơn, mã màu, hướng dẫn..."
-                className="w-full pl-13 md:pl-14 pr-28 md:pr-32 py-4 md:py-5
+                className="w-full pl-[52px] md:pl-14 pr-28 md:pr-32 py-4 md:py-5
                            bg-gray-50/80 border-2 border-gray-200
                            rounded-2xl text-base md:text-lg
                            focus:border-brand-500 focus:bg-white
@@ -210,7 +219,6 @@ export function SearchBar({ onClose }) {
 
               {/* Right Actions */}
               <div className="absolute right-2 md:right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                {/* Clear */}
                 {query && (
                   <button
                     type="button"
@@ -225,14 +233,12 @@ export function SearchBar({ onClose }) {
                   </button>
                 )}
 
-                {/* Submit */}
                 <button
                   type="submit"
                   disabled={!query.trim()}
                   className={cn(
                     "flex items-center gap-1.5 px-4 md:px-5 py-2 md:py-2.5 rounded-xl",
-                    "text-sm font-semibold transition-all duration-200",
-                    "active:scale-95",
+                    "text-sm font-semibold transition-all duration-200 active:scale-95",
                     query.trim()
                       ? "bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20"
                       : "bg-gray-200 text-gray-400 cursor-not-allowed"
@@ -243,7 +249,6 @@ export function SearchBar({ onClose }) {
                 </button>
               </div>
 
-              {/* Input glow effect */}
               <div
                 className={cn(
                   "absolute inset-0 rounded-2xl transition-opacity duration-300 pointer-events-none",
@@ -253,12 +258,10 @@ export function SearchBar({ onClose }) {
               />
             </form>
 
-            {/* ===== RESULTS AREA ===== */}
+            {/* RESULTS AREA */}
             <div className="max-w-3xl mx-auto mt-5">
-              {/* --- HAS RESULTS --- */}
               {suggestions.length > 0 ? (
                 <div>
-                  {/* Results Header */}
                   <div className="flex items-center justify-between px-2 mb-3">
                     <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles size={13} className="text-brand-400" />
@@ -269,12 +272,11 @@ export function SearchBar({ onClose }) {
                     </p>
                   </div>
 
-                  {/* Results List */}
                   <ul ref={resultsRef} className="space-y-1">
                     {suggestions.map((product, idx) => {
-                      const primaryImg = product.images?.find(
-                        (img) => img.isPrimary
-                      ) || product.images?.[0];
+                      const primaryImg =
+                        product.images?.find((img) => img.isPrimary) ||
+                        product.images?.[0];
 
                       return (
                         <li key={product.id} data-result-item>
@@ -289,11 +291,9 @@ export function SearchBar({ onClose }) {
                                 : "hover:bg-gray-50"
                             )}
                           >
-                            {/* Thumbnail */}
                             <div
                               className={cn(
-                                "w-14 h-14 rounded-xl overflow-hidden flex-shrink-0",
-                                "border transition-all duration-200",
+                                "w-14 h-14 rounded-xl overflow-hidden flex-shrink-0 border transition-all duration-200",
                                 activeIndex === idx
                                   ? "border-brand-200 shadow-sm"
                                   : "border-gray-200 bg-gray-50"
@@ -314,7 +314,6 @@ export function SearchBar({ onClose }) {
                               )}
                             </div>
 
-                            {/* Info */}
                             <div className="flex-1 min-w-0">
                               <p
                                 className={cn(
@@ -324,7 +323,6 @@ export function SearchBar({ onClose }) {
                                     : "text-gray-900 group-hover/result:text-brand-600"
                                 )}
                               >
-                                {/* Highlight matching text */}
                                 {highlightMatch(product.name, query)}
                               </p>
                               <div className="flex items-center gap-2 mt-1">
@@ -339,7 +337,6 @@ export function SearchBar({ onClose }) {
                               </div>
                             </div>
 
-                            {/* Price */}
                             {product.price && (
                               <div className="text-right flex-shrink-0">
                                 <p className="text-sm font-bold text-red-600">
@@ -353,7 +350,6 @@ export function SearchBar({ onClose }) {
                               </div>
                             )}
 
-                            {/* Arrow */}
                             <ArrowUpRight
                               size={16}
                               className={cn(
@@ -369,7 +365,6 @@ export function SearchBar({ onClose }) {
                     })}
                   </ul>
 
-                  {/* View All */}
                   <button
                     onClick={handleSubmit}
                     className="w-full mt-3 py-3 text-center text-sm font-semibold
@@ -377,29 +372,24 @@ export function SearchBar({ onClose }) {
                                transition-all active:scale-[0.99]
                                border border-dashed border-brand-200"
                   >
-                    Xem tất cả kết quả cho "{query}"
+                    Xem tất cả kết quả cho &quot;{query}&quot;
                     <ArrowRight size={14} className="inline ml-1" />
                   </button>
                 </div>
               ) : debouncedQuery.length >= 2 ? (
-                /* --- NO RESULTS --- */
                 <div className="text-center py-10">
-                  <div
-                    className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center
-                               justify-center mx-auto mb-4 text-3xl"
-                  >
+                  <div className="w-16 h-16 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
                     🔍
                   </div>
                   <p className="text-gray-700 font-semibold text-lg">
                     Không tìm thấy kết quả
                   </p>
                   <p className="text-sm text-gray-400 mt-1.5 max-w-sm mx-auto">
-                    Không có sản phẩm nào khớp với "
-                    <strong className="text-gray-600">{debouncedQuery}</strong>".
-                    Thử từ khoá khác hoặc duyệt danh mục.
+                    Không có sản phẩm nào khớp với &quot;
+                    <strong className="text-gray-600">{debouncedQuery}</strong>
+                    &quot;. Thử từ khoá khác hoặc duyệt danh mục.
                   </p>
 
-                  {/* Quick Links */}
                   <div className="flex items-center justify-center gap-2 mt-6">
                     {quickLinks.map((link) => (
                       <button
@@ -411,8 +401,7 @@ export function SearchBar({ onClose }) {
                         className="flex items-center gap-2 px-4 py-2.5 bg-gray-50
                                    border border-gray-200 rounded-xl text-sm
                                    text-gray-600 hover:border-brand-200
-                                   hover:bg-brand-50 hover:text-brand-600
-                                   transition-all"
+                                   hover:bg-brand-50 hover:text-brand-600 transition-all"
                       >
                         <link.icon size={15} />
                         {link.label}
@@ -421,11 +410,8 @@ export function SearchBar({ onClose }) {
                   </div>
                 </div>
               ) : (
-                /* --- DEFAULT STATE (trending + recent) --- */
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Left — Recent + Trending */}
                   <div>
-                    {/* Recent Searches */}
                     {recentSearches.length > 0 && (
                       <div className="mb-6">
                         <div className="flex items-center justify-between px-1 mb-2.5">
@@ -463,7 +449,6 @@ export function SearchBar({ onClose }) {
                       </div>
                     )}
 
-                    {/* Trending */}
                     <div>
                       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-1 mb-2.5 flex items-center gap-1.5">
                         <TrendingUp size={13} className="text-red-400" />
@@ -479,11 +464,7 @@ export function SearchBar({ onClose }) {
                                        hover:bg-gray-50 hover:text-gray-900
                                        transition-all text-left group/trend"
                           >
-                            <span
-                              className="w-7 h-7 rounded-lg bg-gray-100 flex items-center
-                                         justify-center text-sm flex-shrink-0
-                                         group-hover/trend:scale-110 transition-transform"
-                            >
+                            <span className="w-7 h-7 rounded-lg bg-gray-100 flex items-center justify-center text-sm flex-shrink-0 group-hover/trend:scale-110 transition-transform">
                               {item.icon}
                             </span>
                             <span className="flex-1">{item.term}</span>
@@ -496,9 +477,7 @@ export function SearchBar({ onClose }) {
                     </div>
                   </div>
 
-                  {/* Right — Quick Links + Tips */}
                   <div>
-                    {/* Quick Links */}
                     <div className="mb-6">
                       <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-1 mb-2.5">
                         Truy cập nhanh
@@ -514,8 +493,7 @@ export function SearchBar({ onClose }) {
                             className="w-full flex items-center gap-3 px-4 py-3
                                        rounded-xl border border-gray-100
                                        hover:border-brand-200 hover:bg-brand-50/50
-                                       hover:shadow-sm transition-all text-left
-                                       group/quick"
+                                       hover:shadow-sm transition-all text-left group/quick"
                           >
                             <span
                               className={cn(
@@ -530,9 +508,7 @@ export function SearchBar({ onClose }) {
                               <p className="font-medium text-gray-800 text-sm">
                                 {link.label}
                               </p>
-                              <p className="text-[11px] text-gray-400">
-                                Xem tất cả
-                              </p>
+                              <p className="text-[11px] text-gray-400">Xem tất cả</p>
                             </div>
                             <ArrowRight
                               size={14}
@@ -544,7 +520,6 @@ export function SearchBar({ onClose }) {
                       </div>
                     </div>
 
-                    {/* Tips */}
                     <div className="bg-gradient-to-br from-brand-50 to-accent/5 border border-brand-100 rounded-2xl p-4">
                       <p className="text-xs font-semibold text-brand-700 mb-2 flex items-center gap-1.5">
                         <Sparkles size={13} className="text-accent" />
@@ -553,15 +528,15 @@ export function SearchBar({ onClose }) {
                       <ul className="space-y-1.5 text-xs text-brand-600/80">
                         <li className="flex items-start gap-1.5">
                           <span className="mt-1 w-1 h-1 rounded-full bg-brand-400 flex-shrink-0" />
-                          Tìm theo tên: "sơn nội thất cao cấp"
+                          Tìm theo tên: &quot;sơn nội thất cao cấp&quot;
                         </li>
                         <li className="flex items-start gap-1.5">
                           <span className="mt-1 w-1 h-1 rounded-full bg-brand-400 flex-shrink-0" />
-                          Tìm theo mã màu: "NP-0050"
+                          Tìm theo mã màu: &quot;NP-0050&quot;
                         </li>
                         <li className="flex items-start gap-1.5">
                           <span className="mt-1 w-1 h-1 rounded-full bg-brand-400 flex-shrink-0" />
-                          Tìm theo nhu cầu: "chống thấm sân thượng"
+                          Tìm theo nhu cầu: &quot;chống thấm sân thượng&quot;
                         </li>
                       </ul>
                     </div>
@@ -571,7 +546,7 @@ export function SearchBar({ onClose }) {
             </div>
           </div>
 
-          {/* ===== BOTTOM BAR ===== */}
+          {/* BOTTOM BAR */}
           <div className="border-t border-gray-100 bg-gray-50/60">
             <div className="container mx-auto px-4 py-2.5 flex items-center justify-between">
               <div className="flex items-center gap-3 text-[11px] text-gray-400">
@@ -612,7 +587,7 @@ export function SearchBar({ onClose }) {
   );
 }
 
-// ===== HELPER: Highlight matching text =====
+// ===== HELPER =====
 function highlightMatch(text, query) {
   if (!query || query.length < 2) return text;
 

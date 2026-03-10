@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -16,12 +15,11 @@ import {
   BrickWall,
   Package,
   Palette,
-  Target
+  Target,
 } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
-// Icon mapping cho dropdown (tuỳ chỉnh theo menu)
 const menuIcons = {
   "/products/category/interior": <Home size={18} />,
   "/products/category/exterior": <Building size={18} />,
@@ -41,79 +39,47 @@ export function Navbar() {
   const navRef = useRef(null);
   const itemRefs = useRef({});
 
-  // Animated underline indicator theo active item
+  // ✅ FIX: Tách hàm tính indicator thành useCallback
+  const updateIndicator = useCallback(
+    (href) => {
+      if (href && itemRefs.current[href] && navRef.current) {
+        const el = itemRefs.current[href];
+        const navRect = navRef.current.getBoundingClientRect();
+        const elRect = el.getBoundingClientRect();
+        setIndicatorStyle({
+          left: elRect.left - navRect.left,
+          width: elRect.width,
+          opacity: 1,
+        });
+      } else {
+        setIndicatorStyle({ opacity: 0 });
+      }
+    },
+    []
+  );
+
+  // Cập nhật indicator theo active route
   useEffect(() => {
     const activeItem = mainNav.find(
       (item) =>
         pathname === item.href ||
         (item.href !== "/" && pathname.startsWith(item.href))
     );
-
-    if (activeItem && itemRefs.current[activeItem.href]) {
-      const el = itemRefs.current[activeItem.href];
-      const nav = navRef.current;
-      if (el && nav) {
-        const navRect = nav.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        setIndicatorStyle({
-          left: elRect.left - navRect.left,
-          width: elRect.width,
-          opacity: 1,
-        });
-      }
-    } else {
-      setIndicatorStyle({ opacity: 0 });
-    }
-  }, [pathname]);
-
-  // Hover indicator
-  const handleHoverIndicator = (href) => {
-    if (itemRefs.current[href] && navRef.current) {
-      const el = itemRefs.current[href];
-      const nav = navRef.current;
-      const navRect = nav.getBoundingClientRect();
-      const elRect = el.getBoundingClientRect();
-      setIndicatorStyle({
-        left: elRect.left - navRect.left,
-        width: elRect.width,
-        opacity: 1,
-      });
-    }
-  };
+    updateIndicator(activeItem?.href || null);
+  }, [pathname, updateIndicator]);
 
   const handleMouseLeaveNav = () => {
-    // Reset về active item
     const activeItem = mainNav.find(
       (item) =>
         pathname === item.href ||
         (item.href !== "/" && pathname.startsWith(item.href))
     );
-
-    if (activeItem && itemRefs.current[activeItem.href]) {
-      const el = itemRefs.current[activeItem.href];
-      const nav = navRef.current;
-      if (el && nav) {
-        const navRect = nav.getBoundingClientRect();
-        const elRect = el.getBoundingClientRect();
-        setIndicatorStyle({
-          left: elRect.left - navRect.left,
-          width: elRect.width,
-          opacity: 1,
-        });
-      }
-    } else {
-      setIndicatorStyle({ opacity: 0 });
-    }
-
+    updateIndicator(activeItem?.href || null);
     setHoveredItem(null);
   };
 
   return (
-    <nav
-      ref={navRef}
-      className="relative"
-      onMouseLeave={handleMouseLeaveNav}
-    >
+    <nav ref={navRef} className="relative" onMouseLeave={handleMouseLeaveNav}>
       <ul className="flex items-center gap-0.5">
         {mainNav.map((item) => {
           const isActive =
@@ -127,11 +93,13 @@ export function Navbar() {
               className="relative"
               onMouseEnter={() => {
                 setHoveredItem(item.href);
-                handleHoverIndicator(item.href);
+                updateIndicator(item.href);
               }}
             >
               <Link
-                ref={(el) => { itemRefs.current[item.href] = el; }}
+                ref={(el) => {
+                  itemRefs.current[item.href] = el;
+                }}
                 href={item.href}
                 className={cn(
                   "relative flex items-center gap-1 px-4 py-2.5 rounded-xl text-[13px]",
@@ -160,11 +128,11 @@ export function Navbar() {
                 <div
                   className={cn(
                     "absolute top-full pt-3 z-50",
-                    // Dropdown lớn (Sản phẩm) căn giữa, dropdown nhỏ căn trái
                     item.children.length > 4
                       ? "left-1/2 -translate-x-1/2"
                       : "left-0",
-                    "transition-all duration-250 ease-out",
+                    // ✅ FIX: duration-250 → duration-200
+                    "transition-all duration-200 ease-out",
                     isHovered
                       ? "opacity-100 visible translate-y-0"
                       : "opacity-0 invisible -translate-y-3 pointer-events-none"
@@ -212,17 +180,18 @@ export function Navbar() {
 
                         return (
                           <div key={child.href}>
-                            {/* Divider trước mục highlight */}
-                            {child.highlight && idx > 0 && !item.children[idx - 1]?.highlight && (
-                              <div
-                                className={cn(
-                                  "border-t border-gray-100",
-                                  item.children.length > 4
-                                    ? "col-span-2 my-1 mx-2"
-                                    : "my-1 mx-2"
-                                )}
-                              />
-                            )}
+                            {child.highlight &&
+                              idx > 0 &&
+                              !item.children[idx - 1]?.highlight && (
+                                <div
+                                  className={cn(
+                                    "border-t border-gray-100",
+                                    item.children.length > 4
+                                      ? "col-span-2 my-1 mx-2"
+                                      : "my-1 mx-2"
+                                  )}
+                                />
+                              )}
 
                             <Link
                               href={child.href}
@@ -236,20 +205,14 @@ export function Navbar() {
                                     : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"
                               )}
                             >
-                              {/* Icon */}
                               {child.highlight ? (
-                                <span
-                                  className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/20 to-brand-100
-                                             flex items-center justify-center flex-shrink-0
-                                             group-hover/item:scale-110 transition-transform"
-                                >
+                                <span className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent/20 to-brand-100 flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform">
                                   <Sparkles size={14} className="text-accent-dark" />
                                 </span>
                               ) : icon ? (
                                 <span
                                   className={cn(
-                                    "w-8 h-8 rounded-lg flex items-center justify-center text-base",
-                                    "flex-shrink-0 group-hover/item:scale-110 transition-transform",
+                                    "w-8 h-8 rounded-lg flex items-center justify-center text-base flex-shrink-0 group-hover/item:scale-110 transition-transform",
                                     isChildActive ? "bg-brand-100" : "bg-gray-100"
                                   )}
                                 >
@@ -258,8 +221,7 @@ export function Navbar() {
                               ) : (
                                 <span
                                   className={cn(
-                                    "w-8 h-8 rounded-lg flex items-center justify-center",
-                                    "flex-shrink-0 group-hover/item:scale-110 transition-transform",
+                                    "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 group-hover/item:scale-110 transition-transform",
                                     isChildActive
                                       ? "bg-brand-100"
                                       : "bg-gray-100 group-hover/item:bg-gray-200"
@@ -274,10 +236,8 @@ export function Navbar() {
                                 </span>
                               )}
 
-                              {/* Label */}
                               <span className="flex-1">{child.label}</span>
 
-                              {/* Arrow on hover */}
                               <ArrowRight
                                 size={14}
                                 className="text-gray-300 opacity-0 -translate-x-1
@@ -290,7 +250,6 @@ export function Navbar() {
                       })}
                     </div>
 
-                    {/* Footer CTA (chỉ hiện cho dropdown lớn) */}
                     {item.children.length > 4 && (
                       <div className="px-4 py-3 border-t border-gray-100 bg-gray-50/50">
                         <Link
@@ -313,7 +272,7 @@ export function Navbar() {
         })}
       </ul>
 
-      {/* ===== SLIDING INDICATOR ===== */}
+      {/* SLIDING INDICATOR */}
       <div
         className="absolute bottom-0 h-[2.5px] bg-gradient-to-r from-brand-500 to-brand-600
                    rounded-full transition-all duration-300 ease-out"

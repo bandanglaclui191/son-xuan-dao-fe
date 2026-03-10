@@ -29,13 +29,12 @@ import {
   TreePine,
   BrickWall,
   Package,
-  Target
+  Target,
 } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { cn } from "@/lib/utils";
 
-// Icon mapping cho menu items
 const menuIcons = {
   "/": <Home size={18} />,
   "/products": <ShoppingBag size={18} />,
@@ -59,35 +58,60 @@ const subMenuIcons = {
   "/colors/mixer": <Target size={16} />,
 };
 
+// SVG icon TikTok
+const TikTokIcon = ({ size = 15 }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size} aria-hidden="true">
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.73a4.85 4.85 0 0 1-1.01-.04z"/>
+  </svg>
+);
+
+// SVG icon Zalo
+const ZaloIcon = ({ size = 15 }) => (
+  <svg viewBox="0 0 54 54" fill="currentColor" width={size} height={size} aria-hidden="true">
+    <path d="M27 3C13.745 3 3 13.745 3 27c0 6.745 2.649 12.882 6.97 17.43-.355 2.538-1.358 5.47-2.51 7.57 3.64-1.01 7.518-3.02 9.79-4.71C19.903 48.394 23.378 49 27 49c13.255 0 24-10.745 24-24S40.255 3 27 3zM16.5 31.5l7-10.5H16.5a1.5 1.5 0 0 1 0-3H28a1.5 1.5 0 0 1 1.2 2.4L22.2 30.5H28a1.5 1.5 0 0 1 0 3H16.5a1.5 1.5 0 0 1-1.2-2.4zm13.5 0 7-10.5H30a1.5 1.5 0 0 1 0-3h11.5a1.5 1.5 0 0 1 1.2 2.4L35.7 30.5H41.5a1.5 1.5 0 0 1 0 3H30a1.5 1.5 0 0 1-1.2-2.4z"/>
+  </svg>
+);
+
 const socialIcons = {
   facebook: Facebook,
   youtube: Youtube,
   instagram: Instagram,
+  tiktok: TikTokIcon,
+  zalo: ZaloIcon,
 };
+
 
 export function MobileMenu({ isOpen, onClose }) {
   const pathname = usePathname();
   const [openSub, setOpenSub] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  // Khoá scroll body
+  // ✅ FIX: Clean scroll lock logic — chỉ 1 return cleanup
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
       setIsAnimating(true);
     } else {
       document.body.style.overflow = "";
-      // Delay reset submenu khi đóng
       const timer = setTimeout(() => {
         setOpenSub(null);
         setIsAnimating(false);
       }, 300);
       return () => clearTimeout(timer);
     }
+
     return () => {
       document.body.style.overflow = "";
     };
   }, [isOpen]);
+
+  // ✅ FIX: Đóng menu khi pathname thay đổi (navigate)
+  useEffect(() => {
+    if (isOpen) {
+      onClose();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
 
   const toggleSub = (href) => {
     setOpenSub(openSub === href ? null : href);
@@ -102,21 +126,20 @@ export function MobileMenu({ isOpen, onClose }) {
       {/* ===== BACKDROP ===== */}
       <div
         className={cn(
-          "fixed inset-0 z-40 lg:hidden transition-all duration-300",
+          "fixed inset-0 z-[55] lg:hidden transition-all duration-300",
           isOpen
             ? "opacity-100 visible"
             : "opacity-0 invisible pointer-events-none"
         )}
         onClick={onClose}
       >
-        {/* Gradient backdrop */}
         <div className="absolute inset-0 bg-gradient-to-l from-black/60 via-black/40 to-black/20 backdrop-blur-sm" />
       </div>
 
       {/* ===== SLIDE PANEL ===== */}
       <div
         className={cn(
-          "fixed top-0 right-0 h-full w-[88%] max-w-[380px] z-50",
+          "fixed top-0 right-0 h-full w-[88%] max-w-[380px] z-[60]",
           "lg:hidden flex flex-col",
           "bg-white shadow-[-8px_0_30px_rgba(0,0,0,0.15)]",
           "transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
@@ -125,7 +148,6 @@ export function MobileMenu({ isOpen, onClose }) {
       >
         {/* ===== HEADER ===== */}
         <div className="relative flex items-center justify-between px-5 h-16 border-b border-gray-100">
-          {/* Logo */}
           <Link href="/" onClick={handleLinkClick} className="relative z-10">
             <Image
               src={siteConfig.logo}
@@ -136,7 +158,6 @@ export function MobileMenu({ isOpen, onClose }) {
             />
           </Link>
 
-          {/* Close Button */}
           <button
             onClick={onClose}
             className="relative z-10 w-10 h-10 flex items-center justify-center
@@ -148,14 +169,12 @@ export function MobileMenu({ isOpen, onClose }) {
             <X size={18} strokeWidth={2.5} />
           </button>
 
-          {/* Header gradient accent */}
           <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-brand-500 via-accent to-brand-500 opacity-30" />
         </div>
 
-        {/* ===== NAV ITEMS (Scrollable) ===== */}
+        {/* ===== NAV ITEMS ===== */}
         <nav className="flex-1 overflow-y-auto overscroll-contain">
           <div className="py-3 px-3">
-            {/* Menu Label */}
             <p className="px-3 mb-2 text-[10px] font-bold text-gray-400 uppercase tracking-[0.15em]">
               Menu
             </p>
@@ -179,7 +198,6 @@ export function MobileMenu({ isOpen, onClose }) {
                     )}
                   >
                     <div className="flex items-center gap-1">
-                      {/* Main Link */}
                       <Link
                         href={item.href}
                         onClick={handleLinkClick}
@@ -190,7 +208,6 @@ export function MobileMenu({ isOpen, onClose }) {
                             : "text-gray-700 hover:bg-gray-50 active:bg-gray-100"
                         )}
                       >
-                        {/* Icon */}
                         {icon && (
                           <span
                             className={cn(
@@ -201,21 +218,19 @@ export function MobileMenu({ isOpen, onClose }) {
                             {icon}
                           </span>
                         )}
-
-                        <span className={cn(
-                          "font-medium text-[15px]",
-                          isActive ? "font-semibold" : ""
-                        )}>
+                        <span
+                          className={cn(
+                            "font-medium text-[15px]",
+                            isActive ? "font-semibold" : ""
+                          )}
+                        >
                           {item.label}
                         </span>
-
-                        {/* Active dot */}
                         {isActive && (
                           <span className="ml-auto w-2 h-2 rounded-full bg-brand-500 flex-shrink-0" />
                         )}
                       </Link>
 
-                      {/* Expand Button */}
                       {item.children && (
                         <button
                           onClick={() => toggleSub(item.href)}
@@ -240,7 +255,7 @@ export function MobileMenu({ isOpen, onClose }) {
                       )}
                     </div>
 
-                    {/* ===== SUB ITEMS ===== */}
+                    {/* SUB ITEMS */}
                     {item.children && (
                       <div
                         className={cn(
@@ -251,7 +266,6 @@ export function MobileMenu({ isOpen, onClose }) {
                         )}
                       >
                         <div className="relative ml-6 pl-4 py-1.5 mb-1">
-                          {/* Vertical line */}
                           <div className="absolute left-0 top-2 bottom-2 w-[2px] rounded-full bg-gradient-to-b from-brand-200 via-brand-300 to-brand-200" />
 
                           <ul className="space-y-0.5">
@@ -261,7 +275,6 @@ export function MobileMenu({ isOpen, onClose }) {
 
                               return (
                                 <li key={child.href}>
-                                  {/* Divider trước highlight */}
                                   {child.highlight && childIdx > 0 && (
                                     <div className="my-2 mx-1 border-t border-dashed border-gray-200" />
                                   )}
@@ -279,7 +292,6 @@ export function MobileMenu({ isOpen, onClose }) {
                                           : "text-gray-500 hover:text-gray-800 hover:bg-gray-50 active:bg-gray-100"
                                     )}
                                   >
-                                    {/* Sub Icon */}
                                     {child.highlight ? (
                                       <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-accent/20 to-brand-100 flex items-center justify-center flex-shrink-0">
                                         <Sparkles size={13} className="text-accent-dark" />
@@ -300,10 +312,12 @@ export function MobileMenu({ isOpen, onClose }) {
                                           isChildActive ? "bg-brand-100" : "bg-gray-100"
                                         )}
                                       >
-                                        <span className={cn(
-                                          "w-1.5 h-1.5 rounded-full",
-                                          isChildActive ? "bg-brand-500" : "bg-gray-400"
-                                        )} />
+                                        <span
+                                          className={cn(
+                                            "w-1.5 h-1.5 rounded-full",
+                                            isChildActive ? "bg-brand-500" : "bg-gray-400"
+                                          )}
+                                        />
                                       </span>
                                     )}
 
@@ -332,9 +346,7 @@ export function MobileMenu({ isOpen, onClose }) {
 
         {/* ===== BOTTOM SECTION ===== */}
         <div className="border-t border-gray-100 bg-gradient-to-b from-gray-50/80 to-gray-100/50">
-          {/* CTA Buttons */}
           <div className="p-4 space-y-2.5">
-            {/* Hotline */}
             <a
               href={`tel:${siteConfig.contact.hotline}`}
               className="flex items-center justify-center gap-2.5
@@ -344,7 +356,6 @@ export function MobileMenu({ isOpen, onClose }) {
                          shadow-lg shadow-red-500/20
                          active:scale-[0.97] transition-all duration-200"
             >
-              {/* Pulse ring */}
               <span className="relative flex h-8 w-8 items-center justify-center">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/25" />
                 <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
@@ -361,7 +372,6 @@ export function MobileMenu({ isOpen, onClose }) {
               </span>
             </a>
 
-            {/* Zalo */}
             <a
               href={`https://zalo.me/${siteConfig.contact.zalo}`}
               target="_blank"
@@ -372,22 +382,22 @@ export function MobileMenu({ isOpen, onClose }) {
                          shadow-lg shadow-blue-500/15
                          active:scale-[0.97] transition-all duration-200"
             >
-              <span className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold">
-                Z
+              <span className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg viewBox="0 0 48 48" fill="currentColor" className="w-4 h-4" aria-hidden="true">
+                  <path d="M24 4C13.507 4 5 11.82 5 21.5c0 5.401 2.832 10.225 7.3 13.463-.17.682-.656 2.47-1.518 4.633-.117.296.2.57.47.407 2.556-1.573 5.1-3.582 6.28-4.599C18.836 35.79 21.356 36 24 36c10.493 0 19-7.82 19-17.5S34.493 4 24 4zM13.5 26l5.5-8H13.5a1 1 0 0 1 0-2h8a1 1 0 0 1 .8 1.6L16.8 26H22.5a1 1 0 0 1 0 2h-8a1 1 0 0 1-.8-1.6zm12 0 5.5-8H25.5a1 1 0 0 1 0-2h8a1 1 0 0 1 .8 1.6L28.8 26H34.5a1 1 0 0 1 0 2h-8a1 1 0 0 1-.8-1.6z"/>
+                </svg>
               </span>
               Chat Zalo — Phản hồi nhanh
               <ExternalLink size={13} className="opacity-60" />
             </a>
           </div>
 
-          {/* Contact Info */}
           <div className="px-4 pb-3 space-y-2">
             <div className="grid grid-cols-1 gap-1.5 text-xs">
               <a
                 href={`mailto:${siteConfig.contact.email}`}
                 className="flex items-center gap-2.5 px-3 py-2 rounded-xl
-                           text-gray-500 hover:text-brand-600 hover:bg-white
-                           transition-all"
+                           text-gray-500 hover:text-brand-600 hover:bg-white transition-all"
               >
                 <span className="w-7 h-7 bg-gray-200/60 rounded-lg flex items-center justify-center flex-shrink-0">
                   <Mail size={13} className="text-gray-400" />
@@ -406,15 +416,15 @@ export function MobileMenu({ isOpen, onClose }) {
                 <span className="w-7 h-7 bg-gray-200/60 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
                   <MapPin size={13} className="text-gray-400" />
                 </span>
-                <span className="leading-relaxed">{siteConfig.contact.address}</span>
+                <span className="leading-relaxed">
+                  {siteConfig.contact.address}
+                </span>
               </div>
             </div>
           </div>
 
-          {/* Social + Copyright */}
           <div className="px-4 pb-4 pt-2 border-t border-gray-200/60">
             <div className="flex items-center justify-between">
-              {/* Social Icons */}
               <div className="flex items-center gap-1.5">
                 {Object.entries(siteConfig.social).map(([key, url]) => {
                   const Icon = socialIcons[key];
@@ -442,7 +452,6 @@ export function MobileMenu({ isOpen, onClose }) {
                 })}
               </div>
 
-              {/* Copyright */}
               <p className="text-[10px] text-gray-400">
                 © {new Date().getFullYear()} {siteConfig.name}
               </p>
