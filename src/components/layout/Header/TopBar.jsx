@@ -20,46 +20,13 @@ const socialIcons = {
   facebook: { icon: Facebook, color: "hover:bg-blue-600", label: "Facebook" },
 };
 
-export function TopBar() {
+export function TopBar({ onClose }) {
   const { contact, social } = siteConfig;
-  const [isVisible, setIsVisible] = useState(true);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const topBarRef = useRef(null);
-
-  // ── Auto-hide khi scroll xuống, show lại khi scroll lên top ──
-  useEffect(() => {
-    let lastScrollY = 0;
-
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-
-      // Ẩn khi scroll xuống quá 80px
-      if (currentScrollY > 80) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Kết hợp: ẩn khi scroll HOẶC user bấm đóng
-  const shouldHide = !isVisible || isScrolled;
 
   return (
     <div
-      ref={topBarRef}
       className={cn(
-        "hidden lg:block relative bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 text-white text-[13px] border-b border-white/10",
-        // ✅ KEY FIX: Dùng max-height + opacity transition thay vì remove DOM
-        "overflow-hidden transition-all duration-300 ease-in-out",
-        shouldHide
-          ? "max-h-0 opacity-0 border-b-0"
-          : "max-h-12 opacity-100"
+        "hidden lg:block relative bg-gradient-to-r from-brand-800 via-brand-700 to-brand-800 text-white text-[13px] border-b border-white/10"
       )}
     >
       {/* Animated gradient line */}
@@ -195,7 +162,7 @@ export function TopBar() {
 
             {/* Close Button */}
             <button
-              onClick={() => setIsVisible(false)}
+              onClick={onClose}
               className="w-7 h-7 rounded-md flex items-center justify-center
                          text-white/50 hover:text-white hover:bg-red-500/20
                          transition-all duration-200"

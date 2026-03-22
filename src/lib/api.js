@@ -1,26 +1,28 @@
-export function getApiBaseUrl() {
-  const envBaseUrl =
-    process.env.NEXT_PUBLIC_API_BASE_URL || process.env.API_BASE_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
 
-  if (envBaseUrl) {
-    return envBaseUrl.replace(/\/$/, "");
-  }
-
-  return "";
+async function handleResponse(res) {
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || 'Có lỗi xảy ra');
+  return data.data;
 }
 
-export async function getJson(path, options = {}) {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = `${getApiBaseUrl()}${normalizedPath}`;
-
-  const response = await fetch(url, {
-    method: "GET",
-    ...options,
+// ── GET Danh sách bài viết (Public) ──
+export async function fetchPublicPosts({ search = '', status = 'published', page = 1, limit = 10 } = {}) {
+  // mặc định frontend public chỉ lấy bài viết đã xuất bản (published)
+  const params = new URLSearchParams({ search, status, page, limit });
+  const res = await fetch(`${API_URL}/posts?${params}`, {
+    method: 'GET',
+    // ISR: revalidate mỗi 60s để load dữ liệu mới mà vẫn tối ưu cache Next.js
+    next: { revalidate: 60 } 
   });
+  return handleResponse(res);
+}
 
-  if (!response.ok) {
-    throw new Error(`GET ${url} failed with status ${response.status}`);
-  }
-
-  return response.json();
+// ── GET Chi tiết 1 bài viết theo SLUG (Public) ──
+export async function fetchPublicPostBySlug(slug) {
+  const res = await fetch(`${API_URL}/posts/slug/${slug}`, {
+    method: 'GET',
+    next: { revalidate: 60 }
+  });
+  return handleResponse(res);
 }
