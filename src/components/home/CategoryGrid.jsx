@@ -1,10 +1,41 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { SectionTitle } from "@/components/shared/SectionTitle";
-import { categories } from "@/data/categories";
 import { CategoryIcon } from "@/components/home/CategoryIcon";
+import { getJson } from "@/lib/api";
 
 export function CategoryGrid() {
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadCategories() {
+      try {
+        const data = await getJson("/api/categories", { cache: "no-store" });
+        if (isMounted) {
+          setCategories(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (isMounted) {
+          setCategories([]);
+        }
+      }
+    }
+
+    loadCategories();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!categories.length) {
+    return null;
+  }
+
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">

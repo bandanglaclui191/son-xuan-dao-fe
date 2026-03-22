@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Heart, Palette } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
-import { colorFamilies, getPopularColors } from "@/data/colors";
 import { useColorStore } from "@/store/useColorStore";
-
-const popularColors = getPopularColors();
+import { getJson } from "@/lib/api";
 
 // Gợi ý phối màu
 const colorCombos = [
@@ -43,7 +42,38 @@ const colorCombos = [
 
 export function ColorInspiration() {
   const [activeTab, setActiveTab] = useState("popular"); // popular | families | combos
+  const [popularColors, setPopularColors] = useState([]);
+  const [colorFamilies, setColorFamilies] = useState([]);
   const { toggleFavorite, isFavorite } = useColorStore();
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadColors() {
+      try {
+        const [popularData, familiesData] = await Promise.all([
+          getJson("/api/colors/popular", { cache: "no-store" }),
+          getJson("/api/color-families", { cache: "no-store" }),
+        ]);
+
+        if (isMounted) {
+          setPopularColors(Array.isArray(popularData) ? popularData : []);
+          setColorFamilies(Array.isArray(familiesData) ? familiesData : []);
+        }
+      } catch {
+        if (isMounted) {
+          setPopularColors([]);
+          setColorFamilies([]);
+        }
+      }
+    }
+
+    loadColors();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <section className="py-16 bg-gray-50">

@@ -20,7 +20,7 @@ import {
   Paintbrush,
 } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
-import { searchProducts } from "@/data/products";
+import { getJson } from "@/lib/api";
 import { formatPrice, cn } from "@/lib/utils";
 
 const trendingSearches = [
@@ -54,29 +54,57 @@ const quickLinks = [
 
 export function SearchBar({ onClose }) {
   const [query, setQuery] = useState("");
+  const [suggestions, setSuggestions] = useState([]);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [recentSearches, setRecentSearches] = useState([]);
+  const [recentSearches, setRecentSearches] = useState(() => {
+    if (typeof window === "undefined") {
+      return [];
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("recent-searches") || "[]");
+      return Array.isArray(saved) ? saved.slice(0, 5) : [];
+    } catch {
+      return [];
+    }
+  });
   const debouncedQuery = useDebounce(query, 250);
   const router = useRouter();
   const inputRef = useRef(null);
   const resultsRef = useRef(null);
 
-  const suggestions =
-    debouncedQuery.length >= 2
-      ? searchProducts(debouncedQuery).slice(0, 6)
-      : [];
-
-  // Load recent searches
   useEffect(() => {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem("recent-searches") || "[]"
-      );
-      setRecentSearches(saved.slice(0, 5));
-    } catch {
-      /* ignore */
+    let isMounted = true;
+
+    async function loadSuggestions() {
+      if (debouncedQuery.length < 2) {
+        if (isMounted) {
+          setSuggestions([]);
+        }
+        return;
+      }
+
+      try {
+        const data = await getJson(
+          `/api/products/search?q=${encodeURIComponent(debouncedQuery)}&limit=6`,
+          { cache: "no-store" }
+        );
+        if (isMounted) {
+          setSuggestions(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (isMounted) {
+          setSuggestions([]);
+        }
+      }
     }
-  }, []);
+
+    loadSuggestions();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [debouncedQuery]);
 
   // Save search
   const saveSearch = useCallback((term) => {
@@ -86,6 +114,7 @@ export function SearchBar({ onClose }) {
       );
       const updated = [term, ...saved.filter((s) => s !== term)].slice(0, 5);
       localStorage.setItem("recent-searches", JSON.stringify(updated));
+      setRecentSearches(updated);
     } catch {
       /* ignore */
     }
@@ -144,11 +173,6 @@ export function SearchBar({ onClose }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose, suggestions, activeIndex, goToProduct]);
 
-  // Reset active index khi query thay đổi
-  useEffect(() => {
-    setActiveIndex(-1);
-  }, [debouncedQuery]);
-
   // Khoá scroll
   useEffect(() => {
     document.body.style.overflow = "hidden";
@@ -167,6 +191,7 @@ export function SearchBar({ onClose }) {
 
   const handleTrendingClick = (term) => {
     setQuery(term);
+    setActiveIndex(-1);
     inputRef.current?.focus();
   };
 
@@ -204,7 +229,10 @@ export function SearchBar({ onClose }) {
                 ref={inputRef}
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(-1);
+                }}
                 placeholder="Tìm sản phẩm sơn, mã màu, hướng dẫn..."
                 className="w-full pl-[52px] md:pl-14 pr-28 md:pr-32 py-4 md:py-5
                            bg-gray-50/80 border-2 border-gray-200
@@ -224,6 +252,7 @@ export function SearchBar({ onClose }) {
                     type="button"
                     onClick={() => {
                       setQuery("");
+                      setActiveIndex(-1);
                       inputRef.current?.focus();
                     }}
                     className="p-2 rounded-lg text-gray-400 hover:text-gray-600

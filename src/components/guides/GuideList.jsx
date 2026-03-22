@@ -1,28 +1,71 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, MailOpen } from "lucide-react";
 import { GuideCard } from "./GuideCard";
 import { GuideIcon } from "@/components/guides/GuideIcon";
-import { guideCategories, getAllGuides, searchGuides } from "@/data/guides";
 import { useDebounce } from "@/hooks/useDebounce";
 import { cn } from "@/lib/utils";
+import { getJson } from "@/lib/api";
 
 export function GuideList({ activeCategory, searchQuery: initialSearch }) {
+    const [allGuides, setAllGuides] = useState([]);
+    const [guideCategories, setGuideCategories] = useState([
+        { id: "all", name: "Tất cả", icon: "ClipboardList" },
+    ]);
     const router = useRouter();
     const [category, setCategory] = useState(activeCategory);
     const [search, setSearch] = useState(initialSearch);
     const [sortBy, setSortBy] = useState("newest");
     const debouncedSearch = useDebounce(search, 400);
 
-    const allGuides = getAllGuides();
+    useEffect(() => {
+        let isMounted = true;
+
+        async function loadGuidesData() {
+            try {
+                const [guidesData, categoriesData] = await Promise.all([
+                    getJson("/api/guides", { cache: "no-store" }),
+                    getJson("/api/guide-categories", { cache: "no-store" }),
+                ]);
+
+                if (isMounted) {
+                    setAllGuides(Array.isArray(guidesData) ? guidesData : []);
+                    if (Array.isArray(categoriesData) && categoriesData.length > 0) {
+                        const hasAll = categoriesData.some((item) => item.id === "all");
+                        setGuideCategories(
+                            hasAll
+                                ? categoriesData
+                                : [{ id: "all", name: "Tất cả", icon: "ClipboardList" }, ...categoriesData]
+                        );
+                    }
+                }
+            } catch {
+                if (isMounted) {
+                    setAllGuides([]);
+                }
+            }
+        }
+
+        loadGuidesData();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
 
     const filtered = useMemo(() => {
         let result = allGuides;
 
         if (debouncedSearch) {
-            result = searchGuides(debouncedSearch);
+            const q = debouncedSearch.toLowerCase();
+            result = result.filter(
+                (g) =>
+                    g.title?.toLowerCase().includes(q) ||
+                    g.excerpt?.toLowerCase().includes(q) ||
+                    g.categoryName?.toLowerCase().includes(q)
+            );
         }
 
         if (category !== "all") {

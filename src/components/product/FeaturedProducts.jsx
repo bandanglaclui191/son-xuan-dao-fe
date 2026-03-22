@@ -1,11 +1,43 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getFeaturedProducts } from "@/data/products";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { getJson } from "@/lib/api";
 
 export function FeaturedProducts() {
-  const featured = getFeaturedProducts();
+  const [featured, setFeatured] = useState([]);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadFeaturedProducts() {
+      try {
+        const data = await getJson("/api/products/featured", {
+          cache: "no-store",
+        });
+        if (isMounted) {
+          setFeatured(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (isMounted) {
+          setFeatured([]);
+        }
+      }
+    }
+
+    loadFeaturedProducts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  if (!featured.length) {
+    return null;
+  }
 
   return (
     <section className="py-16 bg-gray-50/50">

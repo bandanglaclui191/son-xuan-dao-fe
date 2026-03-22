@@ -7,8 +7,8 @@ import { ProjectShowcase } from "@/components/home/ProjectShowcase";
 import { Testimonials } from "@/components/home/Testimonials";
 import { CTASection } from "@/components/home/CTASection";
 import { PartnerLogos } from "@/components/home/PartnerLogos";
-
 export default function HomePage() {
+
   return (
     <>
       <HeroBanner />

@@ -6,11 +6,33 @@ import { GuideSteps } from "@/components/guides/GuideSteps";
 import { GuideSidebar } from "@/components/guides/GuideSidebar";
 import { GuideFAQ } from "@/components/guides/GuideFAQ";
 import { RelatedGuides } from "@/components/guides/RelatedGuides";
-import { getGuideBySlug, getRelatedGuides } from "@/data/guides";
+
+const API_BASE_URL =
+    process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "";
+
+function buildApiUrl(path) {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    if (!API_BASE_URL) {
+        return normalizedPath;
+    }
+    return `${API_BASE_URL.replace(/\/$/, "")}${normalizedPath}`;
+}
+
+async function fetchJson(path) {
+    const response = await fetch(buildApiUrl(path), {
+        cache: "no-store",
+    });
+
+    if (!response.ok) {
+        return null;
+    }
+
+    return response.json();
+}
 
 export async function generateMetadata({ params }) {
     const resolvedParams = await params;
-    const guide = getGuideBySlug(resolvedParams.slug);
+    const guide = await fetchJson(`/api/guides/${resolvedParams.slug}`);
     if (!guide) return { title: "Không tìm thấy" };
 
     return {
@@ -21,10 +43,13 @@ export async function generateMetadata({ params }) {
 
 export default async function GuideDetailPage({ params }) {
     const resolvedParams = await params;
-    const guide = getGuideBySlug(resolvedParams.slug);
+    const guide = await fetchJson(`/api/guides/${resolvedParams.slug}`);
     if (!guide) notFound();
 
-    const related = getRelatedGuides(guide.id, guide.relatedGuides || []);
+    const relatedData = await fetchJson(
+        `/api/guides/${resolvedParams.slug}/related?limit=3`
+    );
+    const related = Array.isArray(relatedData) ? relatedData : [];
 
     return (
         <>

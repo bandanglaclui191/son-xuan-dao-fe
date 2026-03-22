@@ -4,24 +4,71 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { getJson } from "@/lib/api";
 import { banners } from "@/data/banners";
 
 export function HeroBanner() {
+  // const [banners, setBanners] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [current, setCurrent] = useState(0);
 
+  // useEffect(() => {
+  //   let isMounted = true;
+
+  //   async function loadBanners() {
+  //     try {
+  //       const data = await getJson("/api/banners", { cache: "no-store" });
+  //       if (isMounted) {
+  //         setBanners(Array.isArray(data.data) ? data.data : []);
+  //       }
+  //     } catch {
+  //       if (isMounted) {
+  //         setBanners([]);
+  //       }
+  //     } finally {
+  //       if (isMounted) {
+  //         setIsLoading(false);
+  //       }
+  //     }
+  //   }
+
+  //   loadBanners();
+
+  //   return () => {
+  //     isMounted = false;
+  //   };
+  // }, []);
+
+  const hasBanners = banners.length > 0;
+  console.log(banners, hasBanners);
+  
+  const currentIndex = hasBanners ? current % banners.length : 0;
+
   useEffect(() => {
+    if (!hasBanners) {
+      return;
+    }
+
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % banners.length);
     }, 5000);
+
     return () => clearInterval(timer);
-  }, []);
+  }, [hasBanners, banners.length]);
+
+  if (!hasBanners && isLoading) {
+    return <section className="relative h-[450px] md:h-[550px] lg:h-[650px]" />;
+  }
+
+  if (!hasBanners) {
+    return null;
+  }
+
+  const slide = banners[currentIndex];
 
   const prev = () =>
     setCurrent((c) => (c - 1 + banners.length) % banners.length);
-  const next = () =>
-    setCurrent((c) => (c + 1) % banners.length);
-
-  const slide = banners[current];
+  const next = () => setCurrent((c) => (c + 1) % banners.length);
 
   return (
     <section className="relative h-[450px] md:h-[550px] lg:h-[650px] overflow-hidden">
@@ -89,7 +136,7 @@ export function HeroBanner() {
             key={i}
             onClick={() => setCurrent(i)}
             className={`h-2.5 rounded-full transition-all ${
-              i === current ? "bg-white w-8" : "bg-white/50 w-2.5"
+              i === currentIndex ? "bg-white w-8" : "bg-white/50 w-2.5"
             }`}
           />
         ))}

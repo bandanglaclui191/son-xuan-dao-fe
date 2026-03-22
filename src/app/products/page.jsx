@@ -4,7 +4,7 @@
 "use client";
 
 import { Suspense } from "react";
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -20,11 +20,9 @@ import {
   Loader2,
 } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
-import { SectionTitle } from "@/components/shared/SectionTitle";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
 import { cn } from "@/lib/utils";
+import { getJson } from "@/lib/api";
 import * as Icons from "lucide-react";
 
 // ──────────────────────────────────────────────
@@ -106,11 +104,48 @@ function ProductsLoading() {
 function ProductsContent() {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
+  const initialSearch = searchParams.get("search") || "";
 
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState(initialCategory);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadData() {
+      try {
+        const [productsData, categoriesData] = await Promise.all([
+          getJson("/api/products", { cache: "no-store" }),
+          getJson("/api/categories", { cache: "no-store" }),
+        ]);
+
+        if (isMounted) {
+          setProducts(Array.isArray(productsData) ? productsData : []);
+          setCategories(Array.isArray(categoriesData) ? categoriesData : []);
+        }
+      } catch {
+        if (isMounted) {
+          setProducts([]);
+          setCategories([]);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const filteredProducts = useMemo(() => {
     let result = products;
@@ -157,6 +192,10 @@ function ProductsContent() {
 
   const hasActiveFilters =
     activeCategory !== "all" || searchQuery.trim() !== "";
+
+  if (isLoading) {
+    return <ProductsLoading />;
+  }
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24">

@@ -2,8 +2,26 @@ import Link from "next/link";
 import { ArrowRight, Shield } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { SectionTitle } from "@/components/shared/SectionTitle";
-import { getAllPolicies } from "@/data/policies";
 import { PolicyIcon } from "@/components/policy/PolicyIcon";
+
+const API_BASE_URL =
+    process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "";
+
+function buildApiUrl(path) {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    if (!API_BASE_URL) {
+        return normalizedPath;
+    }
+    return `${API_BASE_URL.replace(/\/$/, "")}${normalizedPath}`;
+}
+
+async function fetchJson(path) {
+    const response = await fetch(buildApiUrl(path), { cache: "no-store" });
+    if (!response.ok) {
+        return null;
+    }
+    return response.json();
+}
 
 export const metadata = {
     title: "Chính Sách",
@@ -11,8 +29,9 @@ export const metadata = {
         "Chính sách bảo mật, bảo hành, giao hàng, đổi trả và thanh toán tại Sơn Xuân Đạo.",
 };
 
-export default function PolicyListPage() {
-    const policies = getAllPolicies();
+export default async function PolicyListPage() {
+    const policiesData = await fetchJson("/api/policies");
+    const policies = Array.isArray(policiesData) ? policiesData : [];
 
     return (
         <>

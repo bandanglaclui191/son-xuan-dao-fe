@@ -5,11 +5,29 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PolicyContent } from "@/components/policy/PolicyContent";
 import { PolicySidebar } from "@/components/policy/PolicySidebar";
 import { PolicyIcon } from "@/components/policy/PolicyIcon";
-import { getPolicyBySlug, getAllPolicies } from "@/data/policies";
+
+const API_BASE_URL =
+    process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "";
+
+function buildApiUrl(path) {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    if (!API_BASE_URL) {
+        return normalizedPath;
+    }
+    return `${API_BASE_URL.replace(/\/$/, "")}${normalizedPath}`;
+}
+
+async function fetchJson(path) {
+    const response = await fetch(buildApiUrl(path), { cache: "no-store" });
+    if (!response.ok) {
+        return null;
+    }
+    return response.json();
+}
 
 export async function generateMetadata({ params }) {
     const resolvedParams = await params;
-    const policy = getPolicyBySlug(resolvedParams.slug);
+    const policy = await fetchJson(`/api/policies/${resolvedParams.slug}`);
     if (!policy) return { title: "Không tìm thấy" };
 
     return {
@@ -20,10 +38,11 @@ export async function generateMetadata({ params }) {
 
 export default async function PolicyDetailPage({ params }) {
     const resolvedParams = await params;
-    const policy = getPolicyBySlug(resolvedParams.slug);
+    const policy = await fetchJson(`/api/policies/${resolvedParams.slug}`);
     if (!policy) notFound();
 
-    const allPolicies = getAllPolicies();
+    const allPoliciesData = await fetchJson("/api/policies");
+    const allPolicies = Array.isArray(allPoliciesData) ? allPoliciesData : [];
     const otherPolicies = allPolicies.filter((p) => p.id !== policy.id);
 
     return (

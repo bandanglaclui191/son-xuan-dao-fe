@@ -3,14 +3,41 @@ import { Calendar, FileText, ArrowLeft, ScrollText, Zap } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { TermsContent } from "@/components/terms/TermsContent";
 import { TermsSidebar } from "@/components/terms/TermsSidebar";
-import { termsData } from "@/data/terms";
 
-export const metadata = {
-    title: "Điều Khoản Sử Dụng",
-    description: termsData.description,
-};
+const API_BASE_URL =
+    process.env.API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
-export default function TermsPage() {
+function buildApiUrl(path) {
+    const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+    if (!API_BASE_URL) {
+        return normalizedPath;
+    }
+    return `${API_BASE_URL.replace(/\/$/, "")}${normalizedPath}`;
+}
+
+async function fetchJson(path) {
+    const response = await fetch(buildApiUrl(path), { cache: "no-store" });
+    if (!response.ok) {
+        return null;
+    }
+    return response.json();
+}
+
+export async function generateMetadata() {
+    const termsData = await fetchJson("/api/terms");
+    return {
+        title: "Điều Khoản Sử Dụng",
+        description: termsData?.description || "Điều khoản sử dụng",
+    };
+}
+
+export default async function TermsPage() {
+    const termsData = await fetchJson("/api/terms");
+
+    if (!termsData) {
+        return null;
+    }
+
     return (
         <>
             {/* Hero */}

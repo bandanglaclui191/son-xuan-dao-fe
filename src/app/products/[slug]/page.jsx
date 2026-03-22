@@ -3,10 +3,9 @@
 // ============================================
 "use client";
 
-import { useState, use, useRef } from "react";
+import { useState, use, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   CheckCircle2,
@@ -34,9 +33,8 @@ import {
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { SectionTitle } from "@/components/shared/SectionTitle";
-import { getProductBySlug, getRelatedProducts, products } from "@/data/products";
 import { siteConfig } from "@/data/siteConfig";
+import { getJson } from "@/lib/api";
 import { cn, formatPrice } from "@/lib/utils";
 
 /* ───────── Zalo Icon ───────── */
@@ -83,11 +81,11 @@ const tabs = [
 export default function ProductDetailPage({ params }) {
   const resolvedParams = use(params);
   const slug = resolvedParams.slug;
-  const product = getProductBySlug(slug);
+  const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  if (!product) notFound();
-
-  const [activeImage, setActiveImage] = useState(product.images[0]);
+  const [activeImage, setActiveImage] = useState(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [activeTab, setActiveTab] = useState("description");
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -96,7 +94,88 @@ export default function ProductDetailPage({ params }) {
   const relatedRef = useRef(null);
   const relatedInView = useInView(relatedRef, { once: true, margin: "-100px" });
 
-  const relatedProducts = getRelatedProducts(product.id, product.categoryId, 4);
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProductData() {
+      try {
+        const productData = await getJson(`/api/products/${slug}`, {
+          cache: "no-store",
+        });
+
+        if (!isMounted) {
+          return;
+        }
+
+        if (!productData) {
+          setProduct(null);
+          setRelatedProducts([]);
+          return;
+        }
+
+        setProduct(productData);
+        setActiveImage(productData.images?.[0] || null);
+
+        try {
+          const relatedData = await getJson(
+            `/api/products/${slug}/related?limit=4`,
+            { cache: "no-store" }
+          );
+          if (isMounted) {
+            setRelatedProducts(Array.isArray(relatedData) ? relatedData : []);
+          }
+        } catch {
+          if (isMounted) {
+            setRelatedProducts([]);
+          }
+        }
+      } catch {
+        if (isMounted) {
+          setProduct(null);
+          setRelatedProducts([]);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadProductData();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
+  if (isLoading) {
+    return <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white" />;
+  }
+
+  if (!product) {
+    return (
+      <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center px-4">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900">Không tìm thấy sản phẩm</h1>
+          <p className="text-gray-500 mt-2">Sản phẩm có thể đã bị xoá hoặc thay đổi đường dẫn.</p>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 mt-6 px-5 py-3 rounded-xl bg-brand-600 text-white font-semibold hover:bg-brand-700 transition"
+          >
+            Quay lại danh sách sản phẩm
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  const displayImage =
+    activeImage ||
+    product.images?.[0] || {
+      url: "/images/products/placeholder.jpg",
+      alt: product.name,
+    };
 
   const breadcrumbItems = [
     { label: "Sản phẩm", href: "/products" },
@@ -105,6 +184,9 @@ export default function ProductDetailPage({ params }) {
   ];
 
   const switchImage = (idx) => {
+    if (!product?.images?.length) {
+      return;
+    }
     setActiveImageIdx(idx);
     setActiveImage(product.images[idx]);
   };
@@ -229,7 +311,7 @@ export default function ProductDetailPage({ params }) {
               >
                 <AnimatePresence mode="wait">
                   <motion.div
-                    key={activeImage.url}
+                    key={displayImage.url}
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.04 }}
@@ -237,8 +319,8 @@ export default function ProductDetailPage({ params }) {
                     className="relative w-full h-full p-8"
                   >
                     <Image
-                      src={activeImage.url}
-                      alt={activeImage.alt}
+                      src={displayImage.url}
+                      alt={displayImage.alt}
                       fill
                       className="object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110"
                       priority
@@ -811,7 +893,7 @@ export default function ProductDetailPage({ params }) {
 
             {/* Image */}
             <motion.div
-              key={activeImage.url}
+              key={displayImage.url}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
@@ -819,8 +901,8 @@ export default function ProductDetailPage({ params }) {
               className="relative w-full max-w-4xl aspect-square"
             >
               <Image
-                src={activeImage.url}
-                alt={activeImage.alt}
+                src={displayImage.url}
+                alt={displayImage.alt}
                 fill
                 className="object-contain drop-shadow-2xl"
               />
