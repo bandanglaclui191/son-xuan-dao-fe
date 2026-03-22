@@ -125,10 +125,6 @@ function ProductsContent() {
             };
         }, []);
 
-        if (isLoading) {
-            return <ProductsLoading />;
-        }
-
     const filteredProducts = useMemo(() => {
         let result = products;
         if (activeCategory !== "all") {
@@ -144,11 +140,11 @@ function ProductsContent() {
             );
         }
         return result;
-    }, [activeCategory, searchQuery]);
+    }, [products, activeCategory, searchQuery]);
 
     const activeCategoryData = useMemo(
         () => categories.find((c) => c.slug === activeCategory),
-        [activeCategory]
+        [categories, activeCategory]
     );
 
     const breadcrumbItems = useMemo(() => {
@@ -183,6 +179,10 @@ function ProductsContent() {
     }, []);
 
     const hasActiveFilters = activeCategory !== "all" || searchQuery.trim() !== "";
+
+    if (isLoading) {
+        return <ProductsLoading />;
+    }
 
     return (
         <main className="min-h-screen bg-white pb-24">

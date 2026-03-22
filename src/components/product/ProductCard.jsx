@@ -18,9 +18,20 @@ import { formatPrice, cn } from "@/lib/utils";
 export function ProductCard({ product, index = 0 }) {
     const [isHovered, setIsHovered] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
-
+    console.log(product);
+    
     const images = Array.isArray(product.images) ? product.images : [];
     const primaryImg = images.find((img) => img.isPrimary) || images[0];
+    const urlImg = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+ 
+    // nếu ảnh đã có https:// hoặc http:// thì giữ nguyên, ngược lại thêm urlImg vào trước
+    const getUrl = (url) => {
+        if (!url) return null;
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            return url;
+        }
+        return urlImg + url;
+    };
 
     return (
         <motion.div
@@ -45,8 +56,8 @@ export function ProductCard({ product, index = 0 }) {
                     )}
 
                     <Image
-                        src={primaryImg?.url || "/images/products/placeholder.jpg"}
-                        alt={primaryImg?.alt || product.name}
+                        src={primaryImg ? getUrl(primaryImg.url) : "/images/placeholder.png"}
+                        alt={product.name}
                         fill
                         className={cn(
                             "object-contain p-8 transition-transform duration-700 ease-out",

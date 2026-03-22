@@ -166,7 +166,14 @@ export default function ProductDetailPage({ params }) {
   const nextImage = () => switchImage((activeImageIdx + 1) % product.images.length);
 
   const displayImage = activeImage || product.images[0];
-
+  const getUrl = (url) => {
+    if (!url) return null;
+    if (url.startsWith("http://") || url.startsWith("https://")) {
+      return url;
+    }
+    return urlImg + url;
+  };
+  
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24">
       {/* ── Hero section ── */}
@@ -233,7 +240,7 @@ export default function ProductDetailPage({ params }) {
                     exit={{ opacity: 0, scale: 1.04 }}
                     transition={{ duration: 0.35 }}
                     className="relative w-full h-full p-8">
-                    <Image src={displayImage.url} alt={displayImage.alt} fill
+                    <Image src={getUrl(displayImage.url)} alt={displayImage.alt} fill 
                       className="object-contain drop-shadow-xl transition-transform duration-700
                                                 group-hover:scale-110"
                       priority />
@@ -315,7 +322,7 @@ export default function ProductDetailPage({ params }) {
               </div>
 
               {/* Thumbnails */}
-              {product.images.length > 1 && (
+              {product.images.length > 0 && (
                 <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
                   {product.images.map((img, idx) => (
                     <button key={idx} onClick={() => switchImage(idx)}
@@ -325,7 +332,7 @@ export default function ProductDetailPage({ params }) {
                           ? "ring-2 ring-brand-500 shadow-lg shadow-brand-500/20"
                           : "ring-1 ring-gray-200 hover:ring-brand-300 hover:shadow-md"
                       )}>
-                      <Image src={urlImg+img.url} alt={img.alt} fill className="object-contain p-1" />
+                      <Image src={getUrl(img.url)} alt={product.name} fill unoptimized className="object-contain p-1" />
                     </button>
                   ))}
                 </div>
@@ -350,8 +357,6 @@ export default function ProductDetailPage({ params }) {
                 <div className="mb-8 pb-8 border-b border-gray-100">
                   <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-[0.12em] mb-2 block">
                     Giá tham khảo
-                    <Image src="http://localhost:3000/images/products/son-dulux-weathershield-mo-600x600-1.jpg" alt="Price Tag" width={16} height={16} unoptimized />
-                    <img src="http://localhost:3000/images/products/son-dulux-weathershield-mo-600x600-1.jpg" />
                   </span>
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl md:text-5xl font-black
