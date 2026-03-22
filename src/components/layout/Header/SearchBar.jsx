@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
 import { getJson } from "@/lib/api";
+import { normalizeProducts } from "@/lib/productMapper";
 import { formatPrice, cn } from "@/lib/utils";
 
 const trendingSearches = [
@@ -90,7 +91,7 @@ export function SearchBar({ onClose }) {
           { cache: "no-store" }
         );
         if (isMounted) {
-          setSuggestions(Array.isArray(data) ? data : []);
+          setSuggestions(normalizeProducts(data));
         }
       } catch {
         if (isMounted) {

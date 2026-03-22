@@ -16,8 +16,8 @@ import {
 } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
+import { getJson } from "@/lib/api";
+import { normalizeProducts } from "@/lib/productMapper";
 import { cn } from "@/lib/utils";
 import * as Icons from "lucide-react";
 
@@ -58,6 +58,9 @@ function ProductsLoading() {
 function ProductsContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
+    const [products, setProducts] = useState([]);
+    const [categories, setCategories] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     
     // Sync activeCategory with URL
     const urlCategory = searchParams.get("category") || "all";
@@ -69,6 +72,62 @@ function ProductsContent() {
     useEffect(() => {
         setActiveCategory(urlCategory);
     }, [urlCategory]);
+
+        useEffect(() => {
+            let isMounted = true;
+
+            async function loadProductsPageData() {
+                try {
+                    const [productsData, categoriesData] = await Promise.all([
+                        getJson("/api/products", { cache: "no-store" }),
+                        getJson("/api/categories", { cache: "no-store" }).catch(() => null),
+                    ]);
+
+                    if (!isMounted) {
+                        return;
+                    }
+
+                    const normalizedProducts = normalizeProducts(productsData);
+                    setProducts(normalizedProducts);
+
+                    if (Array.isArray(categoriesData) && categoriesData.length > 0) {
+                        setCategories(categoriesData);
+                    } else {
+                        const categoryMap = new Map();
+                        normalizedProducts.forEach((p) => {
+                            if (!categoryMap.has(p.categoryId)) {
+                                categoryMap.set(p.categoryId, {
+                                    id: p.categoryId,
+                                    slug: p.categoryId,
+                                    name: p.categoryName || "Chưa phân loại",
+                                    icon: "Box",
+                                });
+                            }
+                        });
+                        setCategories(Array.from(categoryMap.values()));
+                    }
+                } catch {
+                    if (isMounted) {
+                        setProducts([]);
+                        setCategories([]);
+                    }
+                } finally {
+                    if (isMounted) {
+                        setIsLoading(false);
+                    }
+                }
+            }
+
+            loadProductsPageData();
+
+            return () => {
+                isMounted = false;
+            };
+        }, []);
+
+        if (isLoading) {
+            return <ProductsLoading />;
+        }
 
     const filteredProducts = useMemo(() => {
         let result = products;

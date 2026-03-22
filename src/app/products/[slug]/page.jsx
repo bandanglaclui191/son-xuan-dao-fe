@@ -1,9 +1,8 @@
 "use client";
 
-import { useState, use, useRef } from "react";
+import { useState, use, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
   CheckCircle2, FileText, Download, ShieldCheck,
@@ -15,7 +14,8 @@ import {
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { getProductBySlug, getRelatedProducts } from "@/data/products";
+import { getJson } from "@/lib/api";
+import { normalizeProduct, normalizeProducts } from "@/lib/productMapper";
 import { siteConfig } from "@/data/siteConfig";
 import { cn, formatPrice } from "@/lib/utils";
 
@@ -45,10 +45,12 @@ const tabs = [
 
 export default function ProductDetailPage({ params }) {
   const resolvedParams = use(params);
-  const product = getProductBySlug(resolvedParams.slug);
-  if (!product) notFound();
+  const slug = resolvedParams.slug;
+  const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [activeImage, setActiveImage] = useState(product.images[0]);
+  const [activeImage, setActiveImage] = useState(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [activeTab, setActiveTab] = useState("description");
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
@@ -56,7 +58,99 @@ export default function ProductDetailPage({ params }) {
 
   const relatedRef = useRef(null);
   const relatedInView = useInView(relatedRef, { once: true, margin: "-100px" });
-  const relatedProducts = getRelatedProducts(product.id, product.categoryId, 4);
+  const urlImg = process.env.NEXT_PUBLIC_URL_IMG || "http://localhost:3000";
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadProductDetail() {
+      try {
+        let productData;
+
+        try {
+          productData = await getJson(`/api/products/${slug}`, { cache: "no-store" });
+        } catch {
+          productData = await getJson(`/api/products/slug/${slug}`, {
+            cache: "no-store",
+          });
+        }
+
+        if (!isMounted) {
+          return;
+        }
+
+        const normalizedProduct = normalizeProduct(productData);
+        setProduct(normalizedProduct);
+        setActiveImage(normalizedProduct.images[0] || null);
+
+        try {
+          const relatedData = await getJson(
+            `/${slug}/related?limit=4`,
+            { cache: "no-store" }
+          );
+          if (isMounted) {
+            setRelatedProducts(normalizeProducts(relatedData));
+          }
+        } catch {
+          try {
+            const allProducts = normalizeProducts(
+              await getJson("/api/products", { cache: "no-store" })
+            );
+            if (isMounted) {
+              const fallbackRelated = allProducts
+                .filter(
+                  (item) =>
+                    item.id !== normalizedProduct.id &&
+                    item.categoryId === normalizedProduct.categoryId
+                )
+                .slice(0, 4);
+              setRelatedProducts(fallbackRelated);
+            }
+          } catch {
+            if (isMounted) {
+              setRelatedProducts([]);
+            }
+          }
+        }
+      } catch {
+        if (isMounted) {
+          setProduct(null);
+          setRelatedProducts([]);
+        }
+      } finally {
+        if (isMounted) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    loadProductDetail();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [slug]);
+
+  if (isLoading) {
+    return <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24" />;
+  }
+
+  if (!product) {
+    return (
+      <main className="min-h-screen bg-white flex items-center justify-center px-4">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900">Không tìm thấy sản phẩm</h1>
+          <p className="mt-2 text-gray-500">Vui lòng kiểm tra lại đường dẫn sản phẩm.</p>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 mt-6 px-4 py-2 rounded-xl bg-brand-600 text-white font-semibold"
+          >
+            Quay lại danh sách
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+      </main>
+    );
+  }
 
   const breadcrumbItems = [
     { label: "Sản phẩm", href: "/products" },
@@ -70,6 +164,8 @@ export default function ProductDetailPage({ params }) {
   };
   const prevImage = () => switchImage((activeImageIdx - 1 + product.images.length) % product.images.length);
   const nextImage = () => switchImage((activeImageIdx + 1) % product.images.length);
+
+  const displayImage = activeImage || product.images[0];
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24">
@@ -131,13 +227,13 @@ export default function ProductDetailPage({ params }) {
                 onClick={() => setIsLightboxOpen(true)}>
 
                 <AnimatePresence mode="wait">
-                  <motion.div key={activeImage.url}
+                  <motion.div key={displayImage.url}
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.04 }}
                     transition={{ duration: 0.35 }}
                     className="relative w-full h-full p-8">
-                    <Image src={activeImage.url} alt={activeImage.alt} fill
+                    <Image src={displayImage.url} alt={displayImage.alt} fill
                       className="object-contain drop-shadow-xl transition-transform duration-700
                                                 group-hover:scale-110"
                       priority />
@@ -229,7 +325,7 @@ export default function ProductDetailPage({ params }) {
                           ? "ring-2 ring-brand-500 shadow-lg shadow-brand-500/20"
                           : "ring-1 ring-gray-200 hover:ring-brand-300 hover:shadow-md"
                       )}>
-                      <Image src={img.url} alt={img.alt} fill className="object-contain p-1" />
+                      <Image src={urlImg+img.url} alt={img.alt} fill className="object-contain p-1" />
                     </button>
                   ))}
                 </div>
@@ -254,6 +350,8 @@ export default function ProductDetailPage({ params }) {
                 <div className="mb-8 pb-8 border-b border-gray-100">
                   <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-[0.12em] mb-2 block">
                     Giá tham khảo
+                    <Image src="http://localhost:3000/images/products/son-dulux-weathershield-mo-600x600-1.jpg" alt="Price Tag" width={16} height={16} unoptimized />
+                    <img src="http://localhost:3000/images/products/son-dulux-weathershield-mo-600x600-1.jpg" />
                   </span>
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl md:text-5xl font-black
@@ -577,7 +675,7 @@ export default function ProductDetailPage({ params }) {
               exit={{ opacity: 0, scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl aspect-square">
-              <Image src={activeImage.url} alt={activeImage.alt} fill
+              <Image src={displayImage.url} alt={displayImage.alt} fill
                 className="object-contain drop-shadow-2xl" />
             </motion.div>
 

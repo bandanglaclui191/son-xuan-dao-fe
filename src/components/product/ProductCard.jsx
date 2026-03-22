@@ -19,7 +19,8 @@ export function ProductCard({ product, index = 0 }) {
     const [isHovered, setIsHovered] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
 
-    const primaryImg = product.images.find((img) => img.isPrimary) || product.images[0];
+    const images = Array.isArray(product.images) ? product.images : [];
+    const primaryImg = images.find((img) => img.isPrimary) || images[0];
 
     return (
         <motion.div
