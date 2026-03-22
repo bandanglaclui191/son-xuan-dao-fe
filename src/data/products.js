@@ -141,7 +141,75 @@ export const products = [
       description: "Sơn chống thấm đàn hồi Xuân Đạo WaterSeal...",
     },
   },
-  // ... thêm sản phẩm
+  {
+    id: "4",
+    name: "Sơn Lót Chống Kiềm Xuân Đạo Sealer",
+    slug: "son-lot-chong-kiem-xuan-dao-sealer",
+    categoryId: "son-lot",
+    categoryName: "Sơn Lót",
+    shortDescription: "Tăng độ bám dính, chống kiềm hóa, bảo vệ màng sơn",
+    description: `Sơn lót chống kiềm Xuân Đạo Sealer là sản phẩm quan trọng 
+      giúp tăng cường độ bám dính giữa màng sơn và bề mặt tường, 
+      đồng thời ngăn chặn hiện tượng kiềm hóa làm phai màu sơn phủ.`,
+    images: [
+      { url: "/images/products/sealer-1.jpg", alt: "Sơn lót Xuân Đạo Sealer", isPrimary: true },
+    ],
+    price: { min: 380000, max: 1900000 },
+    sizes: [
+      { size: "5L", price: 380000, inStock: true },
+      { size: "18L", price: 1900000, inStock: true },
+    ],
+    specs: [
+      { label: "Thành phần", value: "Nhựa Acrylic" },
+      { label: "Độ phủ", value: "11-13 m²/lít/lớp" },
+      { label: "Hàm lượng VOC", value: "< 50g/L" },
+    ],
+    features: [
+      "Kháng kiềm cực tốt",
+      "Tăng độ bền màu sơn phủ",
+      "Tiết kiệm sơn phủ",
+      "Bám dính tuyệt vời",
+    ],
+    applications: ["Tường nội thất", "Tường ngoại thất", "Tường mới xây"],
+    coverage: "11-13 m²/lít/lớp",
+    colorCount: 1,
+    documents: [],
+    isFeatured: false,
+    isNew: false,
+  },
+  {
+    id: "5",
+    name: "Bột Trét Tường Nội Thất Xuân Đạo Putty",
+    slug: "bot-tret-tuong-noi-that-xuan-dao-putty",
+    categoryId: "bot-tret",
+    categoryName: "Bột Trét",
+    shortDescription: "Bề mặt siêu mịn, dễ thi công, độ bám dính cao",
+    description: `Bột trét tường nội thất Xuân Đạo Putty giúp tạo bề mặt phẳng mịn 
+      cho tường trong nhà, che lấp các lỗ hổng và vết nứt nhỏ, 
+      tạo nền móng hoàn hảo cho lớp sơn phủ.`,
+    images: [
+      { url: "/images/products/putty-1.jpg", alt: "Bột trét Xuân Đạo Putty", isPrimary: true },
+    ],
+    price: { min: 250000, max: 250000 },
+    sizes: [{ size: "40kg", price: 250000, inStock: true }],
+    specs: [
+      { label: "Dạng", value: "Bột trắng" },
+      { label: "Độ phủ", value: "1-1.2 kg/m²/2 lớp" },
+      { label: "Thời gian bắt đầu đông kết", value: "> 120 phút" },
+    ],
+    features: [
+      "Bề mặt trắng mịn",
+      "Dễ xả nhám",
+      "Độ bám dính cao",
+      "Che lấp khe nứt tốt",
+    ],
+    applications: ["Tường gạch", "Bê tông", "Tấm thạch cao"],
+    coverage: "1-1.2 kg/m²",
+    colorCount: 1,
+    documents: [],
+    isFeatured: false,
+    isNew: true,
+  },
 ];
 
 // Helper lọc sản phẩm

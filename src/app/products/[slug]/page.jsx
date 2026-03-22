@@ -1,6 +1,3 @@
-// ============================================
-// 📁 app/products/[slug]/page.jsx
-// ============================================
 "use client";
 
 import { useState, use, useRef } from "react";
@@ -9,82 +6,46 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import {
-  CheckCircle2,
-  FileText,
-  Download,
-  ShieldCheck,
-  Droplets,
-  Phone,
-  ChevronRight,
-  ChevronLeft,
-  Star,
-  Paintbrush,
-  Layers,
-  Info,
-  ClipboardList,
-  FolderDown,
-  Sparkles,
-  ArrowRight,
-  ZoomIn,
-  Share2,
-  Heart,
-  X,
-  Eye,
+  CheckCircle2, FileText, Download, ShieldCheck,
+  Droplets, Phone, ChevronRight, ChevronLeft,
+  Star, Paintbrush, Layers, Info, ClipboardList,
+  FolderDown, Sparkles, ArrowRight, ZoomIn,
+  Share2, Heart, X, Eye,
 } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { SectionTitle } from "@/components/shared/SectionTitle";
-import { getProductBySlug, getRelatedProducts, products } from "@/data/products";
+import { getProductBySlug, getRelatedProducts } from "@/data/products";
 import { siteConfig } from "@/data/siteConfig";
 import { cn, formatPrice } from "@/lib/utils";
 
-/* ───────── Zalo Icon ───────── */
+/* ── Zalo Icon ── */
 const ZaloIcon = ({ size = 20 }) => (
   <svg viewBox="0 0 54 54" fill="currentColor" width={size} height={size}>
     <path d="M27 3C13.745 3 3 13.745 3 27c0 6.745 2.649 12.882 6.97 17.43-.355 2.538-1.358 5.47-2.51 7.57 3.64-1.01 7.518-3.02 9.79-4.71C19.903 48.394 23.378 49 27 49c13.255 0 24-10.745 24-24S40.255 3 27 3zM16.5 31.5l7-10.5H16.5a1.5 1.5 0 0 1 0-3H28a1.5 1.5 0 0 1 1.2 2.4L22.2 30.5H28a1.5 1.5 0 0 1 0 3H16.5a1.5 1.5 0 0 1-1.2-2.4zm13.5 0 7-10.5H30a1.5 1.5 0 0 1 0-3h11.5a1.5 1.5 0 0 1 1.2 2.4L35.7 30.5H41.5a1.5 1.5 0 0 1 0 3H30a1.5 1.5 0 0 1-1.2-2.4z" />
   </svg>
 );
 
-/* ───────── Animations ───────── */
+/* ── Animations ── */
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
   visible: (i = 0) => ({
-    opacity: 1,
-    y: 0,
+    opacity: 1, y: 0,
     transition: { duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
   }),
 };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
 
-const scaleIn = {
-  hidden: { opacity: 0, scale: 0.92 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.07 } },
-};
-
-/* ───────── Tab config ───────── */
+/* ── Tabs ── */
 const tabs = [
   { id: "description", label: "Thông tin chi tiết", icon: Info },
   { id: "specs", label: "Đặc tính kỹ thuật", icon: ClipboardList },
   { id: "documents", label: "Tài liệu", icon: FolderDown },
 ];
 
-/* ═══════════════════════════════════════════════
-   PAGE COMPONENT
-   ═══════════════════════════════════════════════ */
 export default function ProductDetailPage({ params }) {
   const resolvedParams = use(params);
-  const slug = resolvedParams.slug;
-  const product = getProductBySlug(slug);
-
+  const product = getProductBySlug(resolvedParams.slug);
   if (!product) notFound();
 
   const [activeImage, setActiveImage] = useState(product.images[0]);
@@ -95,7 +56,6 @@ export default function ProductDetailPage({ params }) {
 
   const relatedRef = useRef(null);
   const relatedInView = useInView(relatedRef, { once: true, margin: "-100px" });
-
   const relatedProducts = getRelatedProducts(product.id, product.categoryId, 4);
 
   const breadcrumbItems = [
@@ -108,47 +68,27 @@ export default function ProductDetailPage({ params }) {
     setActiveImageIdx(idx);
     setActiveImage(product.images[idx]);
   };
+  const prevImage = () => switchImage((activeImageIdx - 1 + product.images.length) % product.images.length);
+  const nextImage = () => switchImage((activeImageIdx + 1) % product.images.length);
 
-  const prevImage = () =>
-    switchImage(
-      (activeImageIdx - 1 + product.images.length) % product.images.length
-    );
-  const nextImage = () =>
-    switchImage((activeImageIdx + 1) % product.images.length);
-
-  /* ────────── RENDER ────────── */
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24">
-      {/* ═══════ HERO HEADER ═══════ */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 pt-28 pb-36">
-        {/* Decorative */}
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute -top-48 right-0 h-[520px] w-[520px] rounded-full bg-brand-600/30 blur-[140px]" />
-          <div className="absolute bottom-0 -left-20 h-[380px] w-[380px] rounded-full bg-accent/20 blur-[120px]" />
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage:
-                "linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)",
-              backgroundSize: "60px 60px",
-            }}
-          />
+      {/* ── Hero section ── */}
+      <section className="relative pt-28 pb-24 overflow-hidden bg-gray-900 border-b border-gray-800">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-600/20 to-transparent" />
+          <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-500/10 rounded-full blur-[100px]" />
         </div>
 
         <div className="container relative z-10 mx-auto px-4">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div variants={fadeUp} custom={0}>
-              <Breadcrumb
-                items={breadcrumbItems}
-                variant="dark"
-                className="mb-8"
-              />
+              <Breadcrumb items={breadcrumbItems} variant="dark" className="mb-8" />
             </motion.div>
 
             <div className="max-w-4xl mx-auto text-center">
               <motion.div variants={fadeUp} custom={1}>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 px-4 py-1.5 text-sm font-medium text-brand-200 mb-6">
-                  <Paintbrush size={14} className="text-accent" />
+                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-300 uppercase tracking-widest mb-6">
                   {product.categoryName}
                 </span>
               </motion.div>
@@ -156,7 +96,7 @@ export default function ProductDetailPage({ params }) {
               <motion.h1
                 variants={fadeUp}
                 custom={2}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight"
+                className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight px-4"
               >
                 {product.name}
               </motion.h1>
@@ -164,148 +104,92 @@ export default function ProductDetailPage({ params }) {
               <motion.p
                 variants={fadeUp}
                 custom={3}
-                className="mt-5 text-lg md:text-xl text-brand-200/80 max-w-2xl mx-auto leading-relaxed"
+                className="mt-6 text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed"
               >
                 {product.shortDescription}
               </motion.p>
-
-              {/* Quick stats row */}
-              <motion.div
-                variants={fadeUp}
-                custom={4}
-                className="mt-8 flex flex-wrap items-center justify-center gap-3"
-              >
-                {product.isNew && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 px-3.5 py-1.5 text-sm font-semibold text-emerald-300">
-                    <Sparkles size={14} />
-                    Mới
-                  </span>
-                )}
-                {product.isFeatured && (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 px-3.5 py-1.5 text-sm font-semibold text-amber-300">
-                    <Star size={14} />
-                    Nổi bật
-                  </span>
-                )}
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/10 px-3.5 py-1.5 text-sm font-medium text-white/70">
-                  <Droplets size={14} />
-                  {product.coverage}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/10 px-3.5 py-1.5 text-sm font-medium text-white/70">
-                  <Layers size={14} />
-                  {product.colorCount}+ màu
-                </span>
-              </motion.div>
             </div>
           </motion.div>
         </div>
-
-        {/* Wave bottom */}
-        <div className="absolute -bottom-1 left-0 right-0">
-          <svg viewBox="0 0 1440 80" fill="none" className="w-full">
-            <path
-              d="M0 80V40C360 0 720 0 1080 40C1260 60 1380 70 1440 40V80H0Z"
-              className="fill-gray-50"
-            />
-          </svg>
-        </div>
       </section>
 
-      {/* ═══════ MAIN PRODUCT CARD ═══════ */}
-      <section className="container mx-auto px-4 -mt-28 relative z-20">
+      {/* ── Content section ── */}
+      <section className="container mx-auto px-4 py-16 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="bg-white rounded-3xl shadow-2xl shadow-gray-300/30 border border-gray-100/80 overflow-hidden mb-16"
-        >
+          className="bg-white rounded-[2rem] shadow-2xl shadow-gray-300/30
+                        border border-gray-100/80 overflow-hidden mb-16">
+
           <div className="grid grid-cols-1 lg:grid-cols-2">
-            {/* ── LEFT: Image Gallery ── */}
+            {/* ── LEFT: Gallery ── */}
             <div className="relative bg-gradient-to-br from-gray-50 to-gray-100/50 p-6 md:p-8 lg:p-10">
               {/* Main Image */}
-              <div
-                className="relative aspect-square rounded-2xl overflow-hidden bg-white border border-gray-200/60 shadow-inner cursor-zoom-in group"
-                onClick={() => setIsLightboxOpen(true)}
-              >
+              <div className="relative aspect-square rounded-2xl overflow-hidden
+                                bg-white border border-gray-200/60 shadow-inner cursor-zoom-in group"
+                onClick={() => setIsLightboxOpen(true)}>
+
                 <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeImage.url}
+                  <motion.div key={activeImage.url}
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 1.04 }}
                     transition={{ duration: 0.35 }}
-                    className="relative w-full h-full p-8"
-                  >
-                    <Image
-                      src={activeImage.url}
-                      alt={activeImage.alt}
-                      fill
-                      className="object-contain drop-shadow-xl transition-transform duration-700 group-hover:scale-110"
-                      priority
-                    />
+                    className="relative w-full h-full p-8">
+                    <Image src={activeImage.url} alt={activeImage.alt} fill
+                      className="object-contain drop-shadow-xl transition-transform duration-700
+                                                group-hover:scale-110"
+                      priority />
                   </motion.div>
                 </AnimatePresence>
 
                 {/* Zoom hint */}
-                <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/5 transition-colors duration-300">
-                  <span className="flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm px-4 py-2 text-sm font-medium text-gray-700 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
-                    <ZoomIn size={16} />
-                    Phóng to
+                <div className="absolute inset-0 flex items-center justify-center
+                                    bg-black/0 group-hover:bg-black/5 transition-colors duration-300">
+                  <span className="flex items-center gap-2 rounded-full bg-white/90 backdrop-blur-sm
+                                        px-4 py-2 text-sm font-medium text-gray-700 shadow-lg
+                                        opacity-0 group-hover:opacity-100 transition-all duration-300
+                                        translate-y-2 group-hover:translate-y-0">
+                    <ZoomIn size={16} /> Phóng to
                   </span>
                 </div>
 
                 {/* Badges */}
                 <div className="absolute top-4 left-4 flex flex-col gap-2 z-10">
                   {product.isNew && (
-                    <Badge
-                      variant="green"
-                      className="shadow-lg backdrop-blur-sm"
-                    >
-                      <Sparkles size={12} className="mr-1" />
-                      Mới
+                    <Badge variant="green" className="shadow-lg backdrop-blur-sm">
+                      <Sparkles size={12} className="mr-1" /> Mới
                     </Badge>
                   )}
                   {product.isFeatured && (
-                    <Badge
-                      variant="blue"
-                      className="shadow-lg backdrop-blur-sm"
-                    >
-                      <Star size={12} className="mr-1" />
-                      Nổi bật
+                    <Badge variant="blue" className="shadow-lg backdrop-blur-sm">
+                      <Star size={12} className="mr-1" /> Nổi bật
                     </Badge>
                   )}
                 </div>
 
-                {/* Action buttons */}
+                {/* Actions */}
                 <div className="absolute top-4 right-4 flex flex-col gap-2 z-10">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsLiked(!isLiked);
-                    }}
+                  <button onClick={(e) => { e.stopPropagation(); setIsLiked(!isLiked); }}
                     className={cn(
-                      "flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-sm transition-all shadow-lg",
-                      isLiked
-                        ? "bg-red-500 text-white"
-                        : "bg-white/90 text-gray-500 hover:text-red-500 hover:bg-white"
-                    )}
-                  >
-                    <Heart
-                      size={18}
-                      fill={isLiked ? "currentColor" : "none"}
-                    />
+                      "flex h-10 w-10 items-center justify-center rounded-2xl backdrop-blur-sm transition-all shadow-lg",
+                      isLiked ? "bg-red-500 text-white" : "bg-white/90 text-gray-500 hover:text-red-500"
+                    )}>
+                    <Heart size={18} fill={isLiked ? "currentColor" : "none"} />
                   </button>
-                  <button
-                    onClick={(e) => e.stopPropagation()}
-                    className="flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-gray-500 hover:text-brand-600 hover:bg-white transition-all shadow-lg"
-                  >
+                  <button onClick={(e) => e.stopPropagation()}
+                    className="flex h-10 w-10 items-center justify-center rounded-2xl
+                                            bg-white/90 backdrop-blur-sm text-gray-500
+                                            hover:text-brand-600 transition-all shadow-lg">
                     <Share2 size={18} />
                   </button>
                 </div>
 
                 {/* Image counter */}
                 {product.images.length > 1 && (
-                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-sm px-3 py-1.5 z-10">
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2
+                                        flex items-center gap-2 rounded-full bg-black/60 backdrop-blur-sm px-3 py-1.5 z-10">
                     <Eye size={14} className="text-white/70" />
                     <span className="text-xs font-medium text-white">
                       {activeImageIdx + 1} / {product.images.length}
@@ -316,22 +200,18 @@ export default function ProductDetailPage({ params }) {
                 {/* Nav arrows */}
                 {product.images.length > 1 && (
                   <>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        prevImage();
-                      }}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-gray-700 shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:scale-110 z-10"
-                    >
+                    <button onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 flex h-10 w-10
+                                                items-center justify-center rounded-2xl bg-white/90 backdrop-blur-sm
+                                                text-gray-700 shadow-lg opacity-0 group-hover:opacity-100
+                                                transition-all hover:bg-white hover:scale-110 z-10">
                       <ChevronLeft size={20} />
                     </button>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        nextImage();
-                      }}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-gray-700 shadow-lg opacity-0 group-hover:opacity-100 transition-all hover:bg-white hover:scale-110 z-10"
-                    >
+                    <button onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 flex h-10 w-10
+                                                items-center justify-center rounded-2xl bg-white/90 backdrop-blur-sm
+                                                text-gray-700 shadow-lg opacity-0 group-hover:opacity-100
+                                                transition-all hover:bg-white hover:scale-110 z-10">
                       <ChevronRight size={20} />
                     </button>
                   </>
@@ -342,31 +222,15 @@ export default function ProductDetailPage({ params }) {
               {product.images.length > 1 && (
                 <div className="mt-4 flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
                   {product.images.map((img, idx) => (
-                    <motion.button
-                      key={idx}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => switchImage(idx)}
+                    <button key={idx} onClick={() => switchImage(idx)}
                       className={cn(
                         "relative w-20 h-20 md:w-[88px] md:h-[88px] rounded-xl overflow-hidden flex-shrink-0 bg-white p-2 transition-all duration-200",
                         activeImageIdx === idx
-                          ? "ring-2 ring-brand-500 shadow-lg shadow-brand-500/20 border-transparent"
+                          ? "ring-2 ring-brand-500 shadow-lg shadow-brand-500/20"
                           : "ring-1 ring-gray-200 hover:ring-brand-300 hover:shadow-md"
-                      )}
-                    >
-                      <Image
-                        src={img.url}
-                        alt={img.alt}
-                        fill
-                        className="object-contain p-1"
-                      />
-                      {activeImageIdx === idx && (
-                        <motion.div
-                          layoutId="thumb-indicator"
-                          className="absolute inset-0 rounded-xl ring-2 ring-brand-500"
-                        />
-                      )}
-                    </motion.button>
+                      )}>
+                      <Image src={img.url} alt={img.alt} fill className="object-contain p-1" />
+                    </button>
                   ))}
                 </div>
               )}
@@ -374,110 +238,79 @@ export default function ProductDetailPage({ params }) {
 
             {/* ── RIGHT: Product Info ── */}
             <div className="p-6 md:p-8 lg:p-10 xl:p-12 flex flex-col">
-              {/* Category pill */}
-              <motion.div
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <Link
-                  href={`/products?category=${product.categoryId}`}
-                  className="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-100 px-4 py-1.5 text-sm font-semibold text-brand-600 hover:bg-brand-100 transition-colors mb-6 group"
-                >
-                  <Paintbrush size={14} />
-                  {product.categoryName}
-                  <ChevronRight
-                    size={14}
-                    className="opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all"
-                  />
-                </Link>
-              </motion.div>
+              {/* Category */}
+              <Link href={`/products?category=${product.categoryId}`}
+                className="inline-flex items-center gap-2 rounded-full bg-brand-50
+                                    border border-brand-100 px-4 py-1.5 text-sm font-bold text-brand-600
+                                    hover:bg-brand-100 transition-colors mb-6 self-start group">
+                <Paintbrush size={14} />
+                {product.categoryName}
+                <ChevronRight size={14}
+                  className="opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+              </Link>
 
               {/* Price */}
               {product.price && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                  className="mb-8 pb-8 border-b border-gray-100"
-                >
-                  <span className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-2 block">
+                <div className="mb-8 pb-8 border-b border-gray-100">
+                  <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-[0.12em] mb-2 block">
                     Giá tham khảo
                   </span>
                   <div className="flex items-baseline gap-3">
-                    <span className="text-4xl md:text-5xl font-black bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent tracking-tight">
+                    <span className="text-4xl md:text-5xl font-black
+                                            bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent tracking-tight">
                       {formatPrice(product.price.min)}
                     </span>
-                    {product.price.max &&
-                      product.price.min !== product.price.max && (
-                        <>
-                          <span className="text-xl text-gray-300 font-light">
-                            —
-                          </span>
-                          <span className="text-2xl text-gray-400 font-bold">
-                            {formatPrice(product.price.max)}
-                          </span>
-                        </>
-                      )}
+                    {product.price.max && product.price.min !== product.price.max && (
+                      <>
+                        <span className="text-xl text-gray-300 font-light">—</span>
+                        <span className="text-2xl text-gray-400 font-bold">
+                          {formatPrice(product.price.max)}
+                        </span>
+                      </>
+                    )}
                   </div>
-                </motion.div>
+                </div>
               )}
 
-              {/* Key Features */}
-              <motion.div
-                initial="hidden"
-                animate="visible"
-                variants={stagger}
-                className="mb-8"
-              >
-                <motion.h3
-                  variants={fadeUp}
-                  className="text-lg font-bold text-gray-900 mb-5 flex items-center gap-2.5"
-                >
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-500">
+              {/* Features */}
+              <div className="mb-8">
+                <h3 className="text-lg font-extrabold text-gray-900 mb-5 flex items-center gap-2.5">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-500">
                     <ShieldCheck size={18} />
                   </span>
                   Đặc tính nổi bật
-                </motion.h3>
+                </h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {product.features.map((feature, idx) => (
-                    <motion.li
-                      key={idx}
-                      variants={fadeUp}
-                      custom={idx}
-                      className="flex items-start gap-3 rounded-xl bg-gray-50/80 border border-gray-100 p-3.5 hover:bg-brand-50/50 hover:border-brand-100 transition-colors group"
-                    >
-                      <CheckCircle2
-                        size={18}
-                        className="text-emerald-500 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform"
-                      />
+                    <li key={idx}
+                      className="flex items-start gap-3 rounded-2xl bg-gray-50/80
+                                                border border-gray-100 p-3.5
+                                                hover:bg-brand-50/50 hover:border-brand-100 transition-colors group">
+                      <CheckCircle2 size={18}
+                        className="text-emerald-500 mt-0.5 flex-shrink-0
+                                                    group-hover:scale-110 transition-transform" />
                       <span className="text-sm font-medium text-gray-700 leading-snug">
                         {feature}
                       </span>
-                    </motion.li>
+                    </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
 
-              {/* Quick Specs Cards */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 }}
-                className="grid grid-cols-2 gap-3 mb-8"
-              >
-                <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50 border border-blue-100 p-4">
+              {/* Quick Specs */}
+              <div className="grid grid-cols-2 gap-3 mb-8">
+                <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50
+                                    border border-blue-100 p-5">
                   <Droplets size={20} className="text-blue-500 mb-2" />
-                  <span className="block text-xs font-semibold text-blue-400 uppercase tracking-wider mb-1">
+                  <span className="block text-[10px] font-extrabold text-blue-400 uppercase tracking-wider mb-1">
                     Độ phủ
                   </span>
-                  <span className="text-lg font-bold text-gray-900">
-                    {product.coverage}
-                  </span>
+                  <span className="text-lg font-black text-gray-900">{product.coverage}</span>
                 </div>
-                <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 p-4">
+                <div className="rounded-2xl bg-gradient-to-br from-purple-50 to-fuchsia-50
+                                    border border-purple-100 p-5">
                   <Layers size={20} className="text-purple-500 mb-2" />
-                  <span className="block text-xs font-semibold text-purple-400 uppercase tracking-wider mb-1">
+                  <span className="block text-[10px] font-extrabold text-purple-400 uppercase tracking-wider mb-1">
                     Màu sắc
                   </span>
                   <div className="flex items-center gap-2">
@@ -486,80 +319,66 @@ export default function ProductDetailPage({ params }) {
                       <div className="w-5 h-5 rounded-full bg-sky-400 ring-2 ring-white" />
                       <div className="w-5 h-5 rounded-full bg-emerald-400 ring-2 ring-white" />
                     </div>
-                    <span className="text-lg font-bold text-gray-900">
-                      {product.colorCount}+
-                    </span>
+                    <span className="text-lg font-black text-gray-900">{product.colorCount}+</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
-              {/* CTA Buttons */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="mt-auto pt-6 flex flex-col sm:flex-row gap-3"
-              >
-                <a
-                  href={`tel:${siteConfig.contact.hotline}`}
-                  className="group relative flex-1 overflow-hidden bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-brand-600/25 active:scale-[0.97]"
-                >
-                  <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+              {/* CTA */}
+              <div className="mt-auto pt-6 flex flex-col sm:flex-row gap-3">
+                <a href={`tel:${siteConfig.contact.hotline}`}
+                  className="group relative flex-1 overflow-hidden bg-gradient-to-r from-brand-600 to-brand-700
+                                        hover:from-brand-700 hover:to-brand-800 text-white font-bold py-4 px-6
+                                        rounded-2xl flex items-center justify-center gap-3
+                                        transition-all shadow-xl shadow-brand-600/25 active:scale-[0.97]">
+                  <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0
+                                        translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
                   <Phone size={20} />
                   <span>Gọi Tư Vấn Ngay</span>
                 </a>
-                <a
-                  href={`https://zalo.me/${siteConfig.contact.zalo}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group relative flex-1 overflow-hidden bg-gradient-to-r from-[#0068FF] to-[#0054DD] hover:from-[#0054DD] hover:to-[#0044BB] text-white font-bold py-4 px-6 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl shadow-blue-600/25 active:scale-[0.97]"
-                >
-                  <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0 translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
+                <a href={`https://zalo.me/${siteConfig.contact.zalo}`}
+                  target="_blank" rel="noopener noreferrer"
+                  className="group relative flex-1 overflow-hidden bg-gradient-to-r from-[#0068FF] to-[#0054DD]
+                                        hover:from-[#0054DD] hover:to-[#0044BB] text-white font-bold py-4 px-6
+                                        rounded-2xl flex items-center justify-center gap-3
+                                        transition-all shadow-xl shadow-blue-600/25 active:scale-[0.97]">
+                  <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/10 to-white/0
+                                        translate-x-[-200%] group-hover:translate-x-[200%] transition-transform duration-700" />
                   <ZaloIcon size={22} />
                   <span>Chat Zalo</span>
                 </a>
-              </motion.div>
+              </div>
             </div>
           </div>
         </motion.div>
 
-        {/* ═══════ TABS SECTION ═══════ */}
+        {/* ═══ TABS ═══ */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="mb-20"
-        >
-          {/* Tab Navigation */}
-          <div className="flex gap-2 p-1.5 bg-white rounded-2xl shadow-lg shadow-gray-200/50 border border-gray-100/80 mb-8 overflow-x-auto scrollbar-hide">
+          className="mb-20">
+
+          {/* Tab Nav */}
+          <div className="flex gap-2 p-1.5 bg-white rounded-[1.5rem] shadow-lg shadow-gray-200/50
+                        border border-gray-100/80 mb-8 overflow-x-auto scrollbar-hide">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.id;
               return (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
+                <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "relative flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap",
-                    isActive
-                      ? "text-white"
-                      : "text-gray-500 hover:text-gray-800 hover:bg-gray-50"
-                  )}
-                >
+                    "relative flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap",
+                    isActive ? "text-white" : "text-gray-500 hover:text-gray-800 hover:bg-gray-50"
+                  )}>
                   {isActive && (
-                    <motion.div
-                      layoutId="tab-bg"
-                      className="absolute inset-0 bg-gradient-to-r from-brand-600 to-brand-700 rounded-xl shadow-lg shadow-brand-500/25"
-                      transition={{
-                        type: "spring",
-                        duration: 0.5,
-                        bounce: 0.2,
-                      }}
-                    />
+                    <motion.div layoutId="tab-bg"
+                      className="absolute inset-0 bg-gradient-to-r from-brand-600 to-brand-700
+                                                rounded-xl shadow-lg shadow-brand-500/25"
+                      transition={{ type: "spring", duration: 0.5, bounce: 0.2 }} />
                   )}
                   <span className="relative z-10 flex items-center gap-2">
-                    <Icon size={18} />
-                    {tab.label}
+                    <Icon size={18} /> {tab.label}
                   </span>
                 </button>
               );
@@ -567,26 +386,19 @@ export default function ProductDetailPage({ params }) {
           </div>
 
           {/* Tab Content */}
-          <div className="bg-white rounded-3xl shadow-lg shadow-gray-200/50 border border-gray-100/80 overflow-hidden">
+          <div className="bg-white rounded-[2rem] shadow-lg shadow-gray-200/50
+                        border border-gray-100/80 overflow-hidden">
             <AnimatePresence mode="wait">
-              {/* ── Description Tab ── */}
               {activeTab === "description" && (
-                <motion.div
-                  key="description"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.3 }}
-                  className="p-6 md:p-10 lg:p-12"
-                >
+                <motion.div key="description"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}
+                  className="p-6 md:p-10 lg:p-12">
                   <div className="prose prose-lg prose-brand max-w-none">
-                    <p className="text-gray-600 leading-relaxed text-lg">
-                      {product.description}
-                    </p>
+                    <p className="text-gray-600 leading-relaxed text-lg">{product.description}</p>
                   </div>
-
                   <div className="mt-10">
-                    <h3 className="flex items-center gap-2.5 text-xl font-bold text-gray-900 mb-6">
+                    <h3 className="flex items-center gap-2.5 text-xl font-extrabold text-gray-900 mb-6">
                       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-500">
                         <Paintbrush size={18} />
                       </span>
@@ -594,63 +406,51 @@ export default function ProductDetailPage({ params }) {
                     </h3>
                     <div className="flex flex-wrap gap-3">
                       {product.applications.map((app, idx) => (
-                        <motion.span
-                          key={idx}
-                          initial={{ opacity: 0, scale: 0.9 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: idx * 0.05 }}
-                          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 px-5 py-2.5 text-sm font-semibold text-blue-700 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-default"
-                        >
+                        <span key={idx}
+                          className="inline-flex items-center gap-2 rounded-xl
+                                                        bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100
+                                                        px-5 py-2.5 text-sm font-bold text-blue-700
+                                                        hover:shadow-md hover:-translate-y-0.5 transition-all">
                           <CheckCircle2 size={14} className="text-blue-400" />
                           {app}
-                        </motion.span>
+                        </span>
                       ))}
                     </div>
                   </div>
                 </motion.div>
               )}
 
-              {/* ── Specs Tab ── */}
               {activeTab === "specs" && (
-                <motion.div
-                  key="specs"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.3 }}
-                  className="p-6 md:p-10 lg:p-12"
-                >
+                <motion.div key="specs"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}
+                  className="p-6 md:p-10 lg:p-12">
                   <div className="rounded-2xl border border-gray-200 overflow-hidden">
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="bg-gradient-to-r from-brand-50 to-brand-100/50">
-                          <th className="py-4 px-6 text-sm font-bold text-brand-700 uppercase tracking-wider w-2/5">
+                          <th className="py-4 px-6 text-sm font-extrabold text-brand-700 uppercase tracking-wider w-2/5">
                             Thông số
                           </th>
-                          <th className="py-4 px-6 text-sm font-bold text-brand-700 uppercase tracking-wider">
+                          <th className="py-4 px-6 text-sm font-extrabold text-brand-700 uppercase tracking-wider">
                             Chi tiết
                           </th>
                         </tr>
                       </thead>
                       <tbody>
                         {product.specs.map((spec, idx) => (
-                          <motion.tr
-                            key={idx}
-                            initial={{ opacity: 0, x: -10 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: idx * 0.04 }}
+                          <tr key={idx}
                             className={cn(
                               "group transition-colors hover:bg-brand-50/30",
                               idx % 2 === 0 ? "bg-gray-50/50" : "bg-white"
-                            )}
-                          >
-                            <td className="py-4 px-6 border-b border-gray-100 font-semibold text-gray-900 text-sm">
+                            )}>
+                            <td className="py-4 px-6 border-b border-gray-100 font-bold text-gray-900 text-sm">
                               {spec.label}
                             </td>
                             <td className="py-4 px-6 border-b border-gray-100 text-gray-600 text-sm">
                               {spec.value}
                             </td>
-                          </motion.tr>
+                          </tr>
                         ))}
                       </tbody>
                     </table>
@@ -658,62 +458,46 @@ export default function ProductDetailPage({ params }) {
                 </motion.div>
               )}
 
-              {/* ── Documents Tab ── */}
               {activeTab === "documents" && (
-                <motion.div
-                  key="documents"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -16 }}
-                  transition={{ duration: 0.3 }}
-                  className="p-6 md:p-10 lg:p-12"
-                >
-                  {product.documents && product.documents.length > 0 ? (
+                <motion.div key="documents"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.3 }}
+                  className="p-6 md:p-10 lg:p-12">
+                  {product.documents?.length > 0 ? (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                       {product.documents.map((doc, idx) => (
-                        <motion.a
-                          key={idx}
-                          href={doc.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.08 }}
-                          className="group flex items-center gap-4 p-5 rounded-2xl border border-gray-200 hover:border-brand-300 hover:bg-gradient-to-r hover:from-brand-50 hover:to-white transition-all hover:shadow-lg hover:shadow-brand-100/50 hover:-translate-y-0.5"
-                        >
-                          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-red-50 to-red-100 text-red-500 group-hover:from-brand-50 group-hover:to-brand-100 group-hover:text-brand-600 transition-all">
+                        <a key={idx} href={doc.url} target="_blank" rel="noopener noreferrer"
+                          className="group flex items-center gap-4 p-5 rounded-2xl
+                                                        border border-gray-200 hover:border-brand-300
+                                                        hover:bg-gradient-to-r hover:from-brand-50 hover:to-white
+                                                        transition-all hover:shadow-lg hover:-translate-y-0.5">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-xl
+                                                        bg-gradient-to-br from-red-50 to-red-100 text-red-500
+                                                        group-hover:from-brand-50 group-hover:to-brand-100
+                                                        group-hover:text-brand-600 transition-all">
                             <FileText size={24} />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-bold text-gray-900 group-hover:text-brand-700 transition line-clamp-1 text-sm">
-                              {doc.name}
-                            </h4>
-                            <p className="text-xs text-gray-500 mt-1 flex items-center gap-1.5 uppercase font-medium">
-                              <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-                              PDF Document
+                            <h4 className="font-bold text-gray-900 group-hover:text-brand-700
+                                                            transition line-clamp-1 text-sm">{doc.name}</h4>
+                            <p className="text-xs text-gray-500 mt-1 flex items-center gap-1.5 uppercase font-bold">
+                              <span className="h-1.5 w-1.5 rounded-full bg-red-400" /> PDF
                             </p>
                           </div>
-                          <Download
-                            size={20}
-                            className="text-gray-300 group-hover:text-brand-500 transition-all group-hover:animate-bounce flex-shrink-0"
-                          />
-                        </motion.a>
+                          <Download size={20}
+                            className="text-gray-300 group-hover:text-brand-500
+                                                            transition-all group-hover:animate-bounce flex-shrink-0" />
+                        </a>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-col items-center justify-center py-20">
-                      <div className="relative mb-6">
-                        <div className="absolute inset-0 rounded-full bg-gray-100 blur-2xl scale-150 opacity-50" />
-                        <div className="relative flex h-20 w-20 items-center justify-center rounded-2xl bg-gray-100 text-gray-300 rotate-6">
-                          <FileText size={36} strokeWidth={1.5} />
-                        </div>
+                      <div className="w-20 h-20 bg-gradient-to-br from-gray-50 to-gray-100
+                                                rounded-[1.5rem] flex items-center justify-center mb-6 rotate-6">
+                        <FileText size={36} className="text-gray-300 -rotate-6" strokeWidth={1.5} />
                       </div>
-                      <h4 className="text-lg font-bold text-gray-700 mb-2">
-                        Chưa có tài liệu
-                      </h4>
-                      <p className="text-gray-500 text-sm">
-                        Tài liệu cho sản phẩm này sẽ được cập nhật sớm.
-                      </p>
+                      <h4 className="text-lg font-bold text-gray-700 mb-2">Chưa có tài liệu</h4>
+                      <p className="text-gray-400 text-sm">Tài liệu sẽ được cập nhật sớm.</p>
                     </div>
                   )}
                 </motion.div>
@@ -722,150 +506,114 @@ export default function ProductDetailPage({ params }) {
           </div>
         </motion.div>
 
-        {/* ═══════ RELATED PRODUCTS ═══════ */}
+        {/* ═══ RELATED ═══ */}
         {relatedProducts.length > 0 && (
           <div ref={relatedRef}>
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={relatedInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}
-            >
-              {/* Section header */}
-              <div className="flex items-end justify-between mb-10">
+              transition={{ duration: 0.6 }}>
+              <div className="flex items-end justify-between mb-12">
                 <div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 border border-brand-100 px-4 py-1.5 text-sm font-semibold text-brand-600 mb-4">
-                    <Sparkles size={14} />
-                    Gợi ý cho bạn
+                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full
+                                        bg-brand-50 border border-brand-100 text-brand-600
+                                        text-xs font-extrabold uppercase tracking-wider mb-4">
+                    <Sparkles size={14} /> Gợi ý cho bạn
                   </span>
-                  <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                    Sản phẩm tương tự
+                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+                    Sản Phẩm Tương Tự
                   </h2>
                 </div>
-                <Link
-                  href={`/products?category=${product.categoryId}`}
-                  className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-brand-50 border border-brand-100 px-5 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-100 transition-all group"
-                >
+                <Link href={`/products?category=${product.categoryId}`}
+                  className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5
+                                        rounded-2xl bg-brand-50 border border-brand-100
+                                        text-sm font-bold text-brand-600 hover:bg-brand-100 transition-all group">
                   Xem tất cả
-                  <ArrowRight
-                    size={16}
-                    className="group-hover:translate-x-1 transition-transform"
-                  />
+                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-
               <ProductGrid products={relatedProducts} />
-
-              <Link
-                href={`/products?category=${product.categoryId}`}
-                className="mt-8 flex sm:hidden items-center justify-center gap-2 rounded-2xl bg-brand-50 border border-brand-100 px-6 py-4 text-sm font-bold text-brand-600 hover:bg-brand-100 transition-all w-full"
-              >
-                Xem tất cả sản phẩm
-                <ArrowRight size={16} />
-              </Link>
             </motion.div>
           </div>
         )}
       </section>
 
-      {/* ═══════ LIGHTBOX ═══════ */}
+      {/* ═══ LIGHTBOX ═══ */}
       <AnimatePresence>
         {isLightboxOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
-            onClick={() => setIsLightboxOpen(false)}
-          >
-            {/* Close */}
-            <button
-              onClick={() => setIsLightboxOpen(false)}
-              className="absolute top-6 right-6 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors z-10"
-            >
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center
+                            bg-black/90 backdrop-blur-md p-4"
+            onClick={() => setIsLightboxOpen(false)}>
+
+            <button onClick={() => setIsLightboxOpen(false)}
+              className="absolute top-6 right-6 flex h-12 w-12 items-center justify-center
+                                rounded-full bg-white/10 backdrop-blur-sm text-white
+                                hover:bg-white/20 transition-colors z-10">
               <X size={24} />
             </button>
 
-            {/* Navigation */}
             {product.images.length > 1 && (
               <>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    prevImage();
-                  }}
-                  className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors z-10"
-                >
+                <button onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                  className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2
+                                        flex h-12 w-12 items-center justify-center rounded-full
+                                        bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors z-10">
                   <ChevronLeft size={28} />
                 </button>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    nextImage();
-                  }}
-                  className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 flex h-12 w-12 items-center justify-center rounded-full bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors z-10"
-                >
+                <button onClick={(e) => { e.stopPropagation(); nextImage(); }}
+                  className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2
+                                        flex h-12 w-12 items-center justify-center rounded-full
+                                        bg-white/10 backdrop-blur-sm text-white hover:bg-white/20 transition-colors z-10">
                   <ChevronRight size={28} />
                 </button>
               </>
             )}
 
-            {/* Image */}
-            <motion.div
-              key={activeImage.url}
+            <motion.div key={activeImage.url}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl aspect-square"
-            >
-              <Image
-                src={activeImage.url}
-                alt={activeImage.alt}
-                fill
-                className="object-contain drop-shadow-2xl"
-              />
+              className="relative w-full max-w-4xl aspect-square">
+              <Image src={activeImage.url} alt={activeImage.alt} fill
+                className="object-contain drop-shadow-2xl" />
             </motion.div>
 
-            {/* Dot indicators */}
-            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3 rounded-full bg-white/10 backdrop-blur-sm px-5 py-2 z-10">
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2
+                            flex items-center gap-3 rounded-full bg-white/10 backdrop-blur-sm px-5 py-2 z-10">
               {product.images.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    switchImage(idx);
-                  }}
+                <button key={idx}
+                  onClick={(e) => { e.stopPropagation(); switchImage(idx); }}
                   className={cn(
                     "h-2.5 rounded-full transition-all",
-                    idx === activeImageIdx
-                      ? "w-8 bg-white"
-                      : "w-2.5 bg-white/40 hover:bg-white/60"
-                  )}
-                />
+                    idx === activeImageIdx ? "w-8 bg-white" : "w-2.5 bg-white/40 hover:bg-white/60"
+                  )} />
               ))}
             </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ═══════ MOBILE STICKY CTA ═══════ */}
-      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white/95 backdrop-blur-xl border-t border-gray-200 p-3 safe-area-pb">
+      {/* ═══ MOBILE STICKY CTA ═══ */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden
+                bg-white/95 backdrop-blur-xl border-t border-gray-200 p-3 safe-area-pb">
         <div className="flex gap-2">
-          <a
-            href={`tel:${siteConfig.contact.hotline}`}
-            className="flex-1 bg-gradient-to-r from-brand-600 to-brand-700 text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg shadow-brand-600/20"
-          >
-            <Phone size={18} />
-            Gọi ngay
+          <a href={`tel:${siteConfig.contact.hotline}`}
+            className="flex-1 bg-gradient-to-r from-brand-600 to-brand-700
+                            text-white font-bold py-3.5 px-4 rounded-xl
+                            flex items-center justify-center gap-2 text-sm
+                            shadow-lg shadow-brand-600/20">
+            <Phone size={18} /> Gọi ngay
           </a>
-          <a
-            href={`https://zalo.me/${siteConfig.contact.zalo}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 bg-gradient-to-r from-[#0068FF] to-[#0054DD] text-white font-bold py-3.5 px-4 rounded-xl flex items-center justify-center gap-2 text-sm shadow-lg shadow-blue-600/20"
-          >
-            <ZaloIcon size={18} />
-            Zalo
+          <a href={`https://zalo.me/${siteConfig.contact.zalo}`}
+            target="_blank" rel="noopener noreferrer"
+            className="flex-1 bg-gradient-to-r from-[#0068FF] to-[#0054DD]
+                            text-white font-bold py-3.5 px-4 rounded-xl
+                            flex items-center justify-center gap-2 text-sm
+                            shadow-lg shadow-blue-600/20">
+            <ZaloIcon size={18} /> Zalo
           </a>
         </div>
       </div>

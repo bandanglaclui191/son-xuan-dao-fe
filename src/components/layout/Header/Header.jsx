@@ -15,29 +15,43 @@ import { cn } from "@/lib/utils";
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [topBarClosed, setTopBarClosed] = useState(false);
   const { scrollY } = useScrollPosition();
-  const isScrolled = scrollY > 30;
+  const isScrolled = scrollY > 50;
 
   // ❌ XÓA useEffect scroll lock ở đây — MobileMenu đã tự quản lý
 
   return (
     <>
+      {/* 
+        Layout Placeholder:
+        - Prevents jittering by maintaining a stable document flow height.
+        - mobile: 80px (h-20)
+        - desktop: 128px (h-32) if TopBar is active, 80px if TopBar is closed.
+      */}
+      <div 
+        className={cn(
+          "w-full transition-all duration-300",
+          topBarClosed ? "h-20" : "h-20 lg:h-32"
+        )} 
+      />
+
       <header
         className={cn(
-          "sticky top-0 z-50 w-full transition-all duration-300",
+          "fixed top-0 z-50 w-full transition-all duration-300",
           isScrolled
             ? "bg-white/95 backdrop-blur-md shadow-md border-b border-gray-100"
             : "bg-white shadow-sm border-b border-gray-100"
         )}
       >
-        {/* Top Bar - ẩn khi scroll */}
+        {/* Top Bar - ẩn khi scroll hoặc user đóng */}
         <div
           className={cn(
             "transition-all duration-300 overflow-hidden",
-            isScrolled ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+            (isScrolled || topBarClosed) ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
           )}
         >
-          <TopBar />
+          <TopBar onClose={() => setTopBarClosed(true)} />
         </div>
 
         {/* Main Header */}

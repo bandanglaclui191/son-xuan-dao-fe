@@ -11,39 +11,52 @@ export default function ColorPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-brand-600 to-brand-700 text-white py-16">
-        <div className="container mx-auto px-4">
+      <section className="relative bg-gradient-to-br from-brand-950 via-brand-900 to-brand-800 text-white pt-20 pb-28 lg:pt-28 lg:pb-36 overflow-hidden">
+        {/* Decorative blobs */}
+        <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-1/4 -right-32 w-96 h-96 bg-brand-500/20 rounded-full blur-[120px]" />
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[150px]" />
+        </div>
+
+        <div className="container mx-auto px-4 relative z-10 text-center">
           <Breadcrumb
             variant="dark"
-            className="mb-8"
+            className="justify-center mb-10"
             items={[
               { label: "Trang chủ", href: "/" },
               { label: "Bảng màu" },
             ]}
           />
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Bảng Màu Sơn Chuyên Nghiệp
+          <div className="max-w-3xl mx-auto">
+            <h1 className="text-5xl md:text-6xl font-black mb-6 tracking-tight">
+              Bảng Màu Sơn <span className="text-secondary">Chuyên Nghiệp</span>
             </h1>
-            <p className="text-lg text-brand-100 mb-6">
+            <p className="text-lg md:text-xl text-gray-300/90 mb-10 font-light leading-relaxed">
               Khám phá hơn 200+ màu sơn chất lượng cao, từ cổ điển đến hiện đại.
               Tìm màu hoàn hảo cho không gian của bạn.
             </p>
-            <div className="flex flex-wrap gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <Palette className="w-5 h-5" />
+            <div className="flex flex-wrap justify-center gap-6 text-sm font-semibold text-brand-100">
+              <div className="flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full backdrop-blur-sm border border-white/5">
+                <Palette className="w-5 h-5 text-secondary" />
                 <span>200+ Màu Sắc</span>
               </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5" />
+              <div className="flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full backdrop-blur-sm border border-white/5">
+                <ShieldCheck className="w-5 h-5 text-secondary" />
                 <span>Chất Lượng Cao</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Award className="w-5 h-5" />
+              <div className="flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full backdrop-blur-sm border border-white/5">
+                <Award className="w-5 h-5 text-secondary" />
                 <span>Bảo Hành 10 Năm</span>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Bottom wave mapping to bg-gray-50 */}
+        <div className="absolute bottom-0 inset-x-0 text-gray-50">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full translate-y-[2px]">
+                <path d="M0 60V20C240 0 480 0 720 20C960 40 1200 40 1440 20V60H0Z" fill="currentColor" />
+            </svg>
         </div>
       </section>
 
