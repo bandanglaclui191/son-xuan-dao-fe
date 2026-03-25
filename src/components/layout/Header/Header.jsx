@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Search, Phone } from "lucide-react";
@@ -98,7 +98,9 @@ export function Header() {
             </Link>
 
             <div className="hidden lg:flex flex-1 justify-center mx-6">
-              <Navbar items={navItems} />
+              <Suspense fallback={<div className="h-11 w-full" />}>
+                <Navbar items={navItems} />
+              </Suspense>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -175,11 +177,13 @@ export function Header() {
 
       {searchOpen && <SearchBar onClose={() => setSearchOpen(false)} />}
 
-      <MobileMenu
-        isOpen={mobileOpen}
-        onClose={() => setMobileOpen(false)}
-        items={navItems}
-      />
+      <Suspense fallback={null}>
+        <MobileMenu
+          isOpen={mobileOpen}
+          onClose={() => setMobileOpen(false)}
+          items={navItems}
+        />
+      </Suspense>
     </>
   );
 }
