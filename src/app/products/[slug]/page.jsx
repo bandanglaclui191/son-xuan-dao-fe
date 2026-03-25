@@ -3,7 +3,7 @@
 import { useState, use, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2, FileText, Download, ShieldCheck,
   Droplets, Phone, ChevronRight, ChevronLeft,
@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { Badge } from "@/components/ui/Badge";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { ProductCard } from "@/components/product/ProductCard";
 import { getJson } from "@/lib/api";
 import { normalizeProduct, normalizeProducts } from "@/lib/productMapper";
 import { siteConfig } from "@/data/siteConfig";
@@ -48,6 +48,7 @@ export default function ProductDetailPage({ params }) {
   const slug = resolvedParams.slug;
   const [product, setProduct] = useState(null);
   const [relatedProducts, setRelatedProducts] = useState([]);
+  const [relatedSource, setRelatedSource] = useState("related");
   const [isLoading, setIsLoading] = useState(true);
 
   const [activeImage, setActiveImage] = useState(null);
@@ -57,8 +58,12 @@ export default function ProductDetailPage({ params }) {
   const [isLiked, setIsLiked] = useState(false);
 
   const relatedRef = useRef(null);
-  const relatedInView = useInView(relatedRef, { once: true, margin: "-100px" });
   const urlImg = process.env.NEXT_PUBLIC_URL_IMG || "http://localhost:3000";
+  const hasReferencePrice = Boolean(
+    product?.price &&
+      Number.isFinite(Number(product.price.min)) &&
+      Number(product.price.min) > 0
+  );
   useEffect(() => {
     let isMounted = true;
 
@@ -82,39 +87,71 @@ export default function ProductDetailPage({ params }) {
         setProduct(normalizedProduct);
         setActiveImage(normalizedProduct.images[0] || null);
 
+        const relatedCategoryId = Number(normalizedProduct.categoryId);
+        const relatedCategoryName = normalizedProduct.categoryName;
+
         try {
-          const relatedData = await getJson(
-            `/${slug}/related?limit=4`,
-            { cache: "no-store" }
-          );
-          if (isMounted) {
-            setRelatedProducts(normalizeProducts(relatedData));
+          if (Number.isFinite(relatedCategoryId) && relatedCategoryId > 0) {
+            const relatedData = await getJson(
+              `/api/products?category_id=${relatedCategoryId}&limit=4`,
+              { cache: "no-store" }
+            );
+            const rows = Array.isArray(relatedData?.rows) ? relatedData.rows : relatedData;
+            const relatedProductsFromCategory = normalizeProducts(rows)
+              .filter((item) => item.id !== normalizedProduct.id)
+              .slice(0, 4);
+            if (isMounted && relatedProductsFromCategory.length > 0) {
+              setRelatedProducts(relatedProductsFromCategory);
+              setRelatedSource("related");
+            }
           }
         } catch {
-          try {
-            const allProducts = normalizeProducts(
-              await getJson("/api/products", { cache: "no-store" })
-            );
-            if (isMounted) {
-              const fallbackRelated = allProducts
-                .filter(
-                  (item) =>
-                    item.id !== normalizedProduct.id &&
-                    item.categoryId === normalizedProduct.categoryId
-                )
-                .slice(0, 4);
+          // bỏ qua, dùng fallback bên dưới
+        }
+
+        try {
+          const allProductsData = await getJson("/api/products", { cache: "no-store" });
+          const allProducts = normalizeProducts(
+            Array.isArray(allProductsData?.rows) ? allProductsData.rows : allProductsData
+          );
+          if (isMounted) {
+            const fallbackRelated = allProducts
+              .filter((item) => {
+                if (item.id === normalizedProduct.id) return false;
+                const sameCategoryId =
+                  String(item.categoryId) !== "uncategorized" &&
+                  String(item.categoryId) === String(normalizedProduct.categoryId);
+                const sameCategoryName =
+                  relatedCategoryName &&
+                  relatedCategoryName !== "Chưa phân loại" &&
+                  String(item.categoryName) === String(relatedCategoryName);
+                return sameCategoryId || sameCategoryName;
+              })
+              .slice(0, 4);
+
+            if (fallbackRelated.length > 0) {
               setRelatedProducts(fallbackRelated);
+              setRelatedSource("related");
+            } else {
+              const randomFallback = allProducts
+                .filter((item) => item.id !== normalizedProduct.id)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 4);
+              setRelatedProducts(randomFallback);
+              setRelatedSource("fallback");
             }
-          } catch {
-            if (isMounted) {
-              setRelatedProducts([]);
-            }
+          }
+        } catch {
+          if (isMounted) {
+            setRelatedProducts([]);
+            setRelatedSource("fallback");
           }
         }
       } catch {
         if (isMounted) {
           setProduct(null);
           setRelatedProducts([]);
+          setRelatedSource("fallback");
         }
       } finally {
         if (isMounted) {
@@ -152,20 +189,49 @@ export default function ProductDetailPage({ params }) {
     );
   }
 
-  const breadcrumbItems = [
-    { label: "Sản phẩm", href: "/products" },
-    { label: product.categoryName, href: `/products?category=${product.categoryId}` },
-    { label: product.name },
-  ];
+  const breadcrumbItems = hasReferencePrice
+    ? [
+        { label: "Sản phẩm", href: "/products" },
+        ...(product.categoryId && product.categoryName && product.categoryName !== "Chưa phân loại"
+          ? [
+              {
+                label: product.categoryName,
+                href: `/products?category=${product.categoryId}`,
+              },
+            ]
+          : []),
+        { label: product.name },
+      ]
+    : [{ label: "Sản phẩm", href: "/products" }];
 
   const switchImage = (idx) => {
+    if (!product.images.length) {
+      return;
+    }
     setActiveImageIdx(idx);
     setActiveImage(product.images[idx]);
   };
-  const prevImage = () => switchImage((activeImageIdx - 1 + product.images.length) % product.images.length);
-  const nextImage = () => switchImage((activeImageIdx + 1) % product.images.length);
+  const prevImage = () =>
+    product.images.length &&
+    switchImage((activeImageIdx - 1 + product.images.length) % product.images.length);
+  const nextImage = () =>
+    product.images.length && switchImage((activeImageIdx + 1) % product.images.length);
 
   const displayImage = activeImage || product.images[0];
+  const lightboxImage = displayImage || product.images[0];
+  const visibleSpecs = product.specs;
+  const relatedSectionTitle =
+    relatedSource === "fallback"
+      ? "Sản phẩm khác bạn có thể xem"
+      : product.categoryName && product.categoryName !== "Chưa phân loại"
+      ? "Sản phẩm cùng danh mục"
+      : "Sản phẩm liên quan";
+  const relatedSectionSubtitle =
+    relatedSource === "fallback"
+      ? "Nếu chưa có sản phẩm cùng nhóm, bạn vẫn có thể tham khảo thêm một số lựa chọn khác."
+      : product.categoryName && product.categoryName !== "Chưa phân loại"
+      ? `Các sản phẩm khác trong nhóm ${product.categoryName}.`
+      : "Các sản phẩm có thể bạn quan tâm.";
   const getUrl = (url) => {
     if (!url) return null;
     if (url.startsWith("http://") || url.startsWith("https://")) {
@@ -177,7 +243,7 @@ export default function ProductDetailPage({ params }) {
   return (
     <main className="min-h-screen bg-gradient-to-b from-gray-50 to-white pb-24">
       {/* ── Hero section ── */}
-      <section className="relative pt-28 pb-24 overflow-hidden bg-gray-900 border-b border-gray-800">
+      <section className="relative pt-28 pb-16 overflow-hidden bg-gray-900 border-b border-gray-800">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-600/20 to-transparent" />
           <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-500/10 rounded-full blur-[100px]" />
@@ -189,28 +255,78 @@ export default function ProductDetailPage({ params }) {
               <Breadcrumb items={breadcrumbItems} variant="dark" className="mb-8" />
             </motion.div>
 
-            <div className="max-w-4xl mx-auto text-center">
-              <motion.div variants={fadeUp} custom={1}>
-                <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-300 uppercase tracking-widest mb-6">
-                  {product.categoryName}
-                </span>
+            <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-6 items-stretch">
+              <div className="max-w-4xl">
+                <motion.div variants={fadeUp} custom={1}>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-300 uppercase tracking-widest mb-5">
+                    {product.categoryName || "Sản phẩm"}
+                  </span>
+                </motion.div>
+
+                <motion.h1
+                  variants={fadeUp}
+                  custom={2}
+                  className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight"
+                >
+                  {product.name}
+                </motion.h1>
+
+                <motion.div
+                  variants={fadeUp}
+                  custom={3}
+                  className="mt-6 flex flex-wrap gap-3"
+                >
+                  {product.brand && (
+                    <span className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
+                      Hãng: {product.brand}
+                    </span>
+                  )}
+                  {product.volume && (
+                    <span className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90">
+                      Thể tích: {product.volume}
+                    </span>
+                  )}
+                  {hasReferencePrice ? (
+                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-4 py-2 text-sm font-semibold text-brand-200">
+                      {formatPrice(product.price.min)}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-4 py-2 text-sm font-semibold text-brand-200">
+                      Liên hệ báo giá
+                    </span>
+                  )}
+                </motion.div>
+              </div>
+
+              <motion.div
+                variants={fadeUp}
+                custom={4}
+                className="rounded-[1.75rem] border border-white/10 bg-white/5 backdrop-blur-sm p-5 md:p-6 shadow-2xl shadow-black/20"
+              >
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200 mb-3">
+                  Thông tin nhanh
+                </p>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
+                    <span className="text-sm text-gray-300">Danh mục</span>
+                    <span className="text-sm font-semibold text-white text-right">
+                      {product.categoryName || "Đang cập nhật"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
+                    <span className="text-sm text-gray-300">Giá</span>
+                    <span className="text-sm font-semibold text-white text-right">
+                      {hasReferencePrice ? formatPrice(product.price.min) : "Liên hệ"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
+                    <span className="text-sm text-gray-300">Trạng thái</span>
+                    <span className="text-sm font-semibold text-white text-right">
+                      {product.isFeatured ? "Nổi bật" : "Tiêu chuẩn"}
+                    </span>
+                  </div>
+                </div>
               </motion.div>
-
-              <motion.h1
-                variants={fadeUp}
-                custom={2}
-                className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight px-4"
-              >
-                {product.name}
-              </motion.h1>
-
-              <motion.p
-                variants={fadeUp}
-                custom={3}
-                className="mt-6 text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed"
-              >
-                {product.shortDescription}
-              </motion.p>
             </div>
           </motion.div>
         </div>
@@ -229,22 +345,39 @@ export default function ProductDetailPage({ params }) {
             {/* ── LEFT: Gallery ── */}
             <div className="relative bg-gradient-to-br from-gray-50 to-gray-100/50 p-6 md:p-8 lg:p-10">
               {/* Main Image */}
-              <div className="relative aspect-square rounded-2xl overflow-hidden
-                                bg-white border border-gray-200/60 shadow-inner cursor-zoom-in group"
-                onClick={() => setIsLightboxOpen(true)}>
+              <div
+                className={cn(
+                  "relative aspect-square rounded-2xl overflow-hidden bg-white border border-gray-200/60 shadow-inner group",
+                  displayImage?.url ? "cursor-zoom-in" : "cursor-default"
+                )}
+                onClick={() => displayImage?.url && setIsLightboxOpen(true)}
+              >
 
                 <AnimatePresence mode="wait">
-                  <motion.div key={displayImage.url}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 1.04 }}
-                    transition={{ duration: 0.35 }}
-                    className="relative w-full h-full p-8">
-                    <Image src={getUrl(displayImage.url)} alt={displayImage.alt} fill 
-                      className="object-contain drop-shadow-xl transition-transform duration-700
+                  {displayImage?.url ? (
+                    <motion.div
+                      key={displayImage.url}
+                      initial={{ opacity: 0, scale: 0.96 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 1.04 }}
+                      transition={{ duration: 0.35 }}
+                      className="relative w-full h-full p-8"
+                    >
+                      <Image
+                        src={getUrl(displayImage.url)}
+                        alt={displayImage.alt}
+                        fill
+                        unoptimized
+                        className="object-contain drop-shadow-xl transition-transform duration-700
                                                 group-hover:scale-110"
-                      priority />
-                  </motion.div>
+                        priority
+                      />
+                    </motion.div>
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-gray-400">
+                      Chưa có hình ảnh
+                    </div>
+                  )}
                 </AnimatePresence>
 
                 {/* Zoom hint */}
@@ -342,18 +475,24 @@ export default function ProductDetailPage({ params }) {
             {/* ── RIGHT: Product Info ── */}
             <div className="p-6 md:p-8 lg:p-10 xl:p-12 flex flex-col">
               {/* Category */}
-              <Link href={`/products?category=${product.categoryId}`}
-                className="inline-flex items-center gap-2 rounded-full bg-brand-50
-                                    border border-brand-100 px-4 py-1.5 text-sm font-bold text-brand-600
-                                    hover:bg-brand-100 transition-colors mb-6 self-start group">
-                <Paintbrush size={14} />
-                {product.categoryName}
-                <ChevronRight size={14}
-                  className="opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all" />
-              </Link>
+              {product.categoryId && product.categoryName && product.categoryName !== "Chưa phân loại" && (
+                <Link
+                  href={`/products?category=${product.categoryId}`}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-50
+                                      border border-brand-100 px-4 py-1.5 text-sm font-bold text-brand-600
+                                      hover:bg-brand-100 transition-colors mb-6 self-start group"
+                >
+                  <Paintbrush size={14} />
+                  {product.categoryName}
+                  <ChevronRight
+                    size={14}
+                    className="opacity-0 -ml-1 group-hover:opacity-100 group-hover:ml-0 transition-all"
+                  />
+                </Link>
+              )}
 
               {/* Price */}
-              {product.price && (
+              {hasReferencePrice && (
                 <div className="mb-8 pb-8 border-b border-gray-100">
                   <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-[0.12em] mb-2 block">
                     Giá tham khảo
@@ -401,7 +540,7 @@ export default function ProductDetailPage({ params }) {
               </div>
 
               {/* Quick Specs */}
-              <div className="grid grid-cols-2 gap-3 mb-8">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
                 <div className="rounded-2xl bg-gradient-to-br from-blue-50 to-sky-50
                                     border border-blue-100 p-5">
                   <Droplets size={20} className="text-blue-500 mb-2" />
@@ -424,6 +563,14 @@ export default function ProductDetailPage({ params }) {
                     </div>
                     <span className="text-lg font-black text-gray-900">{product.colorCount}+</span>
                   </div>
+                </div>
+                <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50
+                                    border border-amber-100 p-5">
+                  <ShieldCheck size={20} className="text-amber-500 mb-2" />
+                  <span className="block text-[10px] font-extrabold text-amber-400 uppercase tracking-wider mb-1">
+                    Hãng
+                  </span>
+                  <span className="text-lg font-black text-gray-900">{product.brand || "Đang cập nhật"}</span>
                 </div>
               </div>
 
@@ -541,7 +688,7 @@ export default function ProductDetailPage({ params }) {
                         </tr>
                       </thead>
                       <tbody>
-                        {product.specs.map((spec, idx) => (
+                        {visibleSpecs.map((spec, idx) => (
                           <tr key={idx}
                             className={cn(
                               "group transition-colors hover:bg-brand-50/30",
@@ -610,35 +757,70 @@ export default function ProductDetailPage({ params }) {
         </motion.div>
 
         {/* ═══ RELATED ═══ */}
-        {relatedProducts.length > 0 && (
-          <div ref={relatedRef}>
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={relatedInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}>
-              <div className="flex items-end justify-between mb-12">
-                <div>
-                  <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full
-                                        bg-brand-50 border border-brand-100 text-brand-600
-                                        text-xs font-extrabold uppercase tracking-wider mb-4">
-                    <Sparkles size={14} /> Gợi ý cho bạn
-                  </span>
-                  <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
-                    Sản Phẩm Tương Tự
-                  </h2>
-                </div>
-                <Link href={`/products?category=${product.categoryId}`}
-                  className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5
-                                        rounded-2xl bg-brand-50 border border-brand-100
-                                        text-sm font-bold text-brand-600 hover:bg-brand-100 transition-all group">
-                  Xem tất cả
-                  <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+        <div ref={relatedRef}>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-120px" }}
+            transition={{ duration: 0.6 }}>
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-10">
+              <div className="max-w-2xl">
+                <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full
+                                      bg-brand-50 border border-brand-100 text-brand-600
+                                      text-xs font-extrabold uppercase tracking-wider mb-4">
+                  <Sparkles size={14} /> Gợi ý cho bạn
+                </span>
+                <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">
+                  {relatedSectionTitle}
+                </h2>
+                <p className="mt-3 text-gray-500 leading-relaxed">
+                  {relatedSectionSubtitle}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {product.categoryId && (
+                  <Link
+                    href={`/products?category=${product.categoryId}`}
+                    className="inline-flex items-center gap-2 px-5 py-2.5
+                                          rounded-2xl bg-brand-50 border border-brand-100
+                                          text-sm font-bold text-brand-600 hover:bg-brand-100 transition-all group"
+                  >
+                    Xem cùng danh mục
+                    <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                )}
+                <Link
+                  href="/products"
+                  className="inline-flex items-center gap-2 px-5 py-2.5
+                                        rounded-2xl bg-white border border-gray-200
+                                        text-sm font-bold text-gray-700 hover:border-brand-200 hover:text-brand-700 transition-all"
+                >
+                  Xem thêm sản phẩm
                 </Link>
               </div>
-              <ProductGrid products={relatedProducts} />
-            </motion.div>
-          </div>
-        )}
+            </div>
+
+            {relatedProducts.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
+                {relatedProducts.map((item, idx) => (
+                  <ProductCard key={item.id} product={item} index={idx} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-[2rem] border border-dashed border-gray-200 bg-gray-50/80 p-10 text-center">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-sm">
+                  <PackageSearch size={28} className="text-brand-500" />
+                </div>
+                <h3 className="text-xl font-black text-gray-900 mb-2">
+                  Chưa có sản phẩm liên quan
+                </h3>
+                <p className="text-gray-500 max-w-xl mx-auto leading-relaxed">
+                  Hiện chưa tìm được sản phẩm cùng nhóm để hiển thị. Bạn có thể xem thêm toàn bộ danh mục sản phẩm bên dưới.
+                </p>
+              </div>
+            )}
+          </motion.div>
+        </div>
       </section>
 
       {/* ═══ LIGHTBOX ═══ */}
@@ -674,14 +856,25 @@ export default function ProductDetailPage({ params }) {
               </>
             )}
 
-            <motion.div key={activeImage.url}
+            <motion.div key={lightboxImage?.url || "lightbox"}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-4xl aspect-square">
-              <Image src={displayImage.url} alt={displayImage.alt} fill
-                className="object-contain drop-shadow-2xl" />
+              {lightboxImage?.url ? (
+                <Image
+                  src={getUrl(lightboxImage.url)}
+                  alt={lightboxImage.alt}
+                  fill
+                  unoptimized
+                  className="object-contain drop-shadow-2xl"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center text-white/70">
+                  Chưa có hình ảnh
+                </div>
+              )}
             </motion.div>
 
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2

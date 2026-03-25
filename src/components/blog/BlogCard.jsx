@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Calendar, User, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getImageUrl } from "@/lib/api";
 
 export function BlogCard({ post, className, featured = false }) {
     return (
@@ -26,11 +27,13 @@ export function BlogCard({ post, className, featured = false }) {
             >
                 <div className="absolute inset-0 bg-gradient-to-br from-brand-100 via-gray-200 to-brand-50 
                     transition-transform duration-[900ms] ease-out group-hover:scale-110" />
-                <img
-                    src={post.image_url || "https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=800&auto=format&fit=crop"}
+                <Image
+                    src={getImageUrl(post.image_url) || "https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=800&auto=format&fit=crop"}
                     alt={post.title}
+                    fill
+                    unoptimized
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
-                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 50vw"
                 />
 
                 {/* Overlay */}

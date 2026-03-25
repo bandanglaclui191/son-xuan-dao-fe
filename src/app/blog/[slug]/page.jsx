@@ -3,7 +3,151 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { ArrowLeft, Calendar, User, Share2, Facebook, MessageCircle, Twitter } from "lucide-react";
-import { fetchPublicPostBySlug } from "@/lib/api";
+import { fetchPublicPostBySlug, getImageUrl } from "@/lib/api";
+
+function parseStructuredContent(content = "") {
+    const raw = String(content || "").trim();
+    if (!raw) {
+        return { isHtml: false, blocks: [], toc: [] };
+    }
+
+    const hasHtml = /<\/?[a-z][\s\S]*>/i.test(raw);
+    if (hasHtml) {
+        return { isHtml: true, html: raw, blocks: [], toc: [] };
+    }
+
+    const blocks = raw
+        .split(/\n\s*\n/)
+        .map((block) => block.trim())
+        .filter(Boolean)
+        .map((block) => {
+            const lines = block
+                .split(/\n+/)
+                .map((line) => line.trim())
+                .filter(Boolean);
+
+            const firstLine = lines[0] || "";
+            const numberedHeading = firstLine.match(/^(?:#{1,3}\s+)?(\d+)[.)]\s+(.+)/);
+            const markdownHeading = firstLine.match(/^#{1,3}\s+(.+)/);
+            const plainHeading = !numberedHeading && !markdownHeading && lines.length === 1 && firstLine.length <= 80 && !/[.!?]$/.test(firstLine);
+
+            if (numberedHeading) {
+                return {
+                    type: "heading",
+                    order: Number(numberedHeading[1]),
+                    title: numberedHeading[2].trim(),
+                    rawTitle: firstLine,
+                };
+            }
+
+            if (markdownHeading) {
+                return {
+                    type: "heading",
+                    order: null,
+                    title: markdownHeading[1].trim(),
+                    rawTitle: firstLine,
+                };
+            }
+
+            if (plainHeading) {
+                return {
+                    type: "heading",
+                    order: null,
+                    title: firstLine,
+                    rawTitle: firstLine,
+                };
+            }
+
+            const listLines = lines.filter((line) => /^[-•*]\s+/.test(line) || /^\d+[.)]\s+/.test(line));
+            if (listLines.length === lines.length && lines.length > 0) {
+                const isOrdered = /^\d+[.)]\s+/.test(lines[0]);
+                return {
+                    type: "list",
+                    ordered: isOrdered,
+                    items: lines.map((line) =>
+                        line.replace(/^[-•*]\s+/, "").replace(/^\d+[.)]\s+/, "")
+                    ),
+                };
+            }
+
+            return { type: "paragraph", text: block };
+        });
+
+    const toc = blocks
+        .filter((block) => block.type === "heading")
+        .map((block, index) => ({
+            id: `section-${index + 1}`,
+            title: block.title,
+            order: block.order,
+        }));
+
+    return { isHtml: false, blocks, toc };
+}
+
+function renderStructuredContent(parsed) {
+    if (!parsed.blocks.length) {
+        return (
+            <p className="text-gray-500">
+                Bài viết chưa có nội dung.
+            </p>
+        );
+    }
+
+    const headingIndexMap = new Map();
+    let headingCounter = 0;
+    parsed.blocks.forEach((block) => {
+        if (block.type === "heading") {
+            headingCounter += 1;
+            headingIndexMap.set(block, headingCounter);
+        }
+    });
+
+    return (
+        <div className="space-y-8">
+            {parsed.blocks.map((block, idx) => {
+                if (block.type === "heading") {
+                    const sectionNumber = headingIndexMap.get(block);
+                    return (
+                        <section
+                            key={`${block.rawTitle}-${idx}`}
+                            id={`section-${sectionNumber}`}
+                            className="space-y-3 scroll-mt-28"
+                        >
+                            <div className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold text-brand-600 uppercase tracking-widest">
+                                Mục {sectionNumber}
+                            </div>
+                            <h2 className="text-2xl md:text-3xl font-black text-gray-900 tracking-tight">
+                                {block.title}
+                            </h2>
+                        </section>
+                    );
+                }
+
+                if (block.type === "list") {
+                    return block.ordered ? (
+                        <ol key={`list-${idx}`} className="list-decimal pl-6 space-y-3 text-gray-700 leading-8">
+                            {block.items.map((item, itemIdx) => (
+                                <li key={itemIdx}>{item}</li>
+                            ))}
+                        </ol>
+                    ) : (
+                        <ul key={`list-${idx}`} className="list-disc pl-6 space-y-3 text-gray-700 leading-8">
+                            {block.items.map((item, itemIdx) => (
+                                <li key={itemIdx}>{item}</li>
+                            ))}
+                        </ul>
+                    );
+                }
+
+                return (
+                    <p key={`para-${idx}`} className="text-gray-700 leading-8 text-lg whitespace-pre-line">
+                        {block.text}
+                    </p>
+                );
+            })}
+        </div>
+    );
+}
 
 export async function generateMetadata({ params }) {
     const p = await params;
@@ -29,6 +173,8 @@ export default async function BlogDetailPage({ params }) {
     }
 
     if (!post) notFound();
+
+    const parsedContent = parseStructuredContent(post.content);
 
     return (
         <div className="bg-white">
@@ -75,17 +221,43 @@ export default async function BlogDetailPage({ params }) {
                         {/* Featured Image */}
                         <div className="aspect-[21/9] relative rounded-3xl overflow-hidden bg-gray-100 mb-12 shadow-2xl shadow-gray-200/50">
                             <div className="absolute inset-0 bg-gradient-to-br from-gray-200 to-gray-300" />
-                            <img
-                                src={post.image_url || "https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=1200&auto=format&fit=crop"}
+                            <Image
+                                src={getImageUrl(post.image_url) || "https://images.unsplash.com/photo-1562259949-e8e7689d7828?q=80&w=1200&auto=format&fit=crop"}
                                 alt={post.title}
+                                fill
+                                unoptimized
                                 className="absolute inset-0 w-full h-full object-cover"
+                                sizes="100vw"
                             />
                         </div>
 
                         {/* Body */}
-                        <div className="prose prose-lg max-w-none prose-brand prose-headings:font-black prose-headings:tracking-tight prose-img:rounded-3xl">
-                            {/* Giả định nội dung là HTML */}
-                            <div dangerouslySetInnerHTML={{ __html: post.content }} />
+                        {!parsedContent.isHtml && parsedContent.toc.length > 0 && (
+                            <div className="mb-10 rounded-3xl border border-gray-100 bg-gray-50/80 p-6">
+                                <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-4">
+                                    Mục lục
+                                </p>
+                                <div className="grid gap-3 sm:grid-cols-2">
+                                    {parsedContent.toc.map((item, index) => (
+                                        <a
+                                            key={`${item.title}-${index}`}
+                                            href={`#section-${index + 1}`}
+                                            className="rounded-2xl bg-white px-4 py-3 text-sm font-semibold text-gray-700 border border-gray-100 hover:border-brand-200 hover:text-brand-700 hover:shadow-md transition-all"
+                                        >
+                                            {item.order ? `${item.order}. ` : ""}
+                                            {item.title}
+                                        </a>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
+                        <div className="prose prose-lg max-w-none prose-brand prose-headings:font-black prose-headings:tracking-tight prose-headings:mt-10 prose-headings:mb-4 prose-p:leading-8 prose-p:text-gray-700 prose-img:rounded-3xl prose-img:shadow-xl prose-ul:space-y-2">
+                            {parsedContent.isHtml ? (
+                                <div dangerouslySetInnerHTML={{ __html: parsedContent.html }} />
+                            ) : (
+                                renderStructuredContent(parsedContent)
+                            )}
                         </div>
 
                         {/* Footer / Share */}

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { CategoryIcon } from "@/components/home/CategoryIcon";
-import { getJson } from "@/lib/api";
+import { fetchPublicCategories } from "@/lib/api";
 
 export function CategoryGrid() {
   const [categories, setCategories] = useState([]);
@@ -14,7 +14,7 @@ export function CategoryGrid() {
 
     async function loadCategories() {
       try {
-        const data = await getJson("/api/categories", { cache: "no-store" });
+        const data = await fetchPublicCategories();
         if (isMounted) {
           setCategories(Array.isArray(data) ? data : []);
         }

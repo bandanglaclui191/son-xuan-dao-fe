@@ -1,8 +1,9 @@
 import { ColorMixer } from "@/components/color/ColorMixer";
 
 export const metadata = {
-  title: "Phối Màu Online - Sáng tạo màu sơn theo phong cách riêng",
-  description: "Công cụ phối màu online thông minh giúp bạn tự tay pha trộn và thử nghiệm màu sơn cho không gian hoàn hảo.",
+  title: "Phoi Mau Son Online - Xem mau son tren phong mau",
+  description:
+    "Cong cu phoi mau son voi phong khach, phong ngu va ngoai that. Hover de preview, click de ap dung mau co dinh.",
 };
 
 export default function ColorMixerPage() {

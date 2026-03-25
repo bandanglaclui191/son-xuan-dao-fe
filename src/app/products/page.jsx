@@ -67,11 +67,26 @@ function ProductsContent() {
     const [activeCategory, setActiveCategory] = useState(urlCategory);
     const [searchQuery, setSearchQuery] = useState("");
     const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false);
+    const normalizeCategoryKey = useCallback((value) => String(value ?? ""), []);
 
     // Update state when URL changes (back/forward or external link)
     useEffect(() => {
         setActiveCategory(urlCategory);
     }, [urlCategory]);
+
+    useEffect(() => {
+        if (activeCategory === "all" || categories.length === 0) {
+            return;
+        }
+
+        const matchedBySlug = categories.find(
+            (cat) => String(cat.slug) === String(activeCategory)
+        );
+
+        if (matchedBySlug && String(matchedBySlug.id) !== String(activeCategory)) {
+            setActiveCategory(String(matchedBySlug.id));
+        }
+    }, [activeCategory, categories]);
 
         useEffect(() => {
             let isMounted = true;
@@ -87,7 +102,9 @@ function ProductsContent() {
                         return;
                     }
 
-                    const normalizedProducts = normalizeProducts(productsData);
+                    const normalizedProducts = normalizeProducts(
+                        Array.isArray(productsData?.rows) ? productsData.rows : productsData
+                    );
                     setProducts(normalizedProducts);
 
                     if (Array.isArray(categoriesData) && categoriesData.length > 0) {
@@ -128,7 +145,7 @@ function ProductsContent() {
     const filteredProducts = useMemo(() => {
         let result = products;
         if (activeCategory !== "all") {
-            result = result.filter((p) => p.categoryId === activeCategory);
+            result = result.filter((p) => normalizeCategoryKey(p.categoryId) === normalizeCategoryKey(activeCategory));
         }
         if (searchQuery.trim()) {
             const q = searchQuery.toLowerCase();
@@ -143,8 +160,13 @@ function ProductsContent() {
     }, [products, activeCategory, searchQuery]);
 
     const activeCategoryData = useMemo(
-        () => categories.find((c) => c.slug === activeCategory),
-        [categories, activeCategory]
+        () =>
+            categories.find(
+                (c) =>
+                    normalizeCategoryKey(c.id) === normalizeCategoryKey(activeCategory) ||
+                    normalizeCategoryKey(c.slug) === normalizeCategoryKey(activeCategory)
+            ),
+        [categories, activeCategory, normalizeCategoryKey]
     );
 
     const breadcrumbItems = useMemo(() => {
@@ -280,10 +302,10 @@ function ProductsContent() {
                                     {categories.map((cat) => (
                                         <button
                                             key={cat.id}
-                                            onClick={() => handleCategoryChange(cat.slug)}
+                                            onClick={() => handleCategoryChange(cat.id)}
                                             className={cn(
                                                 "w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 text-sm font-bold",
-                                                activeCategory === cat.slug
+                                                normalizeCategoryKey(activeCategory) === normalizeCategoryKey(cat.id)
                                                     ? "bg-brand-600 text-white shadow-lg shadow-brand-500/20"
                                                     : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
                                             )}

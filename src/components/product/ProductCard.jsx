@@ -18,8 +18,7 @@ import { formatPrice, cn } from "@/lib/utils";
 export function ProductCard({ product, index = 0 }) {
     const [isHovered, setIsHovered] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
-    console.log(product);
-    
+
     const images = Array.isArray(product.images) ? product.images : [];
     const primaryImg = images.find((img) => img.isPrimary) || images[0];
     const urlImg = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
@@ -59,6 +58,7 @@ export function ProductCard({ product, index = 0 }) {
                         src={primaryImg ? getUrl(primaryImg.url) : "/images/placeholder.png"}
                         alt={product.name}
                         fill
+                        unoptimized
                         className={cn(
                             "object-contain p-8 transition-transform duration-700 ease-out",
                             isHovered ? "scale-110" : "scale-100",
@@ -109,12 +109,20 @@ export function ProductCard({ product, index = 0 }) {
                     <div className="flex items-center gap-4 mb-5">
                         <div className="flex items-center gap-1.5 text-xs text-gray-400">
                             <Droplets size={14} className="text-secondary" />
-                            <span>{product.coverage}</span>
+                            <span>{product.volume || product.coverage}</span>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-gray-400">
                             <Palette size={14} className="text-secondary" />
                             <span>{product.colorCount}+ màu</span>
                         </div>
+                    </div>
+
+                    <div className="mb-4 flex flex-wrap gap-2">
+                        {product.brand && (
+                            <span className="inline-flex items-center rounded-lg bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gray-600">
+                                {product.brand}
+                            </span>
+                        )}
                     </div>
 
                     {/* Bottom: Price & CTA */}

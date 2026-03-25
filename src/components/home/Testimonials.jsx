@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
-import { getJson } from "@/lib/api";
+import { testimonials as mockTestimonials } from "@/data/testimonials";
 
 function StarRating({ rating }) {
     return (
@@ -27,28 +27,7 @@ export function Testimonials() {
     const [testimonials, setTestimonials] = useState([]);
 
     useEffect(() => {
-        let isMounted = true;
-
-        async function loadTestimonials() {
-            try {
-                const data = await getJson("/api/testimonials", {
-                    cache: "no-store",
-                });
-                if (isMounted) {
-                    setTestimonials(Array.isArray(data) ? data : []);
-                }
-            } catch {
-                if (isMounted) {
-                    setTestimonials([]);
-                }
-            }
-        }
-
-        loadTestimonials();
-
-        return () => {
-            isMounted = false;
-        };
+        setTestimonials(Array.isArray(mockTestimonials) ? mockTestimonials : []);
     }, []);
 
     if (!testimonials.length) {

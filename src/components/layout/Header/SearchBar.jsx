@@ -20,7 +20,7 @@ import {
   Paintbrush,
 } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
-import { getJson } from "@/lib/api";
+import { getImageUrl, getJson } from "@/lib/api";
 import { normalizeProducts } from "@/lib/productMapper";
 import { formatPrice, cn } from "@/lib/utils";
 
@@ -87,11 +87,11 @@ export function SearchBar({ onClose }) {
 
       try {
         const data = await getJson(
-          `/api/products/search?q=${encodeURIComponent(debouncedQuery)}&limit=6`,
+          `/api/products?search=${encodeURIComponent(debouncedQuery)}&limit=6`,
           { cache: "no-store" }
         );
         if (isMounted) {
-          setSuggestions(normalizeProducts(data));
+          setSuggestions(normalizeProducts(data?.rows || []));
         }
       } catch {
         if (isMounted) {
@@ -331,10 +331,11 @@ export function SearchBar({ onClose }) {
                             >
                               {primaryImg?.url ? (
                                 <Image
-                                  src={primaryImg.url}
+                                  src={getImageUrl(primaryImg.url)}
                                   alt={product.name}
                                   width={56}
                                   height={56}
+                                  unoptimized
                                   className="w-full h-full object-contain p-1.5"
                                 />
                               ) : (

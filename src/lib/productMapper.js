@@ -44,33 +44,50 @@ function normalizeImages(product) {
 export function normalizeProduct(rawProduct = {}) {
   const listPrice = toNumber(rawProduct.price);
   const salePrice = toNumber(rawProduct.sale_price);
-  const minPrice = salePrice ?? listPrice;
-  const maxPrice = listPrice ?? salePrice;
+  const priceCandidates = [salePrice, listPrice].filter(
+    (value) => Number.isFinite(value) && value > 0
+  );
+  const minPrice = priceCandidates.length ? Math.min(...priceCandidates) : null;
+  const maxPrice = priceCandidates.length ? Math.max(...priceCandidates) : null;
 
-  return {
-    id: rawProduct.id,
-    name: rawProduct.name || "Sản phẩm",
-    slug: rawProduct.slug,
-    categoryId: rawProduct.categoryId || rawProduct.category_id || "uncategorized",
-    categoryName:
-      rawProduct.categoryName || rawProduct.category_name || "Chưa phân loại",
+  const volume = rawProduct.volume || rawProduct.dung_tich || "";
+  const brand = rawProduct.brand || rawProduct.hang || "";
+
+    return {
+      id: rawProduct.id,
+      name: rawProduct.name || "Sản phẩm",
+      slug: rawProduct.slug,
+      categoryId: rawProduct.categoryId || rawProduct.category_id || "uncategorized",
+      categoryName:
+      rawProduct.categoryName ||
+      rawProduct.category_name ||
+      rawProduct.category ||
+      "Chưa phân loại",
     shortDescription:
       rawProduct.shortDescription ||
       rawProduct.short_description ||
       rawProduct.description ||
       "",
     description: rawProduct.description || "",
+    brand,
+    volume,
     images: normalizeImages(rawProduct),
     price:
       minPrice !== null || maxPrice !== null
         ? {
-            min: minPrice ?? maxPrice,
-            max: maxPrice ?? minPrice,
+            min: minPrice,
+            max: maxPrice,
           }
         : null,
     coverage: rawProduct.coverage || "Đang cập nhật",
     colorCount: toNumber(rawProduct.colorCount || rawProduct.color_count) || 0,
-    specs: Array.isArray(rawProduct.specs) ? rawProduct.specs : [],
+    specs:
+      Array.isArray(rawProduct.specs) && rawProduct.specs.length
+        ? rawProduct.specs
+        : [
+            ...(brand ? [{ label: "Hãng", value: brand }] : []),
+            ...(volume ? [{ label: "Thể tích", value: volume }] : []),
+          ],
     features: Array.isArray(rawProduct.features) ? rawProduct.features : [],
     applications: Array.isArray(rawProduct.applications)
       ? rawProduct.applications

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   ChevronDown,
   Phone,
@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { siteConfig } from "@/data/siteConfig";
+import { CategoryIcon } from "@/components/home/CategoryIcon";
 import { cn } from "@/lib/utils";
 
 const menuIcons = {
@@ -81,8 +82,10 @@ const socialIcons = {
 };
 
 
-export function MobileMenu({ isOpen, onClose }) {
+export function MobileMenu({ isOpen, onClose, items = mainNav }) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const activeCategory = searchParams.get("category");
   const [openSub, setOpenSub] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -180,7 +183,7 @@ export function MobileMenu({ isOpen, onClose }) {
             </p>
 
             <ul className="space-y-0.5">
-              {mainNav.map((item, index) => {
+              {items.map((item, index) => {
                 const isSubOpen = openSub === item.href;
                 const isActive =
                   pathname === item.href ||
@@ -271,7 +274,11 @@ export function MobileMenu({ isOpen, onClose }) {
                           <ul className="space-y-0.5">
                             {item.children.map((child, childIdx) => {
                               const childIcon = subMenuIcons[child.href];
-                              const isChildActive = pathname === child.href;
+                              const isChildActive = child.categorySlug
+                                ? pathname === "/products" && activeCategory === child.categorySlug
+                                : child.href === "/products"
+                                  ? pathname === "/products" && !activeCategory
+                                  : pathname === child.href;
 
                               return (
                                 <li key={child.href}>
@@ -295,6 +302,15 @@ export function MobileMenu({ isOpen, onClose }) {
                                     {child.highlight ? (
                                       <span className="w-7 h-7 rounded-lg bg-gradient-to-br from-accent/20 to-brand-100 flex items-center justify-center flex-shrink-0">
                                         <Sparkles size={13} className="text-accent-dark" />
+                                      </span>
+                                    ) : child.icon ? (
+                                      <span
+                                        className={cn(
+                                          "w-7 h-7 rounded-lg flex items-center justify-center text-sm flex-shrink-0",
+                                          isChildActive ? "bg-brand-100" : "bg-gray-100"
+                                        )}
+                                      >
+                                        <CategoryIcon name={child.icon} size={16} strokeWidth={1.8} />
                                       </span>
                                     ) : childIcon ? (
                                       <span

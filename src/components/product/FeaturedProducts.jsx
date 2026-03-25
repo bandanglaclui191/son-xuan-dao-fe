@@ -1,14 +1,49 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getFeaturedProducts } from "@/data/products";
+import { fetchPublicProducts } from "@/lib/api";
+import { normalizeProducts } from "@/lib/productMapper";
 import Link from "next/link";
 import { ArrowRight, Sparkles, TrendingUp, Award } from "lucide-react";
 import { motion } from "framer-motion";
 
 export function FeaturedProducts() {
-    const featured = getFeaturedProducts();
+    const [featured, setFeatured] = useState([]);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function loadFeaturedProducts() {
+            try {
+                const data = await fetchPublicProducts({ limit: 8 });
+                const rows = Array.isArray(data?.rows) ? data.rows : [];
+                const normalized = normalizeProducts(rows);
+                const featuredProducts = normalized.filter(
+                    (product) => product.status === 1 || product.status === "1" || product.status === "active"
+                );
+
+                if (isMounted) {
+                    setFeatured(featuredProducts.slice(0, 4));
+                }
+            } catch {
+                if (isMounted) {
+                    setFeatured([]);
+                }
+            }
+        }
+
+        loadFeaturedProducts();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    if (!featured.length) {
+        return null;
+    }
 
     return (
         <section className="relative py-24 lg:py-32 overflow-hidden bg-white">

@@ -3,32 +3,53 @@ export const mainNav = [
   {
     label: "Sản phẩm",
     href: "/products",
-    children: [
-      { label: "Sơn Nội Thất", href: "/products/category/interior" },
-      { label: "Sơn Ngoại Thất", href: "/products/category/exterior" },
-      { label: "Sơn Chống Thấm", href: "/products/category/waterproof" },
-      { label: "Sơn Lót", href: "/products/category/primer" },
-      { label: "Sơn Gỗ & Kim Loại", href: "/products/category/wood-metal" },
-      { label: "Bột Trét", href: "/products/category/putty" },
-      { label: "Tất cả sản phẩm", href: "/products", highlight: true },
-    ],
+    children: [],
   },
   {
-    label: "Bảng Màu",
+    label: "Bảng màu",
     href: "/colors",
     children: [
-      { label: "Tất cả Bảng Màu", href: "/colors" },
-      { label: "Phối Màu Online", href: "/colors/mixer", highlight: true },
+      { label: "Tất cả bảng màu", href: "/colors" },
+      { label: "Phối màu online", href: "/colors/mixer", highlight: true },
     ],
   },
-  { label: "Công Trình", href: "/projects" },
-  { label: "Hướng Dẫn", href: "/guides" },
-  { label: "Tin Tức", href: "/blog" },
-  { label: "Đại Lý", href: "/dealers" },
-  { label: "Liên Hệ", href: "/contact" },
+  { label: "Công trình", href: "/projects" },
+  { label: "Hướng dẫn", href: "/guides" },
+  { label: "Tin tức", href: "/blog" },
+  { label: "Đại lý", href: "/dealers" },
+  { label: "Liên hệ", href: "/contact" },
 ];
 
 export const footerNav = [
-  { label: "Chính Sách Bảo Mật", href: "/policy" },
-  { label: "Điều Khoản Sử Dụng", href: "/terms" },
+  { label: "Chính sách bảo mật", href: "/policy" },
+  { label: "Điều khoản sử dụng", href: "/terms" },
 ];
+
+export function buildMainNav(categories = []) {
+  const productChildren = categories
+    .filter(
+      (category) =>
+        category?.slug &&
+        (category?.status === undefined || Number(category.status) === 1)
+    )
+    .map((category) => ({
+      label: category.name,
+      href: `/products?category=${encodeURIComponent(category.slug)}`,
+      categorySlug: category.slug,
+      icon: category.icon || "Box",
+    }));
+
+  return mainNav.map((item) => {
+    if (item.href !== "/products") {
+      return item;
+    }
+
+    return {
+      ...item,
+      children: [
+        ...productChildren,
+        { label: "Tất cả sản phẩm", href: "/products", highlight: true },
+      ],
+    };
+  });
+}

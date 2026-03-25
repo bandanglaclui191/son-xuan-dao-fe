@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Heart, Palette } from "lucide-react";
 import { SectionTitle } from "@/components/shared/SectionTitle";
 import { useColorStore } from "@/store/useColorStore";
-import { getJson } from "@/lib/api";
+import { colorFamilies, getPopularColors } from "@/data/colors";
 
 // Gợi ý phối màu
 const colorCombos = [
@@ -42,38 +41,8 @@ const colorCombos = [
 
 export function ColorInspiration() {
   const [activeTab, setActiveTab] = useState("popular"); // popular | families | combos
-  const [popularColors, setPopularColors] = useState([]);
-  const [colorFamilies, setColorFamilies] = useState([]);
   const { toggleFavorite, isFavorite } = useColorStore();
-
-  useEffect(() => {
-    let isMounted = true;
-
-    async function loadColors() {
-      try {
-        const [popularData, familiesData] = await Promise.all([
-          getJson("/api/colors/popular", { cache: "no-store" }),
-          getJson("/api/color-families", { cache: "no-store" }),
-        ]);
-
-        if (isMounted) {
-          setPopularColors(Array.isArray(popularData) ? popularData : []);
-          setColorFamilies(Array.isArray(familiesData) ? familiesData : []);
-        }
-      } catch {
-        if (isMounted) {
-          setPopularColors([]);
-          setColorFamilies([]);
-        }
-      }
-    }
-
-    loadColors();
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  const popularColors = getPopularColors().slice(0, 20);
 
   return (
     <section className="py-16 bg-gray-50">
@@ -111,7 +80,7 @@ export function ColorInspiration() {
                 <div key={color.id} className="group relative">
                   {/* Ô màu */}
                   <Link
-                    href={`/bang-mau?color=${color.code}`}
+                    href={`/colors?color=${color.code}`}
                     className="block"
                   >
                     <div
@@ -148,7 +117,7 @@ export function ColorInspiration() {
 
             <div className="text-center mt-8">
               <Link
-                href="/bang-mau"
+                href="/colors"
                 className="inline-flex items-center gap-2 text-brand-600
                            hover:text-brand-700 font-semibold transition"
               >
@@ -165,7 +134,7 @@ export function ColorInspiration() {
             {colorFamilies.map((family) => (
               <Link
                 key={family.id}
-                href={`/bang-mau/${family.id}`}
+                href={`/colors?family=${family.id}`}
                 className="group text-center"
               >
                 <div
@@ -232,7 +201,7 @@ export function ColorInspiration() {
 
             <div className="text-center mt-8">
               <Link
-                href="/bang-mau/phoi-mau"
+                href="/colors/mixer"
                 className="inline-flex items-center gap-2 bg-brand-600
                            hover:bg-brand-700 text-white px-8 py-3 rounded-full
                            font-semibold transition shadow-md"

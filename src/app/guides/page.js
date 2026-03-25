@@ -1,5 +1,6 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { GuideList } from "@/components/guides/GuideList";
+import { getAllGuides } from "@/data/guides";
 
 export const metadata = {
     title: "Hướng Dẫn Sử Dụng Sơn",
@@ -11,6 +12,9 @@ export default async function GuidesPage({ searchParams }) {
     const params = await searchParams || {};
     const activeCategory = params.cat || "all";
     const searchQuery = params.q || "";
+    const guides = getAllGuides();
+    const totalViews = guides.reduce((sum, guide) => sum + (guide.views || 0), 0);
+    const totalSteps = guides.reduce((sum, guide) => sum + (guide.steps?.length || 0), 0);
 
     return (
         <>
@@ -43,6 +47,25 @@ export default async function GuidesPage({ searchParams }) {
                         Từ chuẩn bị bề mặt, chọn sơn, phối màu đến thi công — tất cả kiến
                         thức bạn cần để có bức tường hoàn hảo.
                     </p>
+
+                    <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                        <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 p-4">
+                            <p className="text-[11px] uppercase tracking-widest text-gray-300">Bài hướng dẫn</p>
+                            <p className="text-2xl font-black mt-1">{guides.length}</p>
+                        </div>
+                        <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 p-4">
+                            <p className="text-[11px] uppercase tracking-widest text-gray-300">Lượt xem</p>
+                            <p className="text-2xl font-black mt-1">{totalViews.toLocaleString("vi-VN")}</p>
+                        </div>
+                        <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 p-4">
+                            <p className="text-[11px] uppercase tracking-widest text-gray-300">Các bước</p>
+                            <p className="text-2xl font-black mt-1">{totalSteps}</p>
+                        </div>
+                        <div className="rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10 p-4">
+                            <p className="text-[11px] uppercase tracking-widest text-gray-300">Chủ đề</p>
+                            <p className="text-2xl font-black mt-1">5+</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 

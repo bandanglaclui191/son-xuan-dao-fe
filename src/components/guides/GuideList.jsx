@@ -1,59 +1,25 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Search, SlidersHorizontal, MailOpen } from "lucide-react";
 import { GuideCard } from "./GuideCard";
 import { GuideIcon } from "@/components/guides/GuideIcon";
 import { useDebounce } from "@/hooks/useDebounce";
 import { cn } from "@/lib/utils";
-import { getJson } from "@/lib/api";
+import { getAllGuides, guideCategories as defaultGuideCategories } from "@/data/guides";
 
 export function GuideList({ activeCategory, searchQuery: initialSearch }) {
-    const [allGuides, setAllGuides] = useState([]);
-    const [guideCategories, setGuideCategories] = useState([
+    const [allGuides] = useState(() => getAllGuides());
+    const [guideCategories] = useState(() => [
         { id: "all", name: "Tất cả", icon: "ClipboardList" },
+        ...defaultGuideCategories.filter((item) => item.id !== "all"),
     ]);
     const router = useRouter();
     const [category, setCategory] = useState(activeCategory);
     const [search, setSearch] = useState(initialSearch);
     const [sortBy, setSortBy] = useState("newest");
     const debouncedSearch = useDebounce(search, 400);
-
-    useEffect(() => {
-        let isMounted = true;
-
-        async function loadGuidesData() {
-            try {
-                const [guidesData, categoriesData] = await Promise.all([
-                    getJson("/api/guides", { cache: "no-store" }),
-                    getJson("/api/guide-categories", { cache: "no-store" }),
-                ]);
-
-                if (isMounted) {
-                    setAllGuides(Array.isArray(guidesData) ? guidesData : []);
-                    if (Array.isArray(categoriesData) && categoriesData.length > 0) {
-                        const hasAll = categoriesData.some((item) => item.id === "all");
-                        setGuideCategories(
-                            hasAll
-                                ? categoriesData
-                                : [{ id: "all", name: "Tất cả", icon: "ClipboardList" }, ...categoriesData]
-                        );
-                    }
-                }
-            } catch {
-                if (isMounted) {
-                    setAllGuides([]);
-                }
-            }
-        }
-
-        loadGuidesData();
-
-        return () => {
-            isMounted = false;
-        };
-    }, []);
 
     const filtered = useMemo(() => {
         let result = allGuides;
@@ -88,8 +54,75 @@ export function GuideList({ activeCategory, searchQuery: initialSearch }) {
         router.push(`/guides?cat=${catId}`, { scroll: false });
     };
 
+    const featured = useMemo(
+        () => [...allGuides].sort((a, b) => b.views - a.views).slice(0, 3),
+        [allGuides]
+    );
+    const totalViews = useMemo(
+        () => allGuides.reduce((sum, guide) => sum + (guide.views || 0), 0),
+        [allGuides]
+    );
+    const totalSteps = useMemo(
+        () => allGuides.reduce((sum, guide) => sum + (guide.steps?.length || 0), 0),
+        [allGuides]
+    );
+
     return (
         <div className="mt-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-6 mb-10">
+                <div className="rounded-[2rem] border border-gray-100 bg-white p-6 md:p-8 shadow-sm">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-500 mb-3">
+                        Thư viện kiến thức
+                    </p>
+                    <h2 className="text-2xl md:text-3xl font-black text-gray-900 mb-3">
+                        Hướng dẫn thi công, chọn sơn và xử lý lỗi
+                    </h2>
+                    <p className="text-gray-600 leading-7 max-w-2xl">
+                        Bộ hướng dẫn được viết theo kiểu thực hành, dễ đọc và đi thẳng vào việc:
+                        chuẩn bị bề mặt, chọn loại sơn, phối màu và thi công đúng kỹ thuật.
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="rounded-3xl bg-brand-50 border border-brand-100 p-5">
+                        <p className="text-xs font-bold uppercase tracking-widest text-brand-500 mb-2">Bài viết</p>
+                        <p className="text-3xl font-black text-gray-900">{allGuides.length}</p>
+                    </div>
+                    <div className="rounded-3xl bg-emerald-50 border border-emerald-100 p-5">
+                        <p className="text-xs font-bold uppercase tracking-widest text-emerald-500 mb-2">Lượt xem</p>
+                        <p className="text-3xl font-black text-gray-900">{totalViews.toLocaleString("vi-VN")}</p>
+                    </div>
+                    <div className="rounded-3xl bg-amber-50 border border-amber-100 p-5">
+                        <p className="text-xs font-bold uppercase tracking-widest text-amber-500 mb-2">Chuyên mục</p>
+                        <p className="text-3xl font-black text-gray-900">{guideCategories.length - 1}</p>
+                    </div>
+                    <div className="rounded-3xl bg-sky-50 border border-sky-100 p-5">
+                        <p className="text-xs font-bold uppercase tracking-widest text-sky-500 mb-2">Các bước</p>
+                        <p className="text-3xl font-black text-gray-900">{totalSteps}</p>
+                    </div>
+                </div>
+            </div>
+
+            {featured.length > 0 && (
+                <div className="mb-10">
+                    <div className="flex items-center justify-between gap-4 mb-5">
+                        <div>
+                            <p className="text-xs font-bold uppercase tracking-[0.2em] text-gray-400 mb-2">
+                                Gợi ý đọc trước
+                            </p>
+                            <h3 className="text-xl md:text-2xl font-black text-gray-900">
+                                Hướng dẫn nổi bật
+                            </h3>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        {featured.map((guide) => (
+                            <GuideCard key={guide.id} guide={guide} />
+                        ))}
+                    </div>
+                </div>
+            )}
+
             {/* Search & Sort */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <div className="relative flex-1">

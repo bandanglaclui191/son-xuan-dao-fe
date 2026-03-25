@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, Search, Phone } from "lucide-react";
@@ -9,6 +9,8 @@ import { MobileMenu } from "./MobileMenu";
 import { SearchBar } from "./SearchBar";
 import { TopBar } from "./TopBar";
 import { siteConfig } from "@/data/siteConfig";
+import { buildMainNav } from "@/data/navigation";
+import { fetchPublicCategories } from "@/lib/api";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/lib/utils";
 
@@ -16,24 +18,42 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [topBarClosed, setTopBarClosed] = useState(false);
+  const [categories, setCategories] = useState([]);
   const { scrollY } = useScrollPosition();
   const isScrolled = scrollY > 50;
 
-  // ❌ XÓA useEffect scroll lock ở đây — MobileMenu đã tự quản lý
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadCategories() {
+      try {
+        const data = await fetchPublicCategories();
+        if (isMounted) {
+          setCategories(Array.isArray(data) ? data : []);
+        }
+      } catch {
+        if (isMounted) {
+          setCategories([]);
+        }
+      }
+    }
+
+    loadCategories();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const navItems = useMemo(() => buildMainNav(categories), [categories]);
 
   return (
     <>
-      {/* 
-        Layout Placeholder:
-        - Prevents jittering by maintaining a stable document flow height.
-        - mobile: 80px (h-20)
-        - desktop: 128px (h-32) if TopBar is active, 80px if TopBar is closed.
-      */}
-      <div 
+      <div
         className={cn(
           "w-full transition-all duration-300",
           topBarClosed ? "h-20" : "h-20 lg:h-32"
-        )} 
+        )}
       />
 
       <header
@@ -44,17 +64,17 @@ export function Header() {
             : "bg-white shadow-sm border-b border-gray-100"
         )}
       >
-        {/* Top Bar - ẩn khi scroll hoặc user đóng */}
         <div
           className={cn(
             "transition-all duration-300 overflow-hidden",
-            (isScrolled || topBarClosed) ? "max-h-0 opacity-0" : "max-h-12 opacity-100"
+            isScrolled || topBarClosed
+              ? "max-h-0 opacity-0"
+              : "max-h-12 opacity-100"
           )}
         >
           <TopBar onClose={() => setTopBarClosed(true)} />
         </div>
 
-        {/* Main Header */}
         <div className="container mx-auto px-4">
           <div
             className={cn(
@@ -62,7 +82,6 @@ export function Header() {
               isScrolled ? "h-16" : "h-20"
             )}
           >
-            {/* Logo */}
             <Link href="/" className="flex-shrink-0 relative group">
               <Image
                 src={siteConfig.logo}
@@ -75,59 +94,34 @@ export function Header() {
                 )}
                 priority
               />
-              <span
-                className="absolute inset-0 rounded-lg bg-brand-500/0
-                           group-hover:bg-brand-500/5 transition-colors duration-300"
-              />
+              <span className="absolute inset-0 rounded-lg bg-brand-500/0 group-hover:bg-brand-500/5 transition-colors duration-300" />
             </Link>
 
-            {/* Desktop Nav */}
             <div className="hidden lg:flex flex-1 justify-center mx-6">
-              <Navbar />
+              <Navbar items={navItems} />
             </div>
 
-            {/* Actions */}
             <div className="flex items-center gap-1.5">
-              {/* Search Button */}
               <button
                 onClick={() => setSearchOpen(true)}
-                className="relative p-2.5 rounded-xl text-brand-700
-                           hover:text-secondary hover:bg-secondary/10
-                           transition-all duration-200 group"
+                className="relative p-2.5 rounded-xl text-brand-700 hover:text-secondary hover:bg-secondary/10 transition-all duration-200 group"
                 aria-label="Tìm kiếm"
               >
                 <Search size={20} strokeWidth={2.5} />
-                <span
-                  className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1
-                             bg-gray-800 text-white text-xs rounded-md whitespace-nowrap
-                             opacity-0 group-hover:opacity-100 transition pointer-events-none"
-                >
+                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 text-white text-xs rounded-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition pointer-events-none">
                   Tìm kiếm
                 </span>
               </button>
 
-              {/* Divider */}
               <div className="hidden md:block w-px h-6 bg-gray-200 mx-1" />
 
-              {/* Hotline - Desktop */}
               <a
                 href={`tel:${siteConfig.contact.hotline}`}
-                className="hidden md:flex items-center gap-2.5 bg-gradient-to-r
-                           from-secondary to-secondary-dark hover:from-secondary-dark hover:to-secondary-dark
-                           text-white pl-3.5 pr-5 py-2.5 rounded-full text-sm
-                           font-semibold transition-all duration-300 shadow-md
-                           shadow-secondary/25 hover:shadow-lg hover:shadow-secondary/30
-                           hover:scale-[1.02] active:scale-[0.98]"
+                className="hidden md:flex items-center gap-2.5 bg-gradient-to-r from-secondary to-secondary-dark hover:from-secondary-dark hover:to-secondary-dark text-white pl-3.5 pr-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-md shadow-secondary/25 hover:shadow-lg hover:shadow-secondary/30 hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span className="relative flex h-8 w-8 items-center justify-center">
-                  <span
-                    className="absolute inline-flex h-full w-full animate-ping
-                               rounded-full bg-white/30"
-                  />
-                  <span
-                    className="relative flex h-8 w-8 items-center justify-center
-                               rounded-full bg-white/20"
-                  >
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/30" />
+                  <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
                     <Phone size={15} />
                   </span>
                 </span>
@@ -141,7 +135,6 @@ export function Header() {
                 </span>
               </a>
 
-              {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className={cn(
@@ -177,15 +170,16 @@ export function Header() {
           </div>
         </div>
 
-        {/* Đường kẻ gradient dưới header */}
         <div className="h-[2px] bg-gradient-to-r from-transparent via-secondary/40 to-transparent" />
       </header>
 
-      {/* Search Overlay */}
       {searchOpen && <SearchBar onClose={() => setSearchOpen(false)} />}
 
-      {/* Mobile Menu Overlay */}
-      <MobileMenu isOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <MobileMenu
+        isOpen={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        items={navItems}
+      />
     </>
   );
 }
