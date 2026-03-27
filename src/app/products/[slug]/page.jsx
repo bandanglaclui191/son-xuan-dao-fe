@@ -85,7 +85,7 @@ export default function ProductDetailPage({ params }) {
 
         const normalizedProduct = normalizeProduct(productData);
         setProduct(normalizedProduct);
-        setActiveImage(normalizedProduct.images[0] || null);
+        setActiveImage(normalizedProduct.image_url || null);
 
         const relatedCategoryId = Number(normalizedProduct.categoryId);
         const relatedCategoryName = normalizedProduct.categoryName;
