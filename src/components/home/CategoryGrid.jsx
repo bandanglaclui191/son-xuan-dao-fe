@@ -48,7 +48,7 @@ export function CategoryGrid() {
           {categories.map((cat) => (
             <Link
               key={cat.id}
-              href={`/san-pham/danh-muc/${cat.slug}`}
+              href={`/products?category=${cat.slug || cat.id}`}
               className="group bg-white rounded-2xl p-6 text-center shadow-sm
                          hover:shadow-lg transition-all border border-gray-100
                          hover:border-brand-200"

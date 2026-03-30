@@ -5,7 +5,6 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { projects } from "@/data/projects";
 import {
     ArrowLeft,
-    MapPin,
     Calendar,
     User,
     CheckCircle2,
@@ -15,6 +14,7 @@ import {
     Paintbrush,
     Shield,
     Phone,
+    Layers,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -39,10 +39,10 @@ export default async function ProjectDetailsPage({ params }) {
         .slice(0, 3);
 
     const specs = [
-        { icon: MapPin, label: "Địa điểm", value: project.location },
         { icon: Calendar, label: "Năm hoàn thành", value: project.year },
         { icon: User, label: "Chủ đầu tư", value: project.client },
         { icon: Paintbrush, label: "Danh mục", value: project.category },
+        { icon: Layers, label: "Diện tích", value: project.area },
     ];
 
     return (
@@ -92,8 +92,8 @@ export default async function ProjectDetailsPage({ params }) {
                             </span>
                             <span className="text-gray-300">•</span>
                             <span className="text-sm text-gray-400 font-medium flex items-center gap-1.5">
-                                <MapPin size={13} />
-                                {project.location}
+                                <Layers size={13} />
+                                {project.area}
                             </span>
                         </div>
 
@@ -249,44 +249,45 @@ export default async function ProjectDetailsPage({ params }) {
                                 </div>
 
                                 {/* CTA Card */}
-                                <div className="relative bg-gradient-to-br from-brand-900 to-brand-950 
-                                    rounded-[2rem] p-8 text-white overflow-hidden">
+                                <div className="relative bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 
+                                    rounded-[2rem] p-8 text-white overflow-hidden shadow-2xl">
                                     {/* Decoration */}
                                     <div className="absolute top-0 right-0 w-40 h-40 
-                                        bg-secondary/10 rounded-full 
-                                        -translate-y-1/2 translate-x-1/3 blur-2xl" />
+                                        bg-white/10 rounded-full 
+                                        -translate-y-1/2 translate-x-1/3 blur-3xl" />
                                     <div className="absolute bottom-0 left-0 w-32 h-32 
-                                        bg-brand-500/10 rounded-full 
-                                        translate-y-1/2 -translate-x-1/3 blur-2xl" />
+                                        bg-accent/20 rounded-full 
+                                        translate-y-1/2 -translate-x-1/3 blur-3xl" />
 
                                     <div className="relative z-10">
-                                        <div className="w-12 h-12 rounded-2xl bg-white/10 
-                                            flex items-center justify-center mb-5">
-                                            <Phone size={22} className="text-secondary" />
+                                        <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm
+                                            flex items-center justify-center mb-6 
+                                            shadow-lg shadow-black/10">
+                                            <Phone size={24} className="text-white" />
                                         </div>
 
-                                        <p className="text-secondary font-extrabold text-xs uppercase tracking-widest mb-2">
-                                            Bạn cần tư vấn?
+                                        <p className="text-accent font-bold text-sm uppercase tracking-wide mb-3">
+                                            💬 Bạn cần tư vấn?
                                         </p>
-                                        <h4 className="text-xl font-bold mb-2 leading-snug">
-                                            Liên hệ để được hỗ trợ cho công trình
+                                        <h4 className="text-2xl font-bold mb-3 leading-tight text-white">
+                                            Liên hệ để được hỗ trợ<br />cho công trình
                                         </h4>
-                                        <p className="text-gray-400 text-sm mb-8 leading-relaxed">
+                                        <p className="text-white/80 text-sm mb-8 leading-relaxed">
                                             Đội ngũ kỹ thuật Sơn Xuân Đạo sẵn sàng tư vấn miễn phí
                                         </p>
 
                                         <Link
                                             href="/contact"
                                             className="flex items-center justify-center gap-2 w-full 
-                                                py-4 bg-secondary hover:bg-secondary-dark 
-                                                text-white rounded-2xl font-bold 
+                                                py-4 bg-white hover:bg-gray-50
+                                                text-brand-700 rounded-2xl font-bold 
                                                 transition-all duration-300 
-                                                shadow-lg shadow-secondary/25 
-                                                hover:shadow-xl hover:shadow-secondary/30
-                                                hover:-translate-y-0.5"
+                                                shadow-xl shadow-black/20
+                                                hover:shadow-2xl hover:scale-[1.02]
+                                                hover:-translate-y-1"
                                         >
                                             Gửi yêu cầu ngay
-                                            <ChevronRight size={16} />
+                                            <ChevronRight size={18} />
                                         </Link>
                                     </div>
                                 </div>

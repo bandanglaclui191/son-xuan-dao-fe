@@ -22,6 +22,11 @@ export const metadata = {
   },
   description: siteConfig.seo.defaultDescription,
   keywords: siteConfig.seo.defaultKeywords,
+  icons: {
+    icon: "/images/logo/logo.png",
+    shortcut: "/images/logo/logo.png",
+    apple: "/images/logo/logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "vi_VN",

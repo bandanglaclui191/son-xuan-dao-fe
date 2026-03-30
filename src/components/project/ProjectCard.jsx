@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Calendar } from "lucide-react";
+import { ArrowUpRight, Calendar, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export function ProjectCard({ project, className, featured = false }) {
@@ -70,13 +70,13 @@ export function ProjectCard({ project, className, featured = false }) {
                 {/* Meta Info */}
                 <div className="flex items-center gap-4 mb-4">
                     <span className="inline-flex items-center gap-1.5 text-[11px] text-gray-400 font-semibold">
-                        <MapPin size={12} className="text-brand-400" />
-                        {project.location}
+                        <Calendar size={12} className="text-brand-400" />
+                        {project.year}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-gray-200" />
                     <span className="inline-flex items-center gap-1.5 text-[11px] text-gray-400 font-semibold">
-                        <Calendar size={12} className="text-brand-400" />
-                        {project.year}
+                        <Layers size={12} className="text-brand-400" />
+                        {project.area}
                     </span>
                 </div>
 

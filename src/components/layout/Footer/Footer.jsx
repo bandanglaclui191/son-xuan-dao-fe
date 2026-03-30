@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Facebook, Youtube } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook } from "lucide-react";
 import { fetchPublicCategories, getJson } from "@/lib/api";
 import { siteConfig } from "@/data/siteConfig";
 
@@ -14,7 +14,7 @@ const supportLinks = [
 const companyLinks = [
   { label: "Dự Án Đã Thực Hiện", href: "/projects" },
   { label: "Tin Tức Sự Kiện", href: "/blog" },
-  { label: "Đăng Ký Đại Lý", href: "/contact" },
+  { label: "Đăng Ký Mua Hàng", href: "/contact" },
   { label: "Chính Sách Bảo Mật", href: "/policy" },
   { label: "Điều Khoản Sử Dụng", href: "/terms" },
 ];
@@ -27,7 +27,6 @@ function normalizeSettings(settings = {}) {
     email: settings.contact_email || siteConfig.contact.email,
     address: settings.contact_address || siteConfig.contact.address,
     facebook: settings.facebook_url || siteConfig.social?.facebook || "",
-    youtube: settings.youtube_url || siteConfig.social?.youtube || "",
   };
 }
 
@@ -106,16 +105,6 @@ export async function Footer() {
                   className="w-10 h-10 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition text-secondary hover:text-white"
                 >
                   <Facebook size={18} />
-                </a>
-              )}
-              {site.youtube && (
-                <a
-                  href={site.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-10 h-10 bg-secondary/20 hover:bg-secondary rounded-full flex items-center justify-center transition text-secondary hover:text-white"
-                >
-                  <Youtube size={18} />
                 </a>
               )}
             </div>

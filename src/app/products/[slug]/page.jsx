@@ -38,9 +38,9 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } }
 
 /* ── Tabs ── */
 const tabs = [
-  { id: "description", label: "Thông tin chi tiết", icon: Info },
-  { id: "specs", label: "Đặc tính kỹ thuật", icon: ClipboardList },
-  { id: "documents", label: "Tài liệu", icon: FolderDown },
+  { id: "description", label: "Thông tin chi tiết", shortLabel: "Thông tin", icon: Info },
+  { id: "specs", label: "Đặc tính kỹ thuật", shortLabel: "Đặc tính", icon: ClipboardList },
+  { id: "documents", label: "Tài liệu", shortLabel: "Tài liệu", icon: FolderDown },
 ];
 
 export default function ProductDetailPage({ params }) {
@@ -59,11 +59,6 @@ export default function ProductDetailPage({ params }) {
 
   const relatedRef = useRef(null);
   const urlImg = process.env.NEXT_PUBLIC_URL_IMG || "http://localhost:3000";
-  const hasReferencePrice = Boolean(
-    product?.price &&
-      Number.isFinite(Number(product.price.min)) &&
-      Number(product.price.min) > 0
-  );
   useEffect(() => {
     let isMounted = true;
 
@@ -189,20 +184,18 @@ export default function ProductDetailPage({ params }) {
     );
   }
 
-  const breadcrumbItems = hasReferencePrice
-    ? [
-        { label: "Sản phẩm", href: "/products" },
-        ...(product.categoryId && product.categoryName && product.categoryName !== "Chưa phân loại"
-          ? [
-              {
-                label: product.categoryName,
-                href: `/products?category=${product.categoryId}`,
-              },
-            ]
-          : []),
-        { label: product.name },
-      ]
-    : [{ label: "Sản phẩm", href: "/products" }];
+  const breadcrumbItems = [
+    { label: "Sản phẩm", href: "/products" },
+    ...(product.categoryId && product.categoryName && product.categoryName !== "Chưa phân loại"
+      ? [
+          {
+            label: product.categoryName,
+            href: `/products?category=${product.categoryId}`,
+          },
+        ]
+      : []),
+    { label: product.name },
+  ];
 
   const switchImage = (idx) => {
     if (!product.images.length) {
@@ -255,7 +248,7 @@ export default function ProductDetailPage({ params }) {
               <Breadcrumb items={breadcrumbItems} variant="dark" className="mb-8" />
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_0.75fr] gap-6 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
               <div className="max-w-4xl">
                 <motion.div variants={fadeUp} custom={1}>
                   <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-brand-300 uppercase tracking-widest mb-5">
@@ -266,7 +259,7 @@ export default function ProductDetailPage({ params }) {
                 <motion.h1
                   variants={fadeUp}
                   custom={2}
-                  className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight"
+                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight"
                 >
                   {product.name}
                 </motion.h1>
@@ -286,15 +279,9 @@ export default function ProductDetailPage({ params }) {
                       Thể tích: {product.volume}
                     </span>
                   )}
-                  {hasReferencePrice ? (
-                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-4 py-2 text-sm font-semibold text-brand-200">
-                      {formatPrice(product.price.min)}
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center rounded-full bg-brand-500/20 px-4 py-2 text-sm font-semibold text-brand-200">
-                      Liên hệ báo giá
-                    </span>
-                  )}
+                  <span className="inline-flex items-center rounded-full bg-brand-500/20 px-4 py-2 text-sm font-semibold text-brand-200">
+                    Liên hệ báo giá
+                  </span>
                 </motion.div>
               </div>
 
@@ -311,12 +298,6 @@ export default function ProductDetailPage({ params }) {
                     <span className="text-sm text-gray-300">Danh mục</span>
                     <span className="text-sm font-semibold text-white text-right">
                       {product.categoryName || "Đang cập nhật"}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
-                    <span className="text-sm text-gray-300">Giá</span>
-                    <span className="text-sm font-semibold text-white text-right">
-                      {hasReferencePrice ? formatPrice(product.price.min) : "Liên hệ"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/5 px-4 py-3">
@@ -491,29 +472,6 @@ export default function ProductDetailPage({ params }) {
                 </Link>
               )}
 
-              {/* Price */}
-              {hasReferencePrice && (
-                <div className="mb-8 pb-8 border-b border-gray-100">
-                  <span className="text-[10px] font-extrabold text-gray-400 uppercase tracking-[0.12em] mb-2 block">
-                    Giá tham khảo
-                  </span>
-                  <div className="flex items-baseline gap-3">
-                    <span className="text-4xl md:text-5xl font-black
-                                            bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent tracking-tight">
-                      {formatPrice(product.price.min)}
-                    </span>
-                    {product.price.max && product.price.min !== product.price.max && (
-                      <>
-                        <span className="text-xl text-gray-300 font-light">—</span>
-                        <span className="text-2xl text-gray-400 font-bold">
-                          {formatPrice(product.price.max)}
-                        </span>
-                      </>
-                    )}
-                  </div>
-                </div>
-              )}
-
               {/* Features */}
               <div className="mb-8">
                 <h3 className="text-lg font-extrabold text-gray-900 mb-5 flex items-center gap-2.5">
@@ -561,7 +519,7 @@ export default function ProductDetailPage({ params }) {
                       <div className="w-5 h-5 rounded-full bg-sky-400 ring-2 ring-white" />
                       <div className="w-5 h-5 rounded-full bg-emerald-400 ring-2 ring-white" />
                     </div>
-                    <span className="text-lg font-black text-gray-900">{product.colorCount}+</span>
+                    <span className="text-lg font-black text-gray-900">Nhiều màu</span>
                   </div>
                 </div>
                 <div className="rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50
@@ -618,7 +576,7 @@ export default function ProductDetailPage({ params }) {
               return (
                 <button key={tab.id} onClick={() => setActiveTab(tab.id)}
                   className={cn(
-                    "relative flex-1 min-w-[140px] flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-bold transition-all whitespace-nowrap",
+                    "relative flex-1 flex items-center justify-center gap-2 px-3 sm:px-5 py-3 sm:py-3.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap",
                     isActive ? "text-white" : "text-gray-500 hover:text-gray-800 hover:bg-gray-50"
                   )}>
                   {isActive && (
@@ -627,8 +585,10 @@ export default function ProductDetailPage({ params }) {
                                                 rounded-xl shadow-lg shadow-brand-500/25"
                       transition={{ type: "spring", duration: 0.5, bounce: 0.2 }} />
                   )}
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Icon size={18} /> {tab.label}
+                  <span className="relative z-10 flex items-center gap-1.5 sm:gap-2">
+                    <Icon size={16} className="sm:w-[18px] sm:h-[18px]" /> 
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="inline sm:hidden">{tab.shortLabel}</span>
                   </span>
                 </button>
               );

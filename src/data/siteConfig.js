@@ -3,7 +3,7 @@ export const siteConfig = {
   fullName: "Công ty TNHH Sơn Xuân Đạo",
   description:
     "Nhà cung cấp sơn hàng đầu Việt Nam - Sơn nội thất, ngoại thất chất lượng cao từ Sơn Xuân Đạo",
-  url: "https://www.sonxuandao.vn",
+  url: "https://www.sonxuandao.com",
   logo: "/images/logo/logo.png",
   logoWhite: "/images/logo/logo.png",
 
@@ -19,11 +19,8 @@ export const siteConfig = {
   },
 
   social: {
-    facebook: "https://facebook.com/sonxuandao",
-    youtube: "https://youtube.com/@sonxuandao",
-    instagram: "https://instagram.com/sonxuandao",
-    tiktok: "https://tiktok.com/@sonxuandao",
-    zalo: "https://zalo.me/sonxuandao",
+    facebook: "https://www.facebook.com/messages/t/61584879542208",
+    zalo: "https://zalo.me/0938619734",
   },
 
   seo: {

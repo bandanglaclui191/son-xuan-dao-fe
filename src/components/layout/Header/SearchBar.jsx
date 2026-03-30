@@ -22,7 +22,7 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import { getImageUrl, getJson } from "@/lib/api";
 import { normalizeProducts } from "@/lib/productMapper";
-import { formatPrice, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const trendingSearches = [
   { term: "Sơn nội thất cao cấp", icon: <Home size={16} /> },
@@ -87,11 +87,11 @@ export function SearchBar({ onClose }) {
 
       try {
         const data = await getJson(
-          `/api/products?search=${encodeURIComponent(debouncedQuery)}&limit=6`,
+          `/products?search=${encodeURIComponent(debouncedQuery)}&limit=6`,
           { cache: "no-store" }
         );
         if (isMounted) {
-          setSuggestions(normalizeProducts(data?.rows || []));
+          setSuggestions(normalizeProducts(data?.rows || data || []));
         }
       } catch {
         if (isMounted) {
@@ -193,7 +193,10 @@ export function SearchBar({ onClose }) {
   const handleTrendingClick = (term) => {
     setQuery(term);
     setActiveIndex(-1);
-    inputRef.current?.focus();
+    // Tự động submit search sau khi set query
+    saveSearch(term);
+    router.push(`/products?search=${encodeURIComponent(term)}`);
+    onClose();
   };
 
   const clearRecent = () => {
@@ -213,6 +216,20 @@ export function SearchBar({ onClose }) {
       <div className="relative z-10 w-full animate-slideDown">
         <div className="bg-white shadow-2xl shadow-black/10">
           <div className="container mx-auto px-4 py-5 md:py-7">
+            {/* Close Button - Top Right */}
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 md:top-6 md:right-6 z-20
+                         w-10 h-10 rounded-full bg-gray-100 hover:bg-red-50
+                         text-gray-500 hover:text-red-500
+                         flex items-center justify-center
+                         transition-all duration-200 hover:scale-110 active:scale-95
+                         shadow-sm hover:shadow-md"
+              aria-label="Đóng tìm kiếm"
+            >
+              <X size={20} />
+            </button>
+
             {/* SEARCH INPUT */}
             <form onSubmit={handleSubmit} className="relative max-w-3xl mx-auto">
               <div className="absolute left-4 md:left-5 top-1/2 -translate-y-1/2">
@@ -367,19 +384,6 @@ export function SearchBar({ onClose }) {
                                 )}
                               </div>
                             </div>
-
-                            {product.price && (
-                              <div className="text-right flex-shrink-0">
-                                <p className="text-sm font-bold text-red-600">
-                                  {formatPrice(product.price.min)}
-                                </p>
-                                {product.price.min !== product.price.max && (
-                                  <p className="text-[10px] text-gray-400">
-                                    ~ {formatPrice(product.price.max)}
-                                  </p>
-                                )}
-                              </div>
-                            )}
 
                             <ArrowUpRight
                               size={16}

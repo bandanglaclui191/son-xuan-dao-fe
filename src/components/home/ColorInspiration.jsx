@@ -47,10 +47,13 @@ export function ColorInspiration() {
   return (
     <section className="py-16 bg-gray-50">
       <div className="container mx-auto px-4">
-        <SectionTitle
-          title="Cảm Hứng Màu Sắc"
-          subtitle="Khám phá 1000+ màu sơn và tìm gam màu hoàn hảo cho ngôi nhà bạn"
-        />
+        <Link href="/colors" className="block">
+          <SectionTitle
+            title="Cảm Hứng Màu Sắc"
+            subtitle="Khám phá 1000+ màu sơn và tìm gam màu hoàn hảo cho ngôi nhà bạn"
+            className="cursor-pointer hover:opacity-80 transition-opacity"
+          />
+        </Link>
 
         {/* Tabs */}
         <div className="flex items-center justify-center gap-2 mt-10 mb-8">

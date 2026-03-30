@@ -5,16 +5,12 @@ import {
     Clock,
     MessageCircle,
     Facebook,
-    Youtube,
-    Instagram,
     ExternalLink,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 
 const socialIcons = {
     facebook: Facebook,
-    youtube: Youtube,
-    instagram: Instagram,
 };
 
 const infoItems = [

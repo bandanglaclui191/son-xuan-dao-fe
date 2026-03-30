@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { X, CheckCircle2, Copy, Check, Star } from "lucide-react";
 
 export function ColorDetail({ color, onClose }) {
@@ -118,12 +119,12 @@ export function ColorDetail({ color, onClose }) {
 
           {/* Actions */}
           <div className="flex gap-3">
-            <button className="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors">
+            <Link href="/products" className="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors text-center">
               Đặt mua ngay
-            </button>
-            <button className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-xl transition-colors">
+            </Link>
+            <Link href="/contact" className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold py-3 px-6 rounded-xl transition-colors text-center">
               Tư vấn miễn phí
-            </button>
+            </Link>
           </div>
         </div>
       </div>

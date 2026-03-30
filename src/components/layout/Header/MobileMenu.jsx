@@ -15,8 +15,6 @@ import {
   X,
   Clock,
   Facebook,
-  Youtube,
-  Instagram,
   Home,
   ShoppingBag,
   Palette,
@@ -75,9 +73,6 @@ const ZaloIcon = ({ size = 15 }) => (
 
 const socialIcons = {
   facebook: Facebook,
-  youtube: Youtube,
-  instagram: Instagram,
-  tiktok: TikTokIcon,
   zalo: ZaloIcon,
 };
 

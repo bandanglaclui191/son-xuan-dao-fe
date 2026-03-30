@@ -13,7 +13,7 @@ import {
     Star,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { formatPrice, cn } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 export function ProductCard({ product, index = 0 }) {
     const [isHovered, setIsHovered] = useState(false);
@@ -125,22 +125,11 @@ export function ProductCard({ product, index = 0 }) {
                         )}
                     </div>
 
-                    {/* Bottom: Price & CTA */}
+                    {/* Bottom: CTA */}
                     <div className="mt-auto pt-5 border-t border-gray-50 flex items-center justify-between">
-                        {product.price ? (
-                            <div className="flex flex-col">
-                                <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">
-                                    Giá tham khảo từ
-                                </span>
-                                <span className="text-lg font-black text-red-600 tracking-tight">
-                                    {formatPrice(product.price.min)}
-                                </span>
-                            </div>
-                        ) : (
-                            <span className="text-sm font-bold text-gray-500 italic">
-                                Liên hệ báo giá
-                            </span>
-                        )}
+                        <span className="text-sm font-bold text-brand-600">
+                            Liên hệ báo giá
+                        </span>
 
                         <div className="h-10 w-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center group-hover:bg-brand-600 group-hover:text-white transition-all duration-300">
                             <ArrowUpRight size={18} />

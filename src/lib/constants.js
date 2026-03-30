@@ -4,8 +4,6 @@ export const SORT_OPTIONS = [
   { value: "newest", label: "Mới nhất" },
   { value: "name_asc", label: "Tên A → Z" },
   { value: "name_desc", label: "Tên Z → A" },
-  { value: "price_asc", label: "Giá thấp → cao" },
-  { value: "price_desc", label: "Giá cao → thấp" },
 ];
 
 export const FINISH_OPTIONS = [

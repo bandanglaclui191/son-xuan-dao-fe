@@ -1,7 +1,7 @@
 export const testimonials = [
   {
     id: 1,
-    name: "Anh Nguyễn Văn A",
+    name: "Anh Nguyễn Văn An",
     role: "Chủ nhà tại Quận 7, TP.HCM",
     avatar: "/images/testimonials/avatar-1.jpg",
     content:
@@ -11,7 +11,7 @@ export const testimonials = [
   },
   {
     id: 2,
-    name: "Chị Trần Thị B",
+    name: "Chị Trần Thị Mỹ Hạnh",
     role: "KTS tự do",
     avatar: "/images/testimonials/avatar-2.jpg",
     content:
@@ -21,7 +21,7 @@ export const testimonials = [
   },
   {
     id: 3,
-    name: "Anh Lê Văn C",
+    name: "Anh Lê Văn Tính",
     role: "Nhà thầu xây dựng",
     avatar: "/images/testimonials/avatar-3.jpg",
     content:

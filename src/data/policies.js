@@ -143,22 +143,18 @@ Tuy nhiên, không có phương thức truyền tải qua Internet nào đảm b
         sections: [
             {
                 title: "1. Thời hạn bảo hành",
-                content: `Sơn Xuân Đạo bảo hành sản phẩm theo từng dòng:
+                content: `Sơn Xuân Đạo bảo hành sản phẩm theo từng dòng, thời hạn cụ thể được ghi rõ trên bao bì từng sản phẩm:
 
-┌─────────────────────────────┬──────────────┐
-│ Sản phẩm                    │ Bảo hành     │
-├─────────────────────────────┼──────────────┤
-│ Sơn nội thất cao cấp        │ 10 - 15 năm  │
-│ Sơn nội thất tiêu chuẩn     │ 5 - 7 năm    │
-│ Sơn ngoại thất cao cấp      │ 10 - 15 năm  │
-│ Sơn ngoại thất tiêu chuẩn   │ 5 - 8 năm    │
-│ Sơn chống thấm               │ 5 - 10 năm   │
-│ Sơn lót                      │ 3 - 5 năm    │
-│ Bột trét                     │ 3 năm        │
-│ Sơn gỗ & kim loại            │ 3 - 5 năm    │
-└─────────────────────────────┴──────────────┘
+• Sơn nội thất cao cấp: 10 - 15 năm
+• Sơn nội thất tiêu chuẩn: 5 - 7 năm
+• Sơn ngoại thất cao cấp: 10 - 15 năm
+• Sơn ngoại thất tiêu chuẩn: 5 - 8 năm
+• Sơn chống thấm: 5 - 10 năm
+• Sơn lót: 3 - 5 năm
+• Bột trét: 3 năm
+• Sơn gỗ & kim loại: 3 - 5 năm
 
-Thời hạn cụ thể ghi trên bao bì từng sản phẩm.`,
+Vui lòng kiểm tra thông tin bảo hành trên bao bì hoặc liên hệ Hotline để được tư vấn chi tiết.`,
             },
             {
                 title: "2. Phạm vi bảo hành",
@@ -215,41 +211,39 @@ Lưu ý: Chi phí nhân công thi công lại sẽ được thoả thuận cụ 
         title: "Chính Sách Giao Hàng",
         slug: "shipping-policy",
         icon: "Truck",
-        description: "Thông tin về phí vận chuyển, thời gian giao hàng và khu vực phục vụ.",
+        description: "Thông tin về vận chuyển, thời gian giao hàng và khu vực phục vụ.",
         updatedAt: "2024-09-15",
         sections: [
             {
                 title: "1. Khu vực giao hàng",
-                content: `Sơn Xuân Đạo giao hàng trên toàn quốc thông qua:
+                content: `Sơn Xuân Đạo phân phối và giao hàng trên toàn quốc thông qua:
 
-• Đội xe tải chuyên dụng (nội thành TP.HCM, Hà Nội, Đà Nẵng)
-• Đối tác vận chuyển uy tín (các tỉnh thành khác)
-• Hệ thống đại lý trên toàn quốc (nhận tại cửa hàng)`,
+• Đội xe tải chuyên dụng của công ty (khu vực TP.HCM và các tỉnh lân cận)
+• Hệ thống đối tác vận chuyển uy tín (các tỉnh thành trên toàn quốc)
+• Hệ thống đại lý, cửa hàng phân phối (khách hàng có thể nhận trực tiếp)
+
+Chúng tôi cam kết phục vụ mọi khu vực trên cả nước, từ nội thành đến nông thôn, hải đảo.`,
             },
             {
-                title: "2. Phí giao hàng",
-                content: `┌─────────────────────────────┬──────────────────┐
-│ Đơn hàng                    │ Phí giao hàng    │
-├─────────────────────────────┼──────────────────┤
-│ Nội thành (≥ 2 triệu)      │ Miễn phí         │
-│ Nội thành (< 2 triệu)      │ 30.000 - 50.000đ │
-│ Ngoại thành (≥ 5 triệu)    │ Miễn phí         │
-│ Ngoại thành (< 5 triệu)    │ Thoả thuận       │
-│ Tỉnh khác                   │ Theo đối tác VC  │
-└─────────────────────────────┴──────────────────┘
+                title: "2. Chính sách vận chuyển",
+                content: `Với vai trò nhà phân phối chính hãng, Sơn Xuân Đạo hỗ trợ vận chuyển linh hoạt:
 
-Đơn hàng công trình lớn: MIỄN PHÍ giao hàng toàn quốc.
-Liên hệ Hotline để được báo giá vận chuyển chính xác.`,
+• Đơn hàng sỉ, đại lý, công trình: MIỄN PHÍ vận chuyển toàn quốc
+• Đơn hàng lẻ: phí vận chuyển được tính theo khoảng cách và khối lượng, báo giá cụ thể khi đặt hàng
+• Hỗ trợ giao hàng tận công trình, kho đại lý, nhà riêng
+• Đối với đơn hàng lớn hoặc hợp đồng dài hạn: thoả thuận chính sách vận chuyển riêng
+
+Vui lòng liên hệ Hotline 0938 619 734 để được báo giá vận chuyển chính xác cho đơn hàng của bạn.`,
             },
             {
                 title: "3. Thời gian giao hàng",
-                content: `• Nội thành TP.HCM, Hà Nội: 1-2 ngày làm việc
-• Ngoại thành: 2-3 ngày làm việc  
+                content: `• Nội thành TP.HCM: trong ngày hoặc 1-2 ngày làm việc
 • Các tỉnh miền Nam: 2-4 ngày làm việc
 • Các tỉnh miền Trung: 3-5 ngày làm việc
-• Các tỉnh miền Bắc: 3-5 ngày làm việc
+• Các tỉnh miền Bắc: 4-6 ngày làm việc
+• Đơn hàng công trình lớn: theo lịch thoả thuận với khách hàng
 
-Lưu ý: Thời gian có thể thay đổi tuỳ điều kiện thời tiết, lễ tết.`,
+Lưu ý: Thời gian giao hàng có thể thay đổi tuỳ điều kiện thời tiết, lễ tết hoặc tình trạng tồn kho. Chúng tôi sẽ thông báo trước nếu có thay đổi.`,
             },
             {
                 title: "4. Kiểm tra hàng hoá",
@@ -257,10 +251,21 @@ Lưu ý: Thời gian có thể thay đổi tuỳ điều kiện thời tiết, l
 
 • Kiểm tra số lượng thùng sơn theo đơn hàng
 • Kiểm tra tình trạng bao bì (không móp, rách, rò rỉ)
-• Đối chiếu mã sản phẩm, mã màu
+• Đối chiếu mã sản phẩm, mã màu với đơn đặt hàng
 • Ký nhận và giữ biên nhận giao hàng
 
-Nếu phát hiện hàng hư hỏng hoặc sai, từ chối nhận và liên hệ Hotline ngay.`,
+Nếu phát hiện hàng hư hỏng, thiếu số lượng hoặc sai sản phẩm, vui lòng từ chối nhận và liên hệ Hotline 0938 619 734 ngay để được xử lý.`,
+            },
+            {
+                title: "5. Hỗ trợ đại lý & nhà thầu",
+                content: `Sơn Xuân Đạo ưu tiên hỗ trợ vận chuyển cho hệ thống đại lý và nhà thầu:
+
+• Giao hàng định kỳ theo lịch cố định
+• Hỗ trợ bốc xếp hàng hoá tại kho đại lý
+• Ưu tiên xử lý đơn hàng gấp cho công trình
+• Chính sách vận chuyển ưu đãi theo hợp đồng phân phối
+
+Liên hệ bộ phận kinh doanh để được tư vấn chính sách phân phối và vận chuyển phù hợp.`,
             },
         ],
     },
@@ -322,30 +327,30 @@ Bước 5: Giao sản phẩm mới hoặc hoàn tiền (2-5 ngày làm việc)`,
         sections: [
             {
                 title: "1. Hình thức thanh toán",
-                content: `Sơn Xuân Đạo chấp nhận các hình thức thanh toán:
-    
-    Tiền mặt
-    • Thanh toán khi nhận hàng (COD)
-    • Thanh toán tại showroom / đại lý
-    
-    Chuyển khoản ngân hàng
-    • Ngân hàng Vietcombank: 0123456789 - Công ty TNHH Sơn Xuân Đạo
-    • Ngân hàng Techcombank: 9876543210 - Công ty TNHH Sơn Xuân Đạo
-    • Nội dung CK: [Tên] - [SĐT] - [Mã đơn hàng]
-    
-    Thanh toán online
-    • VNPay, MoMo, ZaloPay (sắp ra mắt)`,
+                content: `Sơn Xuân Đạo chấp nhận các hình thức thanh toán linh hoạt:
+
+Tiền mặt:
+• Thanh toán khi nhận hàng (COD)
+• Thanh toán trực tiếp tại showroom, kho hàng hoặc đại lý
+
+Chuyển khoản ngân hàng:
+• Thanh toán chuyển khoản trước hoặc sau khi nhận hàng (tuỳ thoả thuận)
+• Thông tin tài khoản sẽ được cung cấp khi xác nhận đơn hàng
+• Nội dung chuyển khoản: [Tên khách hàng] - [SĐT] - [Mã đơn hàng]
+
+Vui lòng liên hệ Hotline 0938 619 734 hoặc nhân viên kinh doanh để được cung cấp thông tin thanh toán chi tiết.`,
             },
             {
-                title: "2. Thanh toán công trình",
-                content: `Đối với đơn hàng công trình lớn:
+                title: "2. Thanh toán cho đại lý & nhà thầu",
+                content: `Đối với đại lý, nhà phân phối và nhà thầu công trình:
 
-• Đặt cọc: 30-50% giá trị đơn hàng
-• Thanh toán đợt 2: khi giao hàng đợt đầu
-• Thanh toán cuối: sau khi giao đủ hàng
-• Công nợ: áp dụng cho đại lý và nhà thầu (theo hợp đồng)
+• Đặt cọc: 30-50% giá trị đơn hàng (tuỳ quy mô)
+• Thanh toán theo đợt giao hàng
+• Chính sách công nợ: áp dụng cho đại lý và nhà thầu có hợp đồng
+• Thời hạn công nợ: thoả thuận theo từng hợp đồng phân phối
+• Chiết khấu thanh toán sớm: áp dụng khi thanh toán trước hạn
 
-Chi tiết thoả thuận qua hợp đồng mua bán.`,
+Chi tiết chính sách thanh toán sẽ được thoả thuận cụ thể qua hợp đồng mua bán hoặc hợp đồng phân phối.`,
             },
             {
                 title: "3. Hoá đơn",

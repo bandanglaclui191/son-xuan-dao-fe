@@ -9,9 +9,9 @@ export const metadata = {
 };
 
 const stats = [
-    { icon: Building2, value: "500+", label: "Công trình" },
-    { icon: Award, value: "15+", label: "Năm kinh nghiệm" },
-    { icon: Users, value: "200+", label: "Đối tác" },
+    { icon: Building2, value: "20+", label: "Dự án hoàn thành" },
+    { icon: Award, value: "88K+", label: "m² thi công" },
+    { icon: Users, value: "20+", label: "Khách hàng" },
     { icon: TrendingUp, value: "98%", label: "Hài lòng" },
 ];
 
