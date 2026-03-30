@@ -21,7 +21,7 @@ export function ProductCard({ product, index = 0 }) {
 
     const images = Array.isArray(product.images) ? product.images : [];
     const primaryImg = images.find((img) => img.isPrimary) || images[0];
-    const urlImg = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+    const urlImg = process.env.NEXT_PUBLIC_URL_IMG || "http://localhost:3000";
  
     // nếu ảnh đã có https:// hoặc http:// thì giữ nguyên, ngược lại thêm urlImg vào trước
     const getUrl = (url) => {
