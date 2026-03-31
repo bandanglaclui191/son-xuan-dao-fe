@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef,useState } from "react";
 import { dealers } from "@/data/dealers";
 import {
     MapPin,
@@ -193,31 +193,6 @@ const openingHours = [
 
 /* ---------- MAIN COMPONENT ---------- */
 export default function Dealers() {
-    const [activeImage, setActiveImage] = useState(0);
-
-    /* Simple image rotation for showroom gallery */
-    const galleryImages = [
-        {
-            src: "/images/showroom-1.jpg",
-            alt: "Mặt tiền showroom Sơn Xuân Đạo",
-        },
-        {
-            src: "/images/showroom-2.jpg",
-            alt: "Không gian trưng bày sản phẩm",
-        },
-        {
-            src: "/images/showroom-3.jpg",
-            alt: "Khu vực pha màu sơn",
-        },
-    ];
-
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setActiveImage((prev) => (prev + 1) % galleryImages.length);
-        }, 5000);
-        return () => clearInterval(interval);
-    }, [galleryImages.length]);
-
     return (
         <main className="min-h-screen bg-gray-50">
             {/* ------------------- HERO ------------------- */}
@@ -369,42 +344,6 @@ export default function Dealers() {
                                     <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                                 </a>
                             </div>
-                        </div>
-
-                        {/* Showroom gallery placeholder */}
-                        <div className="grid grid-cols-3 gap-3">
-                            {galleryImages.map((img, idx) => (
-                                <button
-                                    key={idx}
-                                    onClick={() => setActiveImage(idx)}
-                                    className={`relative aspect-[4/3] rounded-xl overflow-hidden
-                              border-2 transition-all duration-300
-                              ${activeImage === idx
-                                            ? "border-secondary shadow-lg shadow-secondary/20 scale-[1.02]"
-                                            : "border-transparent hover:border-secondary/30"
-                                        }`}
-                                >
-                                    {/* Placeholder - replace with actual Image component */}
-                                    <div
-                                        className={`w-full h-full flex items-center justify-center text-xs
-                                font-medium transition-all duration-300 ${activeImage === idx
-                                                ? "bg-secondary/10 text-secondary"
-                                                : "bg-gray-100 text-gray-400"
-                                            }`}
-                                    >
-                                        <div className="text-center">
-                                            <Store
-                                                className={`w-6 h-6 mx-auto mb-1 ${activeImage === idx ? "text-secondary" : "text-gray-300"
-                                                    }`}
-                                            />
-                                            <span className="text-[10px]">Ảnh {idx + 1}</span>
-                                        </div>
-                                    </div>
-                                    {activeImage === idx && (
-                                        <div className="absolute inset-0 ring-2 ring-secondary ring-inset rounded-xl" />
-                                    )}
-                                </button>
-                            ))}
                         </div>
                     </div>
 
@@ -841,27 +780,27 @@ export default function Dealers() {
                     </div>
 
                     <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 leading-tight">
-                        Muốn Trở Thành{" "}
-                        <span className="text-secondary">Đại Lý</span>
+                        Muốn Mua Hàng{" "}
+                       
                         <br />
                         Sơn Xuân Đạo?
                     </h2>
 
                     <p className="text-brand-100/90 text-lg md:text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-                        Gia nhập mạng lưới phân phối sơn chất lượng cao hàng đầu Việt Nam.
+                        Trở thành khách hàng  mua sơn chất lượng cao hàng đầu Việt Nam.
                         Chính sách hỗ trợ hấp dẫn dành cho đại lý mới.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                         <a
-                            href="/lien-he"
+                            href="/contact"
                             className="group px-8 py-4 bg-secondary text-white font-bold text-lg
                          rounded-xl hover:bg-secondary-dark active:scale-95
                          transition-all duration-200 shadow-xl shadow-black/20
                          flex items-center gap-3 w-full sm:w-auto justify-center"
                         >
                             <Store className="w-5 h-5 group-hover:animate-bounce" />
-                            Đăng ký làm đại lý
+                            Đăng ký lmua hàng ngay
                             <ChevronRight className="w-5 h-5 opacity-70 group-hover:translate-x-1 transition-transform" />
                         </a>
                         <a

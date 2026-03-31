@@ -12,10 +12,10 @@ export const siteConfig = {
     hotline: "0938 619 734",
     email: "khangvu1106@gmail.com",
     zalo: "0938619734",
-    address: "361 PHẠM VĂN CHIÊU PHƯỜNG AN HỘI TÂY, Ho Chi Minh City, Vietnam, 700000",
+    address: "413 Đường Đ. Phạm Văn Chiêu, Phường 14, An Hội Tây, Hồ Chí Minh, Việt Nam",
     workingHours: "Cả tuần",
     mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3918.4993137231527!2d106.6517499!3d10.8495761!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3175299630faebff%3A0xef1fd13e163a8ae6!2zMzYxIMSQLiBQaOG6oW0gVsSDbiBDaGnDqnUsIFBoxrDhu51uZyAxNSwgVMOibiBCw6xuaCwgVGjDoG5oIHBo4buRIEjhu5MgQ2jDrSBNaW5oLCBWaeG7h3QgTmFt!5e0!3m2!1svi!2s!4v1773029363123!5m2!1svi!2s",
+      "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d62704.64929559491!2d106.6329227!3d10.8082039!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529b9a637a921%3A0xe0d846ba3961f2ef!2zQ8O0bmcgVHkgVE5ISCBUaMawxqFuZyBN4bqhaSBE4buLY2ggVuG7pSBTxqFuIFh1w6JuIMSQ4bqhbw!5e0!3m2!1svi!2s!4v1774954865414!5m2!1svi!2s",
   },
 
   social: {

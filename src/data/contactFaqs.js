@@ -12,8 +12,8 @@ export const contactFaqs = [
         a: "Chúng tôi cam kết phản hồi trong vòng 24 giờ làm việc. Nếu cần hỗ trợ gấp, vui lòng gọi trực tiếp Hotline.",
     },
     {
-        q: "Tôi muốn trở thành đại lý sơn Xuân Đạo, liên hệ bằng cách nào?",
-        a: "Vui lòng chọn chủ đề 'Đăng ký đại lý' trong form liên hệ, hoặc gọi Hotline. Bộ phận kinh doanh sẽ liên hệ và hướng dẫn bạn quy trình hợp tác.",
+        q: "Tôi muốn mua hàng ở đại lý sơn Xuân Đạo, liên hệ bằng cách nào?",
+        a: "Vui lòng chọn chủ đề 'liên hệ' trong form liên hệ, hoặc gọi Hotline. Bộ phận kinh doanh sẽ liên hệ và hướng dẫn bạn quy trình hợp tác.",
     },
     {
         q: "Sơn Xuân Đạo có bảo hành sản phẩm không?",
